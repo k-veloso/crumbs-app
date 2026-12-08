@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 import starlight from "@astrojs/starlight";
 
 export default defineConfig({
@@ -7,6 +8,7 @@ export default defineConfig({
   output: "static",
   trailingSlash: "always",
   integrations: [
+    sitemap({ filter: (page) => new URL(page).pathname !== "/preview/" }),
     starlight({
       title: "Crumbs Help",
       description:
