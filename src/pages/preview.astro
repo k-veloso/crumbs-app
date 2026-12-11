@@ -78,8 +78,8 @@ const tools = [
 ---
 
 <SiteLayout
-  title="Page Outline, ChatGPT Navigator, Markdown & JSON Reader for Chrome"
-  description="Find your place in long pages and ChatGPT conversations, and read Markdown and JSON right in Chrome."
+  title="Table of Contents & ChatGPT Navigator for Chrome"
+  description="Add a searchable table of contents to long pages, jump to headings inside ChatGPT answers, and view Markdown and JSON in Chrome. Free, with no account required."
   bodyClass="landing-page home-preview"
   outlineDemo
   noindex
@@ -97,9 +97,9 @@ const tools = [
         Stop scrolling to <span>find your place.</span>
       </h1>
       <p class="hero-lede">
-        Crumbs gives long web pages and ChatGPT conversations a searchable
-        outline. It also opens Markdown and JSON in a reader right in your
-        browser.
+        Crumbs adds a searchable table of contents to long web pages. Jump to a
+        question or a heading inside a ChatGPT answer, and open Markdown and
+        JSON files right in Chrome.
       </p>
       <div class="hero-actions">
         <a
@@ -254,12 +254,24 @@ const tools = [
             <dt>Jump to headings inside ChatGPT answers</dt><dd>
               Go straight to the code example or recommendation buried in a long
               reply.
+              <br />
+              <a class="guide-link" href={withBase("/help/chatgpt/")}
+                >Navigate long ChatGPT conversations</a
+              >
             </dd>
           </div>
           <div>
             <dt>Markdown and JSON readers</dt><dd>
               Read rendered Markdown, search nested JSON, or switch to the raw
               file.
+              <br />
+              <a class="guide-link" href={withBase("/help/markdown-reader/")}
+                >Open Markdown files in Chrome</a
+              >
+              <br />
+              <a class="guide-link" href={withBase("/help/json-reader/")}
+                >View and search JSON in Chrome</a
+              >
             </dd>
           </div>
         </dl>
@@ -549,10 +561,15 @@ const tools = [
     background: var(--accent-soft);
   }
 
-  .comparison-crumbs a {
+  .comparison-crumbs > a {
     display: inline-block;
     margin-top: 10px;
     font-weight: 650;
+  }
+
+  .guide-link {
+    display: inline-block;
+    margin-top: 4px;
   }
 
   .privacy-copy h2 {
