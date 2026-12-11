@@ -81,16 +81,20 @@ const isPrivacy = Astro.url.pathname.includes("/privacy/");
           />
         </a>
         <nav class="header-nav" aria-label="Main navigation">
+          <slot name="header-features" />
           <a
+            class="header-help"
             href={withBase("/help/")}
             aria-current={isHelp ? "page" : undefined}>Help</a
           >
           <a
+            class="header-privacy"
             href={withBase("/privacy/")}
             aria-current={isPrivacy ? "page" : undefined}>Privacy</a
           >
           {outlineDemo && <SiteOutlineDemo />}
           <div class="site-theme-controls" data-site-theme></div>
+          <slot name="header-action" />
         </nav>
       </div>
     </header>
@@ -111,7 +115,7 @@ const isPrivacy = Astro.url.pathname.includes("/privacy/");
         </nav>
       </div>
       {
-        bodyClass === "landing-page" && (
+        bodyClass.split(" ").includes("landing-page") && (
           <div class="footer-wordmark" aria-hidden="true">
             <img
               class="logo-light"
