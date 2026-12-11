@@ -1,0 +1,541 @@
+---
+import { Image } from "astro:assets";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import markdownRaw from "../assets/images/mockups/markdown-raw.png";
+import markdownReader from "../assets/images/mockups/markdown-reader.png";
+import jsonRendered from "../assets/images/mockups/json-rendered.png";
+import conversation from "../assets/images/mockups/chatgpt-conversation.png";
+import searchHeadings from "../assets/images/mockups/search-headings.png";
+import { withBase } from "../lib/paths";
+
+const features = [
+  {
+    id: "page-outline",
+    label: "Page Outline",
+    detail: "Search and jump to page headings",
+  },
+  {
+    id: "chatgpt-outline",
+    label: "ChatGPT Navigator",
+    detail: "Find a question or a heading inside an answer",
+  },
+  {
+    id: "markdown-reader",
+    label: "Markdown Viewer",
+    detail: "Read rendered Markdown or its source",
+  },
+  {
+    id: "json-reader",
+    label: "JSON Viewer",
+    detail: "Search and copy values from nested data",
+  },
+  {
+    id: "appearance",
+    label: "Appearance & Controls",
+    detail: "Choose how the outline looks and where it sits",
+  },
+];
+
+const rawJson =
+  '{"name":"field-notes","version":"1.0.0","scripts":{"build":"astro build"}}';
+const installUrl =
+  "https://chromewebstore.google.com/detail/crumbs-page-outline-markd/galemnojdnjhconjmcgnmmdadildchoi?utm_source=crumbs-app&utm_medium=website&utm_campaign=features_page&utm_content=closing_install";
+---
+
+<SiteLayout
+  title="Chrome Extension Features — Page Outline, ChatGPT Navigator, Markdown & JSON Viewer"
+  description="Explore a searchable table of contents for Chrome, a ChatGPT conversation navigator, and Markdown and JSON viewers with rendered and raw views."
+  bodyClass="features-preview"
+  outlineDemo
+  noindex
+>
+  <section class="features-intro shell" aria-labelledby="features">
+    <h1 id="features" data-crumbs-demo-heading data-crumbs-demo-level="1">
+      Explore Crumbs features
+    </h1>
+    <p>
+      See how Crumbs helps you get around long pages and ChatGPT conversations,
+      and open Markdown and JSON right in Chrome.
+    </p>
+    <nav class="feature-index" aria-label="Jump to a feature">
+      {
+        features.map(({ id, label, detail }) => (
+          <a href={`#${id}`}>
+            <>
+              <strong>{label}</strong>
+              <small>{detail}</small>
+            </>
+          </a>
+        ))
+      }
+    </nav>
+  </section>
+
+  <section class="feature-detail shell" id="page-outline">
+    <div class="feature-detail-copy">
+      <h2
+        data-crumbs-demo-heading
+        data-crumbs-demo-level="2"
+        data-crumbs-demo-target="page-outline"
+      >
+        Searchable table of contents for Chrome
+      </h2>
+      <p class="feature-lede">
+        Open a long guide, search for a heading, and jump to it. The page
+        outline follows your current section and folds into a rail when you move
+        away.
+      </p>
+      <ul class="feature-points">
+        <li>
+          <strong id="outline-move-with-document"
+            >Move with the document.</strong
+          >
+          Click a heading to scroll smoothly to it and briefly highlight the destination
+          on the page.
+        </li>
+        <li>
+          <strong id="outline-hover-preview"
+            >Preview without losing your flow.</strong
+          >
+          Hold <kbd>Shift</kbd> and hover over headings to move between sections
+          quickly, without changing the URL or adding a page highlight.
+        </li>
+        <li>
+          <strong id="outline-collapse-groups">Collapse nested groups.</strong>
+          Fold finished branches away, then reveal them again when you need their
+          detail.
+        </li>
+        <li>
+          <strong id="outline-copy-section-link"
+            >Copy a link to the exact section.</strong
+          >
+          Crumbs reuses a stable page anchor when one exists and can create a text-fragment
+          link like Chrome's Copy link to highlight.
+        </li>
+        <li>
+          <strong id="outline-search-and-depth"
+            >Search, then choose a depth.</strong
+          >
+          Filter headings by text or show only levels through H1, H2, H3, and beyond.
+          Hover a truncated heading to see its complete text in a tooltip.
+        </li>
+      </ul>
+      <div class="features-demo">
+        <p>
+          Try it here. Open the demo, hover over the heading rail, then search
+          for <strong>JSON</strong>
+          and select <strong>JSON viewer for Chrome</strong>.
+        </p>
+        <button
+          class="button button-secondary crumbs-demo-hero-activate"
+          type="button"
+          data-crumbs-demo-activate
+          aria-controls="crumbs-demo-outline"
+          aria-pressed="false"
+          hidden
+        >
+          <span data-crumbs-demo-hero-label>Try crumbs on this site</span>
+          <span data-crumbs-demo-hero-arrow aria-hidden="true">→</span>
+        </button>
+      </div>
+      <a class="feature-link" href={withBase("/help/getting-started/")}
+        >Get started with page outlines <span aria-hidden="true">→</span></a
+      >
+    </div>
+    <figure class="feature-visual mockup-window">
+      <div class="mockup-toolbar" aria-hidden="true">
+        <span></span><span></span><span></span><p>Find a heading</p>
+      </div>
+      <Image
+        src={searchHeadings}
+        alt="Crumbs filtering a page outline to headings matching the word read"
+        width={1383}
+        layout="constrained"
+        format="webp"
+        quality={90}
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>
+        <span><i></i>Search in place</span><span>Only matching headings</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section
+    class="feature-detail feature-detail-reversed shell"
+    id="chatgpt-outline"
+  >
+    <div class="feature-detail-copy">
+      <h2
+        data-crumbs-demo-heading
+        data-crumbs-demo-level="2"
+        data-crumbs-demo-target="chatgpt-outline"
+      >
+        ChatGPT conversation navigator
+      </h2>
+      <p class="feature-lede">
+        Looking for a code sample from an earlier reply? Find your question in
+        the outline, then expand the answer and jump to the heading you need.
+      </p>
+      <ul class="feature-points">
+        <li>
+          <strong>Find the exchange you need.</strong> Move directly to a question
+          or answer instead of scrolling back through the conversation.
+        </li>
+        <li>
+          <strong>Explore an answer’s structure.</strong> Expand its headings to
+          reach the part you want to revisit.
+        </li>
+        <li>
+          <strong>Keep time in view.</strong> Show optional question timestamps,
+          with approximate times remembered locally when enabled.
+        </li>
+      </ul>
+      <a class="feature-link" href={withBase("/help/chatgpt/")}
+        >Navigate long ChatGPT conversations <span aria-hidden="true">→</span
+        ></a
+      >
+    </div>
+    <figure class="feature-visual mockup-window">
+      <div class="mockup-toolbar" aria-hidden="true">
+        <span></span><span></span><span></span><p>
+          A long conversation, made navigable
+        </p>
+      </div>
+      <Image
+        src={conversation}
+        alt="ChatGPT conversation with questions, answer headings, and a question timestamp in the Crumbs outline"
+        width={1600}
+        layout="constrained"
+        format="webp"
+        quality={90}
+        loading="lazy"
+      />
+      <figcaption>
+        <span><i></i>ChatGPT conversation outline</span><span
+          >Questions · Answers · Headings</span
+        >
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="feature-band" id="markdown-reader">
+    <div class="feature-detail feature-detail-reader shell">
+      <div class="feature-detail-copy">
+        <h2
+          data-crumbs-demo-heading
+          data-crumbs-demo-level="2"
+          data-crumbs-demo-target="markdown-reader"
+        >
+          Markdown viewer for Chrome
+        </h2>
+        <p class="feature-lede">
+          Open a README or a local Markdown file in Chrome. Use Rendered to read
+          tables, code, and diagrams, or switch to Raw to check the source.
+        </p>
+        <ul class="feature-points">
+          <li>
+            <strong id="markdown-real-documents"
+              >Built for real documents.</strong
+            >
+            Read common Markdown plus GitHub-Flavored Markdown features such as tables,
+            task lists, strikethrough, autolinks, and alerts.
+          </li>
+          <li>
+            <strong id="markdown-diagrams">Diagrams stay useful.</strong>
+            Mermaid diagrams include zoom, pan, reset, and source-copy controls.
+          </li>
+          <li>
+            <strong id="markdown-code-blocks">Code remains practical.</strong>
+            Syntax-highlighted code blocks include quick copy and per-block line
+            wrapping.
+          </li>
+          <li>
+            <strong id="markdown-local-files">Local files are supported.</strong
+            >
+            Enable local Markdown in Crumbs and grant Chrome file access once; the
+            document itself remains on your device.
+          </li>
+        </ul>
+        <a class="feature-link" href={withBase("/help/markdown-reader/")}
+          >Open Markdown files in Chrome <span aria-hidden="true">→</span></a
+        >
+      </div>
+      <div class="reader-compare" aria-label="Rendered and Raw Markdown views">
+        <figure class="reader-shot">
+          <div class="shot-label">
+            <span>Rendered</span><small>Readable view</small>
+          </div>
+          <Image
+            src={markdownReader}
+            alt="A public Markdown document rendered in dark mode with the Crumbs outline open"
+            width={1380}
+            layout="constrained"
+            format="webp"
+            quality={90}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <figure class="reader-shot reader-shot-raw">
+          <div class="shot-label">
+            <span>Raw</span><small>Original source</small>
+          </div>
+          <Image
+            src={markdownRaw}
+            alt="The same public Markdown document in Raw view with the Crumbs outline open"
+            width={1378}
+            layout="constrained"
+            format="webp"
+            quality={90}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="json-feature-band"
+    id="json-reader"
+    data-crumbs-demo-surface="dark"
+    data-crumbs-demo-tint="#17191d"
+  >
+    <div
+      class="feature-detail feature-detail-json feature-detail-reversed shell"
+    >
+      <div class="feature-detail-copy">
+        <h2
+          data-crumbs-demo-heading
+          data-crumbs-demo-level="2"
+          data-crumbs-demo-target="json-reader"
+        >
+          JSON viewer for Chrome
+        </h2>
+        <p class="feature-lede">
+          Open a standalone API response in Chrome. Crumbs formats the JSON as a
+          collapsible tree so you can search and copy a field from the same tab.
+        </p>
+        <ul class="feature-points">
+          <li>
+            <strong id="json-rendered-or-raw"
+              >Rendered or source-faithful Raw.</strong
+            >
+            Explore nested objects and arrays, or return to the original decoded
+            response text at any time.
+          </li>
+          <li>
+            <strong id="json-search-response"
+              >Search the entire response.</strong
+            >
+            Find keys, values, or JSON Pointer paths—even inside collapsed and not-yet-mounted
+            branches.
+          </li>
+          <li>
+            <strong id="json-repeated-records"
+              >Understand repeated records.</strong
+            >
+            Grouped fields summarize occurrences, types, and small distinct-value
+            counts across arrays.
+          </li>
+          <li>
+            <strong id="json-copy-data">Copy without changing the data.</strong>
+            Copy raw JSON, exact values, properties, JSON Pointers, or JSONPath-style
+            locations without rounding large integers.
+          </li>
+          <li>
+            <strong id="json-large-documents"
+              >Stay responsive on large documents.</strong
+            >
+            Collections load progressively. Set the initial expansion depth and choose
+            a modifier to expand branches within rendering limits.
+          </li>
+        </ul>
+        <a class="feature-link" href={withBase("/help/json-reader/")}
+          >View and search JSON in Chrome <span aria-hidden="true">→</span></a
+        >
+      </div>
+
+      <div class="json-preview-pair">
+        <figure
+          class="json-product-preview"
+          aria-label="Crumbs Rendered JSON reader with schema search results"
+        >
+          <Image
+            src={jsonRendered}
+            alt="Crumbs JSON reader displaying the package.json schema with nested definitions and outline search results"
+            width={1600}
+            layout="constrained"
+            format="webp"
+            quality={90}
+            loading="lazy"
+          />
+          <figcaption>
+            <span><i></i>Rendered response</span>
+            <span>Search · Explore · Copy</span>
+          </figcaption>
+        </figure>
+        <figure class="json-raw-example">
+          <figcaption>Raw JSON example</figcaption>
+          <pre><code>{rawJson}</code></pre>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="feature-detail feature-detail-appearance shell"
+    id="appearance"
+  >
+    <div class="feature-detail-copy">
+      <h2
+        data-crumbs-demo-heading
+        data-crumbs-demo-level="2"
+        data-crumbs-demo-target="appearance"
+      >
+        Appearance and controls
+      </h2>
+      <p class="feature-lede">
+        Dock the outline where it fits, then choose a surface, accent, and the
+        quick buttons you want within reach.
+      </p>
+      <ul class="feature-points">
+        <li>
+          <strong id="appearance-glazed">Glazed adapts.</strong>
+          Its translucent, glass-like surface samples the page behind it and adjusts
+          its tint and light or dark treatment automatically.
+        </li>
+        <li>
+          <strong id="appearance-plain">Plain stays solid.</strong>
+          Choose a solid Light, Dark, or System appearance for stronger separation
+          from the page.
+        </li>
+        <li>
+          <strong id="appearance-accent">Add one quiet accent.</strong>
+          Choose Toast, Ube, Blueberry, Velvet, Custard, or Matcha across the outline,
+          settings, and destination highlights.
+        </li>
+        <li>
+          <strong id="appearance-quick-controls"
+            >Keep only useful controls nearby.</strong
+          >
+          Dock left or right and independently show or hide the Top, Bottom, and
+          Dock quick buttons.
+        </li>
+      </ul>
+      <a class="feature-link" href={withBase("/help/shortcuts/")}
+        >See keyboard shortcuts <span aria-hidden="true">→</span></a
+      >
+    </div>
+    <figure class="feature-visual appearance-visual">
+      <img
+        src={withBase("/images/mockups/appearance-controls.png")}
+        alt="Crumbs appearance settings showing Glazed and Plain styles, six accents, and outline visibility controls"
+        width="1280"
+        height="720"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+  </section>
+
+  <section class="closing-cta shell" aria-labelledby="features-install">
+    <div>
+      <h2 id="features-install">Try Crumbs on your next long page.</h2>
+      <p>
+        Crumbs processes pages, chats, and supported files locally. <a
+          href={withBase("/privacy/")}>Read the privacy policy</a
+        >.
+      </p>
+    </div>
+    <a class="button button-primary" href={installUrl}>Add to Chrome</a>
+  </section>
+</SiteLayout>
+
+<style>
+  .features-intro {
+    padding-top: clamp(52px, 7vw, 96px);
+  }
+
+  .features-intro h1 {
+    margin: 0;
+    font-size: clamp(44px, 6vw, 80px);
+    font-weight: 600;
+    letter-spacing: -0.052em;
+    line-height: 1.05;
+  }
+
+  .features-intro p {
+    max-width: 58ch;
+    margin: 18px 0 32px;
+    color: var(--muted);
+  }
+
+  .feature-index a {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 5px;
+  }
+
+  .feature-index small {
+    margin: 0;
+    font-size: 11px;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  .features-demo {
+    display: none;
+    margin-top: 24px;
+  }
+
+  .features-demo:has(button:not([hidden])) {
+    display: block;
+  }
+
+  .features-demo p {
+    margin: 0 0 10px;
+  }
+
+  .json-preview-pair {
+    min-width: 0;
+  }
+
+  .json-raw-example {
+    margin: 18px 0 0;
+    padding: 12px 16px;
+    overflow: hidden;
+    border: 1px solid #34373d;
+    border-radius: 12px;
+    background: #181a1e;
+    color: #f1f1ef;
+  }
+
+  .json-raw-example figcaption {
+    font-size: 13px;
+  }
+
+  .json-raw-example pre {
+    margin: 8px 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .closing-cta {
+    margin-top: 48px;
+  }
+
+  .closing-cta p {
+    margin: 12px 0 0;
+    color: var(--muted);
+  }
+
+  .closing-cta .button {
+    flex-shrink: 0;
+  }
+</style>
