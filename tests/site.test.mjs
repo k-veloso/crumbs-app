@@ -11,6 +11,7 @@ const siteOrigin = "https://addcrumbs.com";
 const requiredRoutes = [
   "",
   "preview/",
+  "features-preview/",
   "help/",
   "help/getting-started/",
   "help/choose-where-crumbs-appears/",
@@ -74,12 +75,8 @@ test("all public routes are generated", async () => {
   }
 });
 
-test("the homepage preview is excluded from indexing", async () => {
+test("the preview pages are excluded from indexing", async () => {
   const home = await readFile(path.join(dist, "index.html"), "utf8");
-  const preview = await readFile(
-    path.join(dist, "preview", "index.html"),
-    "utf8",
-  );
   const files = (await readdir(dist)).filter((file) =>
     /^sitemap-\d+\.xml$/.test(file),
   );
@@ -89,12 +86,18 @@ test("the homepage preview is excluded from indexing", async () => {
     )
   ).join("");
 
-  assert.match(preview, /<meta name="robots" content="noindex"/);
-  assert.match(preview, /data-pagefind-ignore="all"/);
+  for (const route of ["preview", "features-preview"]) {
+    const preview = await readFile(
+      path.join(dist, route, "index.html"),
+      "utf8",
+    );
+    assert.match(preview, /<meta name="robots" content="noindex"/);
+    assert.match(preview, /data-pagefind-ignore="all"/);
+    assert.ok(!sitemap.includes(`${siteOrigin}/${route}/`));
+  }
   assert.doesNotMatch(home, /<meta name="robots" content="noindex"/);
   assert.doesNotMatch(home, /href="\/preview\//);
   assert.ok(sitemap.includes(`<loc>${siteOrigin}/</loc>`));
-  assert.ok(!sitemap.includes(`${siteOrigin}/preview/`));
 });
 
 test("the build contains no stale repository base paths", async () => {

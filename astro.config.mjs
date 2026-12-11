@@ -8,7 +8,10 @@ export default defineConfig({
   output: "static",
   trailingSlash: "always",
   integrations: [
-    sitemap({ filter: (page) => new URL(page).pathname !== "/preview/" }),
+    sitemap({
+      filter: (page) =>
+        !["/preview/", "/features-preview/"].includes(new URL(page).pathname),
+    }),
     starlight({
       title: "Crumbs Help",
       description:
