@@ -78,12 +78,19 @@ const tools = [
 ---
 
 <SiteLayout
-  title="Stop scrolling to find your place"
+  title="Page Outline, ChatGPT Navigator, Markdown & JSON Reader for Chrome"
   description="Find your place in long pages and ChatGPT conversations, and read Markdown and JSON right in Chrome."
-  bodyClass="landing-page"
+  bodyClass="landing-page home-preview"
   outlineDemo
   noindex
 >
+  <a slot="header-features" href={withBase("/#features")}>Features</a>
+  <a
+    slot="header-action"
+    class="button button-primary header-install"
+    href={`${installUrl}&utm_content=header_install`}>Add to Chrome</a
+  >
+
   <section class="hero home-hero shell">
     <div class="hero-copy">
       <h1 id="landing-top" data-crumbs-demo-heading data-crumbs-demo-level="1">
@@ -212,16 +219,16 @@ const tools = [
   <section class="section shell" aria-labelledby="compare">
     <div class="section-intro">
       <h2 id="compare" data-crumbs-demo-heading data-crumbs-demo-level="2">
-        One extension for all of it.
+        One extension, more ways to jump.
       </h2>
       <p>
-        If you switch between docs, chats, and raw files, you can keep the same
-        tools close at hand.
+        See how much of a page or conversation you can navigate from the
+        outline.
       </p>
     </div>
     <div class="comparison">
       <div class="comparison-card">
-        <h3>What dedicated tools cover</h3>
+        <h3>What single-purpose tools do</h3>
         <dl>
           {
             tools.map(([name, detail]) => (
@@ -236,16 +243,17 @@ const tools = [
         </dl>
       </div>
       <div class="comparison-card comparison-crumbs">
-        <h3>What you get with Crumbs</h3>
+        <h3>Where Crumbs goes further</h3>
         <dl>
           <div>
-            <dt>Page outline</dt><dd>
-              Search headings, preview a section, or copy a link to it.
+            <dt>Every heading level and dark mode, free</dt><dd>
+              See the full H1–H6 outline, or show just the levels you need.
             </dd>
           </div>
           <div>
-            <dt>ChatGPT outline</dt><dd>
-              Jump to a question, its answer, or a heading inside that answer.
+            <dt>Jump to headings inside ChatGPT answers</dt><dd>
+              Go straight to the code example or recommendation buried in a long
+              reply.
             </dd>
           </div>
           <div>
@@ -375,6 +383,44 @@ const tools = [
 </script>
 
 <style>
+  :global(.home-preview .header-nav .header-install) {
+    min-height: 36px;
+    padding: 6px 12px;
+    background: var(--text);
+    color: var(--page);
+    white-space: nowrap;
+  }
+
+  :global(.home-preview main) :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+
+  @media (max-width: 520px) {
+    :global(.home-preview .header-inner) {
+      width: calc(100% - 28px);
+    }
+
+    :global(.home-preview .header-nav .header-install) {
+      padding-inline: 8px;
+      font-size: 12px;
+    }
+
+    :global(.home-preview .header-inner),
+    :global(.home-preview .header-nav) {
+      gap: 8px;
+    }
+
+    :global(.home-preview .brand img) {
+      width: 72px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    :global(.home-preview .header-help) {
+      display: none;
+    }
+  }
+
   .home-hero {
     min-height: 0;
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);

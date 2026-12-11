@@ -1477,7 +1477,7 @@ summary:focus-visible {
 }
 
 @media (max-width: 430px) {
-  .header-nav > a:nth-child(2) {
+  .header-nav .header-privacy {
     display: none;
   }
 
