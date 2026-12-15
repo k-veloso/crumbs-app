@@ -22,9 +22,8 @@ const previews = [
     id: "chats",
     name: "ChatGPT",
     image: conversation,
-    alt: "A ChatGPT conversation with questions and answer headings in the Crumbs outline",
-    caption:
-      "Go back to your original question or jump to a heading inside an answer.",
+    alt: "A ChatGPT conversation with prompts and response headings in the Crumbs outline",
+    caption: "Go back to your prompt or jump to a heading within a response.",
   },
   {
     id: "markdown",
@@ -50,7 +49,7 @@ const scenarios = [
     without:
       "Scroll back through the replies and skim until you recognize the answer.",
     withCrumbs:
-      "Scan your questions in the outline and jump back to the answer you wanted.",
+      "Scan your prompts in the outline and jump back to the response you wanted.",
   },
   {
     title: "You know the section, just not the words.",
@@ -79,7 +78,7 @@ const tools = [
 
 <SiteLayout
   title="Table of Contents & ChatGPT Navigator for Chrome"
-  description="Add a searchable table of contents to long pages, jump to headings inside ChatGPT answers, and view Markdown and JSON in Chrome. Free, with no account required."
+  description="Add a searchable table of contents to long pages, jump to headings within ChatGPT responses, and view Markdown and JSON in Chrome. Free, with no account required."
   bodyClass="landing-page home-preview"
   outlineDemo
   noindex
@@ -98,7 +97,7 @@ const tools = [
       </h1>
       <p class="hero-lede">
         Crumbs adds a searchable table of contents to long web pages. Jump to a
-        question or a heading inside a ChatGPT answer, and open Markdown and
+        prompt or a heading within a ChatGPT response, and open Markdown and
         JSON files right in Chrome.
       </p>
       <div class="hero-actions">
@@ -251,7 +250,7 @@ const tools = [
             </dd>
           </div>
           <div>
-            <dt>Jump to headings inside ChatGPT answers</dt><dd>
+            <dt>Jump to headings within ChatGPT responses</dt><dd>
               Go straight to the code example or recommendation buried in a long
               reply.
               <br />
@@ -337,7 +336,7 @@ const tools = [
         <summary>Does Crumbs save what I read?</summary>
         <p>
           Crumbs doesn’t save page, chat, or file contents. It stores
-          preferences locally and can remember approximate question times if you
+          preferences locally and can remember approximate message times if you
           turn that on.
         </p>
       </details>
