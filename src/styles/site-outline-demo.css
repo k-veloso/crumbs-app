@@ -742,27 +742,25 @@
       transparent
     );
   }
-  .crumbs-demo-current-site > div,
+  .crumbs-demo-site-summary,
   .crumbs-demo-section-copy {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
   }
-  .crumbs-demo-current-site code,
-  .crumbs-demo-settings small,
-  .crumbs-demo-current-site span {
+  .crumbs-demo-settings small {
     color: var(--crumbs-muted);
     font: inherit;
     font-size: 0.6875rem;
   }
   .crumbs-demo-current-site button {
-    margin-left: auto;
+    align-self: flex-start;
     padding: 6px 10px;
-    border: 0;
+    border: 1px solid var(--crumbs-border);
     border-radius: 7px;
-    background: var(--crumbs-accent);
-    color: white;
+    background: var(--crumbs-hover);
+    color: var(--crumbs-text);
     font: inherit;
     font-weight: 600;
     cursor: pointer;
@@ -1076,32 +1074,12 @@
     line-height: 1.25;
     color: var(--crumbs-muted);
   }
-  .crumbs-demo-current-site {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 12px;
-    padding: 10px;
-  }
-  .crumbs-demo-current-site > div {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
-  .crumbs-demo-current-site > div:last-child {
-    align-items: flex-end;
-    gap: 6px;
-  }
-  .crumbs-demo-current-site code {
-    color: var(--crumbs-text);
-    font-size: 12px;
-    font-weight: 500;
+  .crumbs-demo-site-summary strong {
+    min-width: 0;
     overflow-wrap: anywhere;
   }
-  .crumbs-demo-current-site small {
-    font-size: 10px;
-  }
-  .crumbs-demo-current-site button {
-    min-width: 52px;
+  .crumbs-demo-site-summary small {
+    flex-shrink: 0;
   }
   .crumbs-demo-settings-tabs {
     background: transparent;
@@ -1133,7 +1111,6 @@
   }
   .crumbs-demo-accent-setting {
     display: block;
-    padding-top: 4px;
   }
   .crumbs-demo-accent-setting > small {
     display: block;

@@ -676,7 +676,7 @@ export function initSiteOutlineDemo() {
     renderOutline();
   }
 
-  function setDemoEnabled(enabled: boolean) {
+  function setDemoEnabled(enabled: boolean, remember = true) {
     if (controller.environment !== "demo-available") return;
     const showHighlight = enabled && !controller.demoEnabled;
     controller = reduceControllerState(controller, {
@@ -684,7 +684,7 @@ export function initSiteOutlineDemo() {
       enabled,
     });
     demoRequested = controller.demoEnabled;
-    saveSessionPreference(demoRequested);
+    if (remember) saveSessionPreference(demoRequested);
     applyControllerState(showHighlight);
   }
 
@@ -830,7 +830,7 @@ export function initSiteOutlineDemo() {
   });
   outline
     .querySelector("[data-crumbs-demo-close]")
-    ?.addEventListener("click", () => setDemoEnabled(false));
+    ?.addEventListener("click", () => setDemoEnabled(false, false));
   pin.addEventListener("click", () => setPinned(!pinned));
   settingsButton.addEventListener("click", () =>
     setSettingsOpen(settings.hidden),

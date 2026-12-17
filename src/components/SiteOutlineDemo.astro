@@ -240,20 +240,17 @@ import "../styles/site-outline-demo.css";
               data-crumbs-demo-settings-close
               aria-label="Close settings">×</button
             >
-          </div><h2>Navigate this page</h2>
+          </div><h2>A little clarity, baked in.</h2>
         </header>
         <section class="crumbs-demo-current-site">
-          <div>
-            <code data-crumbs-demo-current-host>addcrumbs.com</code><small
-              >Site demo is visible</small
-            >
+          <div class="crumbs-demo-site-summary">
+            <strong data-crumbs-demo-current-host>addcrumbs.com</strong>
+            <small>Website outline</small>
           </div>
-          <div>
-            <small>Website outline</small><button
-              type="button"
-              data-crumbs-demo-close>Hide</button
-            >
-          </div>
+          <small>Site demo is enabled</small>
+          <button type="button" data-crumbs-demo-close
+            >Hide outline until reload</button
+          >
         </section>
         <div
           class="crumbs-demo-settings-tabs"
@@ -303,84 +300,6 @@ import "../styles/site-outline-demo.css";
           role="tabpanel"
           aria-labelledby="crumbs-demo-general-tab"
         >
-          <section class="crumbs-demo-accent-setting">
-            <strong>Accent</strong><small
-              >Across Crumbs · outlines and readers</small
-            ><div class="crumbs-demo-accents" data-crumbs-demo-accent-options>
-              <button
-                type="button"
-                data-value="toast"
-                data-tooltip="Toast"
-                aria-label="Toast"
-                aria-pressed="true"></button><button
-                type="button"
-                data-value="ube"
-                data-tooltip="Ube"
-                aria-label="Ube"
-                aria-pressed="false"></button><button
-                type="button"
-                data-value="blueberry"
-                data-tooltip="Blueberry"
-                aria-label="Blueberry"
-                aria-pressed="false"></button><button
-                type="button"
-                data-value="velvet"
-                data-tooltip="Velvet"
-                aria-label="Velvet"
-                aria-pressed="false"></button><button
-                type="button"
-                data-value="custard"
-                data-tooltip="Custard"
-                aria-label="Custard"
-                aria-pressed="false"></button><button
-                type="button"
-                data-value="matcha"
-                data-tooltip="Matcha"
-                aria-label="Matcha"
-                aria-pressed="false"></button>
-            </div>
-          </section>
-
-          <section class="crumbs-demo-setting-section">
-            <div class="crumbs-demo-section-copy">
-              <strong>Outline appearance</strong><small
-                >Website and AI chat outlines</small
-              >
-            </div>
-            <div
-              class="crumbs-demo-style-picker"
-              role="group"
-              aria-label="Appearance style"
-            >
-              <button
-                type="button"
-                class="is-selected"
-                aria-pressed="true"
-                data-tooltip="Adapts to the page background"
-                ><span class="crumbs-demo-adaptive-swatch" aria-hidden="true"
-                ></span><span class="crumbs-demo-glazed-icon" aria-hidden="true"
-                ></span>Glazed</button
-              >
-              <button
-                type="button"
-                aria-disabled="true"
-                aria-label="Plain — available in the extension"
-                data-tooltip="Solid light or dark background themes."
-                ><svg aria-hidden="true" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="4"></circle>
-                  <path
-                    d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"
-                  ></path>
-                </svg>Plain <svg
-                  class="crumbs-demo-lock-icon"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  ><rect x="5" y="10" width="14" height="11" rx="2"></rect><path
-                    d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg
-                ></button
-              >
-            </div>
-          </section>
           <section
             class="crumbs-demo-setting-section crumbs-demo-site-access"
             aria-disabled="true"
@@ -436,10 +355,85 @@ import "../styles/site-outline-demo.css";
                 ></button
               >
             </div>
-            <small
-              >Show outlines on all sites. Site rules are available in the
-              extension.</small
+            <small>Show automatically on every supported page.</small>
+          </section>
+          <section class="crumbs-demo-accent-setting">
+            <strong>Accent</strong><small
+              >Across Crumbs · outlines and readers</small
+            ><div class="crumbs-demo-accents" data-crumbs-demo-accent-options>
+              <button
+                type="button"
+                data-value="toast"
+                data-tooltip="Toast"
+                aria-label="Toast"
+                aria-pressed="true"></button><button
+                type="button"
+                data-value="ube"
+                data-tooltip="Ube"
+                aria-label="Ube"
+                aria-pressed="false"></button><button
+                type="button"
+                data-value="blueberry"
+                data-tooltip="Blueberry"
+                aria-label="Blueberry"
+                aria-pressed="false"></button><button
+                type="button"
+                data-value="velvet"
+                data-tooltip="Velvet"
+                aria-label="Velvet"
+                aria-pressed="false"></button><button
+                type="button"
+                data-value="custard"
+                data-tooltip="Custard"
+                aria-label="Custard"
+                aria-pressed="false"></button><button
+                type="button"
+                data-value="matcha"
+                data-tooltip="Matcha"
+                aria-label="Matcha"
+                aria-pressed="false"></button>
+            </div>
+          </section>
+
+          <section class="crumbs-demo-setting-section">
+            <div class="crumbs-demo-section-copy">
+              <strong>Outline appearance</strong><small
+                >Website, AI chat, and reader outlines</small
+              >
+            </div>
+            <div
+              class="crumbs-demo-style-picker"
+              role="group"
+              aria-label="Appearance style"
             >
+              <button
+                type="button"
+                class="is-selected"
+                aria-pressed="true"
+                data-tooltip="Adapts to the page background"
+                ><span class="crumbs-demo-adaptive-swatch" aria-hidden="true"
+                ></span><span class="crumbs-demo-glazed-icon" aria-hidden="true"
+                ></span>Glazed</button
+              >
+              <button
+                type="button"
+                aria-disabled="true"
+                aria-label="Plain — available in the extension"
+                data-tooltip="Solid light or dark background themes."
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path
+                    d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"
+                  ></path>
+                </svg>Plain <svg
+                  class="crumbs-demo-lock-icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  ><rect x="5" y="10" width="14" height="11" rx="2"></rect><path
+                    d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg
+                ></button
+              >
+            </div>
           </section>
           <section class="crumbs-demo-setting-section">
             <strong>Controls</strong>
