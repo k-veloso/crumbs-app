@@ -389,6 +389,12 @@ const tools = [
       showcase.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
     );
 
+    function prepareVideo(video: HTMLVideoElement, source: string) {
+      if (video.hasAttribute("src")) return;
+      video.preload = "auto";
+      video.src = source;
+    }
+
     function selectTab(activeTab: HTMLButtonElement) {
       for (const tab of tabs) {
         const selected = tab === activeTab;
@@ -399,7 +405,12 @@ const tools = [
         );
         if (panel) {
           panel.hidden = !selected;
-          if (!selected) panel.querySelector("video")?.pause();
+          const video = panel.querySelector("video");
+          const playLink = panel.querySelector<HTMLAnchorElement>(
+            "[data-showcase-play]",
+          );
+          if (selected && video && playLink) prepareVideo(video, playLink.href);
+          if (!selected) video?.pause();
         }
       }
     }
@@ -420,7 +431,8 @@ const tools = [
         event.preventDefault();
 
         if (video.hidden) {
-          if (!video.src) video.src = link.href;
+          prepareVideo(video, link.href);
+          video.poster = screenshot.currentSrc || screenshot.src;
           screenshot.hidden = true;
           video.hidden = false;
           link.textContent = "Back to screenshot";
@@ -497,6 +509,16 @@ const tools = [
     display: block;
     min-height: 0;
     padding-block: clamp(52px, 7vw, 92px) clamp(28px, 4vw, 48px);
+    text-align: center;
+  }
+
+  .home-hero h1,
+  .home-hero .hero-lede {
+    margin-inline: auto;
+  }
+
+  .home-hero .hero-actions {
+    justify-content: center;
   }
 
   .showcase {
