@@ -17,7 +17,7 @@ const features = [
   {
     id: "chatgpt-outline",
     label: "ChatGPT Navigator",
-    detail: "Find a question or a heading inside an answer",
+    detail: "Jump to a prompt, response, or heading",
   },
   {
     id: "markdown-reader",
@@ -172,24 +172,24 @@ const installUrl =
         data-crumbs-demo-level="2"
         data-crumbs-demo-target="chatgpt-outline"
       >
-        ChatGPT conversation navigator
+        Jump to a heading inside a ChatGPT response
       </h2>
       <p class="feature-lede">
-        Looking for a code sample from an earlier reply? Find your question in
-        the outline, then expand the answer and jump to the heading you need.
+        Looking for a code sample from an earlier reply? Find your prompt in the
+        outline, then expand the response and select the heading you need.
       </p>
       <ul class="feature-points">
         <li>
-          <strong>Find the exchange you need.</strong> Move directly to a question
-          or answer instead of scrolling back through the conversation.
+          <strong>Find the exchange you need.</strong> Jump to a prompt, response,
+          or heading within a response.
         </li>
         <li>
-          <strong>Explore an answer’s structure.</strong> Expand its headings to
-          reach the part you want to revisit.
+          <strong>Choose how much detail to show.</strong> Start with prompts only
+          or include responses and their headings.
         </li>
         <li>
-          <strong>Keep time in view.</strong> Show optional question timestamps,
-          with approximate times remembered locally when enabled.
+          <strong>Keep time in view.</strong> Show optional message timestamps, with
+          approximate times remembered locally when enabled.
         </li>
       </ul>
       <a class="feature-link" href={withBase("/help/chatgpt/")}
@@ -205,7 +205,7 @@ const installUrl =
       </div>
       <Image
         src={conversation}
-        alt="ChatGPT conversation with questions, answer headings, and a question timestamp in the Crumbs outline"
+        alt="ChatGPT conversation with prompts, response headings, and a message timestamp in the Crumbs outline"
         width={1600}
         layout="constrained"
         format="webp"
@@ -214,7 +214,7 @@ const installUrl =
       />
       <figcaption>
         <span><i></i>ChatGPT conversation outline</span><span
-          >Questions · Answers · Headings</span
+          >Prompts · Responses · Headings</span
         >
       </figcaption>
     </figure>
