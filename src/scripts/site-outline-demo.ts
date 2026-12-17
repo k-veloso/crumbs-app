@@ -309,11 +309,24 @@ export function initSiteOutlineDemo() {
     tooltipAnchor = null;
   }
 
+  const delayedTooltipControls = [
+    "[data-crumbs-demo-pin]",
+    "[data-crumbs-demo-settings-button]",
+    "[data-crumbs-demo-depth]",
+    ".crumbs-demo-copy",
+    "[data-crumbs-demo-top]",
+    "[data-crumbs-demo-bottom]",
+    "[data-crumbs-demo-dock]",
+    "[data-crumbs-demo-search-toggle]",
+  ].join(", ");
+
   function showTooltip(element: HTMLElement, text: string) {
     hideTooltip();
+    const isHeading = element.hasAttribute("data-full-label");
+    if (isHeading && element.scrollWidth <= element.clientWidth + 1) return;
     tooltipAnchor = element;
     element.removeAttribute("title");
-    tooltipTimer = window.setTimeout(() => {
+    const reveal = () => {
       if (!element.isConnected) return;
       element.setAttribute("aria-describedby", tooltip.id);
       tooltip.textContent = text;
@@ -327,7 +340,13 @@ export function initSiteOutlineDemo() {
           : rect.right + 12;
       tooltip.style.left = `${Math.max(8, Math.min(innerWidth - tip.width - 8, left)) - rootRect.left}px`;
       tooltip.style.top = `${Math.max(8, Math.min(innerHeight - tip.height - 8, rect.top + rect.height / 2 - tip.height / 2)) - rootRect.top}px`;
-    }, 120);
+    };
+    if (isHeading) reveal();
+    else
+      tooltipTimer = window.setTimeout(
+        reveal,
+        element.matches(delayedTooltipControls) ? 700 : 120,
+      );
   }
 
   function setCollapsed(collapsed: boolean) {
@@ -963,11 +982,6 @@ export function initSiteOutlineDemo() {
     );
     if (!target) return;
     if (target.contains((event as PointerEvent).relatedTarget as Node)) return;
-    if (
-      target.dataset.fullLabel &&
-      target.scrollWidth <= target.clientWidth + 1
-    )
-      return;
     showTooltip(
       target,
       target.dataset.tooltip ??
