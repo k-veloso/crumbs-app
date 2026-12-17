@@ -385,9 +385,16 @@ export function initSiteOutlineDemo() {
     root.dataset.accent = preferences.accent;
     outline.dataset.dock = preferences.dock;
     resolveTheme();
+    const enabledQuickButtons = Object.values(preferences.quick).filter(
+      Boolean,
+    ).length;
     outline.style.setProperty(
       "--crumbs-quick-height",
-      `${Math.max(0, Object.values(preferences.quick).filter(Boolean).length * 40 - 10)}px`,
+      `${Math.max(0, enabledQuickButtons * 40 - 10)}px`,
+    );
+    outline.style.setProperty(
+      "--crumbs-quick-gap",
+      enabledQuickButtons ? "8px" : "0px",
     );
     const dockButton = outline.querySelector<HTMLElement>(
       "[data-crumbs-demo-dock]",
@@ -442,7 +449,7 @@ export function initSiteOutlineDemo() {
   }
 
   function renderRail() {
-    const widths = [28, 22, 16, 12, 10, 8];
+    const widths = [27, 22, 16, 12, 10, 8];
     const previousScroll = rail.scrollTop;
     rail.replaceChildren(
       ...flatItems

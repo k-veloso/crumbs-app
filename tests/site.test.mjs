@@ -170,7 +170,10 @@ test("landing and help pages include the controlled outline demo", async () => {
   assert.match(landing, /data-crumbs-demo-activate/);
   assert.match(landing, /data-crumbs-demo-heading/);
   assert.doesNotMatch(landing, /data-crumbs-demo-level="3"/);
-  assert.match(landing, /class="crumbs-demo-lockup"/);
+  assert.match(
+    landing,
+    /class="crumbs-demo-lockup" role="img" aria-label="Crumbs"/,
+  );
   assert.match(landing, /data-crumbs-demo-depth="3"/);
   assert.match(landing, /class="crumbs-demo-settings"/);
   assert.match(landing, /data-crumbs-demo-settings-close/);

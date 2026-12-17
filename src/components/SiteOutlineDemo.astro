@@ -31,18 +31,27 @@ import "../styles/site-outline-demo.css";
     <div class="crumbs-demo-panel-hitbox">
       <div class="crumbs-demo-panel">
         <header class="crumbs-demo-panel-header">
-          <picture class="crumbs-demo-lockup">
-            <img
-              class="crumbs-demo-lockup-light"
-              src={lightLogo.src}
-              alt="Crumbs"
-            />
-            <img
-              class="crumbs-demo-lockup-dark"
-              src={darkLogo.src}
-              alt="Crumbs"
-            />
-          </picture>
+          <div class="crumbs-demo-lockup" role="img" aria-label="Crumbs">
+            {
+              ["icon", "wordmark"].map((part) => (
+                <picture
+                  class={`crumbs-demo-lockup-${part}`}
+                  aria-hidden="true"
+                >
+                  <img
+                    class="crumbs-demo-lockup-light"
+                    src={lightLogo.src}
+                    alt=""
+                  />
+                  <img
+                    class="crumbs-demo-lockup-dark"
+                    src={darkLogo.src}
+                    alt=""
+                  />
+                </picture>
+              ))
+            }
+          </div>
           <div class="crumbs-demo-header-actions">
             <button
               class="crumbs-demo-header-icon crumbs-demo-settings-button"
