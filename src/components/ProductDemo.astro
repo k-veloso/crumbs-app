@@ -26,9 +26,14 @@ const playLabel = `Play ${name} demo`;
     playsinline
     preload="none"
     hidden></video>
-  <a class="button play" href={video} aria-controls={id} data-product-play
-    >{playLabel}</a
+  <div
+    class:list={["demo-footer", { "with-caption": Astro.slots.has("caption") }]}
   >
+    <slot name="caption" />
+    <a class="button play" href={video} aria-controls={id} data-product-play
+      >{playLabel}</a
+    >
+  </div>
 </div>
 
 <script>
@@ -83,9 +88,22 @@ const playLabel = `Play ${name} demo`;
     background: #17191d;
   }
 
+  .demo-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 8px 12px;
+  }
+
+  .demo-footer.with-caption {
+    min-height: 61px;
+    border-top: 1px solid var(--border);
+  }
+
   .play {
     min-height: 44px;
-    margin: 8px 12px;
+    margin-inline-start: auto;
     padding: 6px 12px;
     border-color: var(--accent);
     background: var(--accent);
