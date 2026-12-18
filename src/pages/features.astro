@@ -2,8 +2,9 @@
 import { Image } from "astro:assets";
 import ProductDemo from "../components/ProductDemo.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import markdownRaw from "../assets/images/mockups/markdown-raw.png";
+import markdownRaw from "../assets/images/mockups/markdown-raw-field-notes.png";
 import markdownReader from "../assets/images/mockups/markdown-reader.png";
+import jsonRaw from "../assets/images/mockups/json-raw.png";
 import jsonRendered from "../assets/images/mockups/json-rendered.png";
 import conversation from "../assets/images/mockups/chatgpt-conversation.png";
 import searchHeadings from "../assets/images/mockups/search-headings.png";
@@ -37,8 +38,6 @@ const features = [
   },
 ];
 
-const rawJson =
-  '{"name":"field-notes","version":"1.0.0","scripts":{"build":"astro build"}}';
 const installUrl =
   "https://chromewebstore.google.com/detail/crumbs-page-outline-markd/galemnojdnjhconjmcgnmmdadildchoi?utm_source=crumbs-app&utm_medium=website&utm_campaign=features_page&utm_content=closing_install";
 ---
@@ -299,7 +298,7 @@ const installUrl =
           </div>
           <Image
             src={markdownRaw}
-            alt="The same public Markdown document in Raw view with the Crumbs outline open"
+            alt="Field Notes Markdown source in dark Raw view with the collapsed Crumbs outline and reader controls"
             width={1378}
             layout="constrained"
             format="webp"
@@ -400,7 +399,15 @@ const installUrl =
         </figure>
         <figure class="json-raw-example">
           <figcaption>Raw JSON example</figcaption>
-          <pre><code>{rawJson}</code></pre>
+          <Image
+            src={jsonRaw}
+            alt="The package.json schema in dark Raw JSON view with the collapsed Crumbs outline and reader controls"
+            width={1600}
+            layout="constrained"
+            format="webp"
+            quality={90}
+            loading="lazy"
+          />
         </figure>
       </div>
     </div>
@@ -540,7 +547,6 @@ const installUrl =
 
   .json-raw-example {
     margin: 18px 0 0;
-    padding: 12px 16px;
     overflow: hidden;
     border: 1px solid #34373d;
     border-radius: 12px;
@@ -549,13 +555,14 @@ const installUrl =
   }
 
   .json-raw-example figcaption {
+    padding: 12px 16px;
     font-size: 13px;
   }
 
-  .json-raw-example pre {
-    margin: 8px 0 0;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+  .json-raw-example img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .closing-cta {
