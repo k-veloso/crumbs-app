@@ -492,6 +492,11 @@
     margin: 0;
   }
   .crumbs-demo-row {
+    --crumbs-toggle-width: 15.2px;
+    --crumbs-toggle-inset: max(
+      0px,
+      calc(var(--crumbs-item-indent, 7.6px) - var(--crumbs-toggle-width))
+    );
     position: relative;
     display: block;
     min-height: 24px;
@@ -509,6 +514,11 @@
     text-decoration: none;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .crumbs-demo-row:has(> button:first-child:not(.is-placeholder)) > a {
+    padding-inline-start: calc(
+      var(--crumbs-toggle-inset) + var(--crumbs-toggle-width) + 4px
+    );
   }
   .crumbs-demo-row:hover a {
     background: var(--crumbs-hover);
@@ -532,9 +542,6 @@
     opacity: 0;
     cursor: pointer;
     transform: translateY(-50%);
-  }
-  .crumbs-demo-row > button:first-child {
-    inset-inline-start: calc(var(--crumbs-item-indent, 7.6px) - 10px);
   }
   .crumbs-demo-row > .crumbs-demo-copy {
     inset-inline-end: 3px;
@@ -1049,9 +1056,9 @@
     outline-offset: 2px;
   }
   .crumbs-demo-row > button:first-child {
-    width: 15.2px;
+    width: var(--crumbs-toggle-width);
     height: 22.8px;
-    inset-inline-start: max(0px, calc(var(--crumbs-item-indent) - 15.2px));
+    inset-inline-start: var(--crumbs-toggle-inset);
     padding: 0;
   }
   .crumbs-demo-row > button:first-child svg {
