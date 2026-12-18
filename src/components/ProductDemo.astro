@@ -3,9 +3,10 @@ interface Props {
   id: string;
   name: string;
   video: string;
+  webm?: string;
 }
 
-const { id, name, video } = Astro.props;
+const { id, name, video, webm } = Astro.props;
 const playLabel = `Play ${name} demo`;
 const hasCaption = Astro.slots.has("caption");
 ---
@@ -26,7 +27,17 @@ const hasCaption = Astro.slots.has("caption");
     controls
     playsinline
     preload="none"
-    hidden></video>
+    hidden
+  >
+    {
+      webm && (
+        <>
+          <source data-src={webm} type="video/webm" />
+          <source data-src={video} type="video/mp4" />
+        </>
+      )
+    }
+  </video>
   <div class:list={["demo-footer", { "with-caption": hasCaption }]}>
     <slot name="caption" />
     <a
@@ -42,6 +53,8 @@ const hasCaption = Astro.slots.has("caption");
 </div>
 
 <script>
+  import { loadProductDemoVideo } from "../scripts/product-demo-video";
+
   for (const demo of document.querySelectorAll("[data-product-demo]")) {
     const poster = demo.querySelector<HTMLAnchorElement>(
       "[data-product-poster]",
@@ -59,7 +72,7 @@ const hasCaption = Astro.slots.has("caption");
           return;
         event.preventDefault();
         if (video.hidden) {
-          if (!video.hasAttribute("src")) video.src = play.href;
+          loadProductDemoVideo(video, play.href);
           video.poster = image.currentSrc || image.src;
           poster.hidden = true;
           video.hidden = false;
