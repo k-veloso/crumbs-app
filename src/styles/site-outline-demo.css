@@ -409,6 +409,10 @@
     height: 13px;
     transform: rotate(-12deg);
   }
+  .crumbs-demo-depth-blobs button:nth-child(4) svg {
+    width: 13px;
+    height: 13px;
+  }
   .crumbs-demo-search-inline {
     position: absolute;
     inset: 50% 24px auto 0;

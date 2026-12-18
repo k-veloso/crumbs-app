@@ -1,9 +1,11 @@
 ---
 import ArticleLayout from "../layouts/ArticleLayout.astro";
-import { Content, frontmatter } from "../../reader.md";
+import { Content, frontmatter } from "../content/articles/field-notes.md";
 ---
 
-<ArticleLayout frontmatter={{ ...frontmatter, outlineDemo: true }}>
+<ArticleLayout
+  frontmatter={{ ...frontmatter, outlineDemo: true, outlineDemoDepth: 4 }}
+>
   <button
     class="button button-secondary crumbs-demo-hero-activate field-notes-demo"
     type="button"
@@ -28,17 +30,5 @@ import { Content, frontmatter } from "../../reader.md";
   .field-notes-content :global(img) {
     max-width: 100%;
     height: auto;
-  }
-
-  .field-notes-content :global(table) {
-    display: block;
-    width: max-content;
-    max-width: 100%;
-    overflow-x: auto;
-  }
-
-  .field-notes-content :global(pre) {
-    max-width: 100%;
-    overflow-x: auto;
   }
 </style>
