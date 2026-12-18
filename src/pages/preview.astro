@@ -48,6 +48,7 @@ const previews = [
 
 const scenarios = [
   {
+    id: "find-a-chatgpt-reply",
     title: "“It was somewhere in this chat.”",
     without:
       "Scroll back through the replies and skim until you recognize the answer.",
@@ -55,12 +56,14 @@ const scenarios = [
       "Scan your prompts in the outline and jump back to the response you wanted.",
   },
   {
+    id: "find-a-page-section",
     title: "You know the section, just not the words.",
     without: "Guess a keyword and cycle through matches until one looks right.",
     withCrumbs:
       "Scan the headings to see how the page is organized, then pick a section.",
   },
   {
+    id: "find-a-json-field",
     title: "One field in a wall of JSON.",
     without:
       "Follow a trail of braces to work out which object the field belongs to.",
@@ -219,9 +222,11 @@ const tools = [
       </div>
       <div class="scenarios">
         {
-          scenarios.map(({ title, without, withCrumbs }) => (
+          scenarios.map(({ id, title, without, withCrumbs }) => (
             <article class="scenario">
-              <h3>{title}</h3>
+              <h3 {id} data-crumbs-demo-heading data-crumbs-demo-level="3">
+                {title}
+              </h3>
               <dl>
                 <div>
                   <>
@@ -255,7 +260,13 @@ const tools = [
     </div>
     <div class="comparison">
       <div class="comparison-card">
-        <h3>What single-purpose tools do</h3>
+        <h3
+          id="single-purpose-tools"
+          data-crumbs-demo-heading
+          data-crumbs-demo-level="3"
+        >
+          What single-purpose tools do
+        </h3>
         <dl>
           {
             tools.map(([name, detail]) => (
@@ -270,7 +281,13 @@ const tools = [
         </dl>
       </div>
       <div class="comparison-card comparison-crumbs">
-        <h3>Where Crumbs goes further</h3>
+        <h3
+          id="crumbs-advantages"
+          data-crumbs-demo-heading
+          data-crumbs-demo-level="3"
+        >
+          Where Crumbs goes further
+        </h3>
         <dl>
           <div>
             <dt>Every heading level and dark mode, free</dt><dd>
@@ -337,7 +354,15 @@ const tools = [
     </div>
     <div class="faq-grid">
       <details>
-        <summary>What pages does Crumbs work on?</summary>
+        <summary
+          ><h3
+            id="supported-pages"
+            data-crumbs-demo-heading
+            data-crumbs-demo-level="3"
+          >
+            What pages does Crumbs work on?
+          </h3></summary
+        >
         <p>
           Crumbs works on supported pages with headings and on ChatGPT
           conversations. Chrome blocks extensions on protected pages like the
@@ -345,14 +370,30 @@ const tools = [
         </p>
       </details>
       <details>
-        <summary>Is Crumbs free?</summary>
+        <summary
+          ><h3
+            id="free-extension"
+            data-crumbs-demo-heading
+            data-crumbs-demo-level="3"
+          >
+            Is Crumbs free?
+          </h3></summary
+        >
         <p>
           Yes. The current extension is free to install and use on desktop
           Chrome.
         </p>
       </details>
       <details>
-        <summary>Can I open files from my computer?</summary>
+        <summary
+          ><h3
+            id="local-files"
+            data-crumbs-demo-heading
+            data-crumbs-demo-level="3"
+          >
+            Can I open files from my computer?
+          </h3></summary
+        >
         <p>
           Yes. Turn on local Markdown or JSON support in Crumbs and allow access
           to file URLs in Chrome’s extension settings. See the <a
@@ -361,7 +402,15 @@ const tools = [
         </p>
       </details>
       <details>
-        <summary>Does Crumbs save what I read?</summary>
+        <summary
+          ><h3
+            id="saved-content"
+            data-crumbs-demo-heading
+            data-crumbs-demo-level="3"
+          >
+            Does Crumbs save what I read?
+          </h3></summary
+        >
         <p>
           Crumbs doesn’t save page, chat, or file contents. It stores
           preferences locally and can save approximate times for new prompts you
@@ -656,6 +705,12 @@ const tools = [
   .guide-link {
     display: inline-block;
     margin-top: 4px;
+  }
+
+  .faq-grid summary h3 {
+    display: inline;
+    margin: 0;
+    font: inherit;
   }
 
   .privacy-copy h2 {

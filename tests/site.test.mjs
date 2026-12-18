@@ -170,6 +170,15 @@ test("landing and help pages include the controlled outline demo", async () => {
   assert.match(landing, /data-crumbs-demo-activate/);
   assert.match(landing, /data-crumbs-demo-heading/);
   assert.doesNotMatch(landing, /data-crumbs-demo-level="3"/);
+  const preview = await readFile(
+    path.join(dist, "preview", "index.html"),
+    "utf8",
+  );
+  const subheadings = preview.match(
+    /<h3\b[^>]*data-crumbs-demo-level="3"[^>]*>/g,
+  );
+  assert.equal(subheadings?.length, 9);
+
   assert.match(
     landing,
     /class="crumbs-demo-lockup" role="img" aria-label="Crumbs"/,
