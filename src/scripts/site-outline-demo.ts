@@ -138,7 +138,7 @@ function readOutlineItems(): OutlineItem[] {
     ? declared
     : [
         ...document.querySelectorAll<HTMLElement>(
-          "article.prose h1[id], article.prose h2[id], article.prose h3[id]",
+          "article.prose :is(h1, h2, h3, h4)[id]",
         ),
       ].map((element) => ({
         id: element.id,
@@ -237,7 +237,8 @@ export function initSiteOutlineDemo() {
     initialControllerState;
   let demoRequested = readSessionPreference();
   let pinned = false;
-  let maxDepth = 3;
+  const depthLimit = depthButtons.length;
+  let maxDepth = depthLimit;
   let activeId = flatItems[0]?.id ?? "";
   let hoverTimer = 0;
   let statusTimer = 0;
@@ -682,7 +683,7 @@ export function initSiteOutlineDemo() {
   }
 
   function setMaxDepth(nextDepth: number) {
-    maxDepth = Math.max(1, Math.min(3, nextDepth));
+    maxDepth = Math.max(1, Math.min(depthLimit, nextDepth));
     const track = outline.querySelector<HTMLElement>(
       ".crumbs-demo-depth-track",
     )!;
@@ -695,7 +696,7 @@ export function initSiteOutlineDemo() {
     });
     const fill = outline.querySelector<HTMLElement>(".crumbs-demo-depth-fill");
     if (fill) {
-      const progress = (maxDepth - 1) / 2;
+      const progress = (maxDepth - 1) / (depthLimit - 1);
       fill.style.width =
         progress === 0 ? "0px" : `calc((100% - 15px) * ${progress})`;
     }
@@ -904,7 +905,7 @@ export function initSiteOutlineDemo() {
       event.key === "Home"
         ? 1
         : event.key === "End"
-          ? 3
+          ? depthLimit
           : ["ArrowRight", "ArrowUp"].includes(event.key)
             ? maxDepth + 1
             : ["ArrowLeft", "ArrowDown"].includes(event.key)
@@ -938,7 +939,7 @@ export function initSiteOutlineDemo() {
           0,
           Math.min(1, (move.clientX - rect.left) / Math.max(1, rect.width)),
         );
-        setMaxDepth(1 + Math.round(ratio * 2));
+        setMaxDepth(1 + Math.round(ratio * (depthLimit - 1)));
       };
       const finish = () => {
         button.removeEventListener("pointermove", update);

@@ -2,6 +2,12 @@
 import lightLogo from "../assets/images/crumbs-lockup-horizontal.svg";
 import darkLogo from "../assets/images/crumbs-lockup-horizontal-dark.svg";
 import "../styles/site-outline-demo.css";
+
+interface Props {
+  depth?: 3 | 4;
+}
+
+const { depth = 3 } = Astro.props;
 ---
 
 <div class="crumbs-demo" data-crumbs-demo-root>
@@ -98,10 +104,10 @@ import "../styles/site-outline-demo.css";
             class="crumbs-demo-depth-track"
             role="slider"
             tabindex="0"
-            aria-label="Show headings up to level H3"
+            aria-label={`Show headings up to level H${depth}`}
             aria-valuemin="1"
-            aria-valuemax="3"
-            aria-valuenow="3"
+            aria-valuemax={depth}
+            aria-valuenow={depth}
           >
             <span class="crumbs-demo-depth-rail" aria-hidden="true"></span><span
               class="crumbs-demo-depth-fill"
@@ -133,7 +139,7 @@ import "../styles/site-outline-demo.css";
                 type="button"
                 data-crumbs-demo-depth="3"
                 data-enabled="true"
-                data-active="true"
+                data-active={String(depth === 3)}
                 aria-label="Show headings through H3"
                 ><svg viewBox="0 0 28 28" aria-hidden="true"
                   ><path
@@ -141,6 +147,21 @@ import "../styles/site-outline-demo.css";
                   ></path></svg
                 ></button
               >
+              {
+                depth === 4 && (
+                  <button
+                    type="button"
+                    data-crumbs-demo-depth="4"
+                    data-enabled="true"
+                    data-active="true"
+                    aria-label="Show headings through H4"
+                  >
+                    <svg viewBox="0 0 28 28" aria-hidden="true">
+                      <circle cx="14" cy="14" r="8" />
+                    </svg>
+                  </button>
+                )
+              }
             </div>
           </div>
           <div class="crumbs-demo-search-inline">

@@ -12,6 +12,7 @@ interface Props {
   eyebrow?: string;
   bodyClass?: string;
   outlineDemo?: boolean;
+  outlineDemoDepth?: 3 | 4;
   noindex?: boolean;
 }
 
@@ -20,6 +21,7 @@ const {
   description,
   bodyClass = "",
   outlineDemo = false,
+  outlineDemoDepth = 3,
   noindex = false,
 } = Astro.props;
 const pageTitle = title === "Crumbs" ? title : `${title} · Crumbs`;
@@ -92,7 +94,7 @@ const isPrivacy = Astro.url.pathname.includes("/privacy/");
             href={withBase("/privacy/")}
             aria-current={isPrivacy ? "page" : undefined}>Privacy</a
           >
-          {outlineDemo && <SiteOutlineDemo />}
+          {outlineDemo && <SiteOutlineDemo depth={outlineDemoDepth} />}
           <div class="site-theme-controls" data-site-theme></div>
           <slot name="header-action" />
         </nav>
