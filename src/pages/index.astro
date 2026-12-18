@@ -616,6 +616,14 @@ const legacyFeatureSections = [
 </script>
 
 <style>
+  :global(.home-preview .header-nav) {
+    gap: 12px;
+  }
+
+  :global(.home-preview .header-help) {
+    margin-inline-end: 8px;
+  }
+
   :global(.home-preview .header-nav .header-install) {
     min-height: 36px;
     padding: 6px 12px;
@@ -657,6 +665,10 @@ const legacyFeatureSections = [
     :global(.home-preview .header-inner),
     :global(.home-preview .header-nav) {
       gap: 8px;
+    }
+
+    :global(.home-preview .header-help) {
+      margin-inline-end: 4px;
     }
 
     :global(.home-preview .brand img) {
