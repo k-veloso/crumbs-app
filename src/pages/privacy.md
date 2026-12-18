@@ -1,12 +1,12 @@
 ---
 layout: ../layouts/ArticleLayout.astro
 title: Privacy Policy
-description: How Crumbs handles page and ChatGPT content, question timestamps, preferences, local storage, network requests, and clipboard access.
+description: How Crumbs handles page and ChatGPT content, timestamps, preferences, optional site suggestions, network requests, and clipboard access.
 ---
 
 # Privacy Policy for Crumbs – Page & ChatGPT Outline, Markdown & JSON Reader
 
-Last updated: November 12, 2026
+Last updated: December 17, 2026
 
 Crumbs helps people navigate structured web pages and supported AI conversations, and read standalone Markdown and JSON documents. It processes page headings and eligible Markdown and JSON content in the current browser tab to provide these features.
 
@@ -29,6 +29,15 @@ Preferences and saved question timestamp records are stored using Chrome's local
 Site rules can be removed in the Crumbs popup. Choosing Rendered view removes the saved Raw-view preference for that document. Saved question times remain after a conversation or tab is closed. They are kept until cleared in AI Chat settings, evicted to meet the 2 MB storage budget, or removed when the extension is uninstalled. Disabling fallback recording stops new approximate times from being recorded; it does not delete existing records or prevent available native times from being saved. Clearing suppresses immediate saving again for conversations currently open in Crumbs. Other locally stored information is removed when the extension is uninstalled.
 
 User-entered site and URL-pattern rules remain readable so they can be displayed, edited, and matched. Hashing happens locally, with no hashing service or new permissions.
+
+## Optional Site Suggestions
+
+In the setup guide for Crumbs 1.1.0, you can add sites yourself or ask Crumbs for suggestions. Chrome may ask for a separate permission for each kind of suggestion.
+
+- **Suggest from my top sites** uses the frequently visited site addresses that Chrome provides to suggest domains for website outlines. Top Sites access can remain after the lookup. Crumbs uses it when you request suggestions.
+- **Suggest from my history** uses URLs and visit times from the last 30 days to find sites where you opened Markdown or JSON files. Crumbs suggests up to 10 domains and removes the History permission after the lookup. If cleanup is interrupted, Crumbs retries when it starts again.
+
+Crumbs processes these lookups on your device and shows domain names. Crumbs does not save or send the underlying browsing records. Only domains you confirm are saved as site rules in Chrome's local extension storage. You can remove those rules in the Crumbs popup.
 
 ## Network Requests and Third Parties
 
