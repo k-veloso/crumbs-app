@@ -23,6 +23,7 @@ const previews = [
     id: "chats",
     name: "ChatGPT",
     video: withBase("/demos/chatgpt/crumbs-chatgpt.mp4"),
+    webm: withBase("/demos/chatgpt/crumbs-chatgpt.webm"),
     image: conversation,
     alt: "A ChatGPT conversation with prompts and response headings in the Crumbs outline",
     caption: "Go back to your prompt or jump to a heading within a response.",
@@ -31,6 +32,7 @@ const previews = [
     id: "markdown",
     name: "Markdown",
     video: withBase("/demos/markdown/crumbs-md.mp4"),
+    webm: withBase("/demos/markdown/crumbs-md.webm"),
     image: markdown,
     alt: "A Markdown document in the Crumbs reader, with its headings in an outline",
     caption:
@@ -40,6 +42,7 @@ const previews = [
     id: "json",
     name: "JSON",
     video: withBase("/demos/json/crumbs-json-v2.mp4"),
+    webm: withBase("/demos/json/crumbs-json-v2.webm"),
     image: json,
     alt: "The Crumbs JSON reader with a nested response and a searchable outline",
     caption:
@@ -173,61 +176,63 @@ const tools = [
     </div>
     <div class="showcase-frame">
       {
-        previews.map(({ id, name, image, alt, caption, video }, index) => (
-          <figure
-            class="mockup-window showcase-panel"
-            id={`preview-${id}`}
-            role="tabpanel"
-            aria-labelledby={`tab-${id}`}
-            tabindex="0"
-            hidden={index > 0}
-          >
-            <div class="mockup-toolbar" aria-hidden="true">
-              <>
-                <span />
-                <span />
-                <span />
-              </>
-              <p>{name}</p>
-            </div>
-            {video ? (
-              <ProductDemo id={`demo-${id}`} {name} {video}>
+        previews.map(
+          ({ id, name, image, alt, caption, video, webm }, index) => (
+            <figure
+              class="mockup-window showcase-panel"
+              id={`preview-${id}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${id}`}
+              tabindex="0"
+              hidden={index > 0}
+            >
+              <div class="mockup-toolbar" aria-hidden="true">
+                <>
+                  <span />
+                  <span />
+                  <span />
+                </>
+                <p>{name}</p>
+              </div>
+              {video ? (
+                <ProductDemo id={`demo-${id}`} {name} {video} {webm}>
+                  <Image
+                    src={image}
+                    {alt}
+                    width={1440}
+                    layout="constrained"
+                    format="webp"
+                    loading="lazy"
+                  />
+                  <span class="showcase-caption" slot="caption">
+                    {caption}
+                  </span>
+                </ProductDemo>
+              ) : (
                 <Image
                   src={image}
                   {alt}
                   width={1440}
                   layout="constrained"
                   format="webp"
-                  loading="lazy"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchpriority={index === 0 ? "high" : undefined}
                 />
-                <span class="showcase-caption" slot="caption">
-                  {caption}
-                </span>
-              </ProductDemo>
-            ) : (
-              <Image
-                src={image}
-                {alt}
-                width={1440}
-                layout="constrained"
-                format="webp"
-                loading={index === 0 ? "eager" : "lazy"}
-                fetchpriority={index === 0 ? "high" : undefined}
-              />
-            )}
-            {!video && (
-              <figcaption class="showcase-caption">
-                <span>{caption}</span>
-                <a
-                  class="button button-secondary showcase-example"
-                  href={withBase("/field-notes/")}
-                >
-                  Open live example
-                </a>
-              </figcaption>
-            )}
-          </figure>
-        ))
+              )}
+              {!video && (
+                <figcaption class="showcase-caption">
+                  <span>{caption}</span>
+                  <a
+                    class="button button-secondary showcase-example"
+                    href={withBase("/field-notes/")}
+                  >
+                    Open live example
+                  </a>
+                </figcaption>
+              )}
+            </figure>
+          ),
+        )
       }
       <div class="showcase-progress" aria-hidden="true">
         <span data-showcase-progress></span>
@@ -459,17 +464,13 @@ const tools = [
 </SiteLayout>
 
 <script>
+  import { loadProductDemoVideo } from "../scripts/product-demo-video";
+
   const showcase = document.querySelector("[data-showcase]");
   if (showcase) {
     const tabs = Array.from(
       showcase.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
     );
-
-    function prepareVideo(video: HTMLVideoElement, source: string) {
-      if (video.hasAttribute("src")) return;
-      video.preload = "auto";
-      video.src = source;
-    }
 
     const progress = showcase.querySelector<HTMLElement>(
       "[data-showcase-progress]",
@@ -521,7 +522,7 @@ const tools = [
             "[data-product-play]",
           );
           if (manual && selected && video && playLink)
-            prepareVideo(video, playLink.href);
+            loadProductDemoVideo(video, playLink.href, "auto");
           if (!selected) video?.pause();
         }
       }
