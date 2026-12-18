@@ -1,0 +1,44 @@
+---
+import ArticleLayout from "../layouts/ArticleLayout.astro";
+import { Content, frontmatter } from "../../reader.md";
+---
+
+<ArticleLayout frontmatter={{ ...frontmatter, outlineDemo: true }}>
+  <button
+    class="button button-secondary crumbs-demo-hero-activate field-notes-demo"
+    type="button"
+    data-crumbs-demo-activate
+    aria-controls="crumbs-demo-outline"
+    aria-pressed="false"
+    hidden
+  >
+    <span data-crumbs-demo-hero-label>Try crumbs on this site</span>
+    <span data-crumbs-demo-hero-arrow aria-hidden="true">→</span>
+  </button>
+  <div class="field-notes-content">
+    <Content />
+  </div>
+</ArticleLayout>
+
+<style>
+  .field-notes-demo {
+    float: right;
+    margin: 0 0 12px 16px;
+  }
+  .field-notes-content :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .field-notes-content :global(table) {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .field-notes-content :global(pre) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+</style>

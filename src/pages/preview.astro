@@ -216,7 +216,15 @@ const tools = [
               />
             )}
             {!video && (
-              <figcaption class="showcase-caption">{caption}</figcaption>
+              <figcaption class="showcase-caption">
+                <span>{caption}</span>
+                <a
+                  class="button button-secondary showcase-example"
+                  href={withBase("/field-notes/")}
+                >
+                  Open live example
+                </a>
+              </figcaption>
             )}
           </figure>
         ))
@@ -718,6 +726,13 @@ const tools = [
     min-height: 62px;
     justify-content: flex-start;
     padding: 9px clamp(12px, 2vw, 18px);
+  }
+
+  .showcase-example {
+    min-height: 40px;
+    margin-inline-start: auto;
+    padding: 6px 10px;
+    white-space: nowrap;
   }
 
   .showcase-caption {
