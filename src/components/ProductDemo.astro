@@ -7,6 +7,7 @@ interface Props {
 
 const { id, name, video } = Astro.props;
 const playLabel = `Play ${name} demo`;
+const hasCaption = Astro.slots.has("caption");
 ---
 
 <div class="product-demo" data-product-demo>
@@ -26,13 +27,17 @@ const playLabel = `Play ${name} demo`;
     playsinline
     preload="none"
     hidden></video>
-  <div
-    class:list={["demo-footer", { "with-caption": Astro.slots.has("caption") }]}
-  >
+  <div class:list={["demo-footer", { "with-caption": hasCaption }]}>
     <slot name="caption" />
-    <a class="button play" href={video} aria-controls={id} data-product-play
-      >{playLabel}</a
+    <a
+      class="button play"
+      href={video}
+      aria-label={playLabel}
+      aria-controls={id}
+      data-product-play
     >
+      {hasCaption ? "Play demo" : playLabel}
+    </a>
   </div>
 </div>
 
@@ -46,6 +51,7 @@ const playLabel = `Play ${name} demo`;
     const video = demo.querySelector("video");
     if (!poster || !image || !play || !video) continue;
     const label = play.textContent;
+    const accessibleLabel = play.getAttribute("aria-label") ?? "";
 
     for (const link of [poster, play]) {
       link.addEventListener("click", (event) => {
@@ -58,6 +64,7 @@ const playLabel = `Play ${name} demo`;
           poster.hidden = true;
           video.hidden = false;
           play.textContent = "Back to screenshot";
+          play.setAttribute("aria-label", "Back to screenshot");
           if (link === poster) video.focus();
           void video.play().catch(() => {});
         } else {
@@ -65,6 +72,7 @@ const playLabel = `Play ${name} demo`;
           video.hidden = true;
           poster.hidden = false;
           play.textContent = label;
+          play.setAttribute("aria-label", accessibleLabel);
         }
       });
     }
@@ -97,8 +105,27 @@ const playLabel = `Play ${name} demo`;
   }
 
   .demo-footer.with-caption {
-    min-height: 61px;
+    min-height: 62px;
+    gap: 8px 12px;
+    padding: 9px clamp(12px, 2vw, 18px);
     border-top: 1px solid var(--border);
+  }
+
+  .with-caption > :global(.showcase-caption) {
+    flex: 1 1 100px;
+  }
+
+  .with-caption .play {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 520px) {
+    .with-caption .play {
+      min-height: 40px;
+      padding-inline: 9px;
+      font-size: 12px;
+    }
   }
 
   .play {

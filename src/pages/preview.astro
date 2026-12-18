@@ -152,9 +152,6 @@ const tools = [
           ))
         }
       </div>
-      <button class="showcase-cycle" type="button" data-showcase-cycle hidden
-        >Pause rotation</button
-      >
     </div>
     <div class="showcase-frame">
       {
@@ -450,9 +447,6 @@ const tools = [
     const progress = showcase.querySelector<HTMLElement>(
       "[data-showcase-progress]",
     )!;
-    const cycleButton = showcase.querySelector<HTMLButtonElement>(
-      "[data-showcase-cycle]",
-    )!;
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const videos = Array.from(showcase.querySelectorAll("video"));
     const rotation = progress.animate(
@@ -460,11 +454,11 @@ const tools = [
       { duration: 7000, fill: "both" },
     );
     let activeIndex = 0;
-    let pausedByUser = false;
+    let manuallySelected = false;
 
     function updateRotation() {
       const paused =
-        pausedByUser ||
+        manuallySelected ||
         reducedMotion.matches ||
         document.hidden ||
         showcase!.matches(":hover, :has(:focus-visible)") ||
@@ -473,18 +467,19 @@ const tools = [
       else rotation.play();
     }
 
-    function updateCycleControl() {
-      cycleButton.hidden = reducedMotion.matches;
-      progress.parentElement!.hidden = reducedMotion.matches;
-      cycleButton.textContent = pausedByUser
-        ? "Resume rotation"
-        : "Pause rotation";
+    function updateProgress() {
+      progress.parentElement!.hidden =
+        manuallySelected || reducedMotion.matches;
       updateRotation();
     }
 
     function selectTab(activeTab: HTMLButtonElement, manual = true) {
       activeIndex = tabs.indexOf(activeTab);
       rotation.currentTime = 0;
+      if (manual) {
+        manuallySelected = true;
+        updateProgress();
+      }
       for (const tab of tabs) {
         const selected = tab === activeTab;
         tab.setAttribute("aria-selected", String(selected));
@@ -509,11 +504,7 @@ const tools = [
       selectTab(tabs[(activeIndex + 1) % tabs.length], false);
       updateRotation();
     };
-    cycleButton.addEventListener("click", () => {
-      pausedByUser = !pausedByUser;
-      updateCycleControl();
-    });
-    reducedMotion.addEventListener("change", updateCycleControl);
+    reducedMotion.addEventListener("change", updateProgress);
     document.addEventListener("visibilitychange", updateRotation);
     for (const event of [
       "pointerenter",
@@ -530,7 +521,7 @@ const tools = [
         true,
       );
     }
-    updateCycleControl();
+    updateProgress();
 
     for (const [index, tab] of tabs.entries()) {
       tab.addEventListener("click", () => selectTab(tab));
@@ -620,21 +611,7 @@ const tools = [
   }
 
   .showcase-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 16px;
-    margin-bottom: 12px;
-  }
-
-  .showcase-cycle {
-    min-height: 44px;
-    padding: 4px 0;
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font-size: 13px;
+    margin-bottom: 10px;
   }
 
   .showcase-tabs {
@@ -666,20 +643,23 @@ const tools = [
 
   .showcase-panel {
     margin: 0;
+    padding-bottom: 6px;
   }
 
   .showcase-progress {
     position: absolute;
-    inset: auto 1px 1px;
-    height: 3px;
+    inset: auto 16px 6px;
+    height: 2px;
     overflow: hidden;
-    border-radius: 3px;
+    border-radius: 999px;
+    background: var(--surface-soft);
     pointer-events: none;
   }
 
   .showcase-progress span {
     display: block;
     height: 100%;
+    border-radius: inherit;
     background: color-mix(in srgb, var(--accent) 52%, var(--surface));
     transform: scaleX(0);
     transform-origin: left;
@@ -707,12 +687,15 @@ const tools = [
   }
 
   .showcase-panel > figcaption {
-    min-height: 61px;
+    min-height: 62px;
+    justify-content: flex-start;
+    padding: 9px clamp(12px, 2vw, 18px);
   }
 
   .showcase-caption {
     color: var(--muted);
     font-size: 13px;
+    line-height: 1.45;
     letter-spacing: normal;
     text-transform: none;
   }
@@ -812,7 +795,19 @@ const tools = [
     .showcase-tabs {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .showcase-tabs button {
+      min-height: 36px;
+      padding: 4px 3px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .showcase-caption {
+      font-size: 12px;
     }
   }
 
