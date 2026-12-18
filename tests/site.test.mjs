@@ -12,6 +12,7 @@ const requiredRoutes = [
   "",
   "preview/",
   "features-preview/",
+  "features/",
   "field-notes/",
   "help/",
   "help/getting-started/",
@@ -76,8 +77,7 @@ test("all public routes are generated", async () => {
   }
 });
 
-test("the preview pages are excluded from indexing", async () => {
-  const home = await readFile(path.join(dist, "index.html"), "utf8");
+test("launch pages are indexable and old previews redirect", async () => {
   const files = (await readdir(dist)).filter((file) =>
     /^sitemap-\d+\.xml$/.test(file),
   );
@@ -87,18 +87,27 @@ test("the preview pages are excluded from indexing", async () => {
     )
   ).join("");
 
-  for (const route of ["preview", "features-preview"]) {
-    const preview = await readFile(
-      path.join(dist, route, "index.html"),
-      "utf8",
+  for (const route of ["", "features/"]) {
+    const html = await readFile(path.join(dist, route, "index.html"), "utf8");
+    assert.doesNotMatch(html, /<meta name="robots" content="noindex"/);
+    assert.ok(
+      html.includes(`<link rel="canonical" href="${siteOrigin}/${route}"`),
     );
-    assert.match(preview, /<meta name="robots" content="noindex"/);
-    assert.match(preview, /data-pagefind-ignore="all"/);
+    assert.ok(sitemap.includes(`<loc>${siteOrigin}/${route}</loc>`));
+  }
+
+  for (const [route, target] of [
+    ["preview", "/"],
+    ["features-preview", "/features/"],
+  ]) {
+    const html = await readFile(path.join(dist, route, "index.html"), "utf8");
+    assert.match(html, /<meta name="robots" content="noindex"/);
+    assert.ok(html.includes(`content="0;url=${target}"`));
+    assert.ok(
+      html.includes(`<link rel="canonical" href="${siteOrigin}${target}"`),
+    );
     assert.ok(!sitemap.includes(`${siteOrigin}/${route}/`));
   }
-  assert.doesNotMatch(home, /<meta name="robots" content="noindex"/);
-  assert.doesNotMatch(home, /href="\/preview\//);
-  assert.ok(sitemap.includes(`<loc>${siteOrigin}/</loc>`));
 });
 
 test("the build contains no stale repository base paths", async () => {
@@ -170,12 +179,7 @@ test("landing and help pages include the controlled outline demo", async () => {
   assert.match(landing, /data-crumbs-demo-root/);
   assert.match(landing, /data-crumbs-demo-activate/);
   assert.match(landing, /data-crumbs-demo-heading/);
-  assert.doesNotMatch(landing, /data-crumbs-demo-level="3"/);
-  const preview = await readFile(
-    path.join(dist, "preview", "index.html"),
-    "utf8",
-  );
-  const subheadings = preview.match(
+  const subheadings = landing.match(
     /<h3\b[^>]*data-crumbs-demo-level="3"[^>]*>/g,
   );
   assert.equal(subheadings?.length, 9);

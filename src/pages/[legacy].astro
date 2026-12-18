@@ -5,6 +5,22 @@ import { withBase } from "../lib/paths";
 export function getStaticPaths() {
   return [
     {
+      params: { legacy: "preview" },
+      props: {
+        label: "Crumbs homepage",
+        destination: "/",
+        retiredPreview: true,
+      },
+    },
+    {
+      params: { legacy: "features-preview" },
+      props: {
+        label: "Crumbs features",
+        destination: "/features/",
+        retiredPreview: true,
+      },
+    },
+    {
       params: { legacy: "getting-started" },
       props: {
         label: "Getting Started",
@@ -32,22 +48,24 @@ export function getStaticPaths() {
   ];
 }
 
-const { label, destination } = Astro.props;
+const { label, destination, retiredPreview = false } = Astro.props;
 const target = withBase(destination);
 ---
 
 <SiteLayout
   title={`${label} moved`}
-  description={`The ${label} guide has moved into the Crumbs help center.`}
+  description={`${label} has a new address.`}
+  noindex={retiredPreview}
+  canonicalPath={retiredPreview ? target : undefined}
   bodyClass="article-page"
 >
   <meta http-equiv="refresh" content={`0;url=${target}`} slot="head" />
   <div class="redirect-card shell">
-    <p class="eyebrow"><span class="small-dot"></span>Guide moved</p>
+    <p class="eyebrow"><span class="small-dot"></span>Page moved</p>
     <h1>{label} has a new address.</h1>
     <p>
       You should be redirected automatically. If not, <a href={target}
-        >open the guide</a
+        >open the page</a
       >.
     </p>
   </div>

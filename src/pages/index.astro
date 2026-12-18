@@ -1,79 +1,163 @@
 ---
 import { Image } from "astro:assets";
+import ProductDemo from "../components/ProductDemo.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
-import markdownRaw from "../assets/images/mockups/markdown-raw.png";
-import markdownReader from "../assets/images/mockups/markdown-reader.png";
-import heroExpanded from "../assets/images/mockups/hero-expanded.png";
-import heroCollapsed from "../assets/images/mockups/hero-collapsed.png";
-import jsonRendered from "../assets/images/mockups/json-rendered.png";
+import pageOutline from "../assets/images/mockups/hero-expanded.png";
 import conversation from "../assets/images/mockups/chatgpt-conversation.png";
-import searchHeadings from "../assets/images/mockups/search-headings.png";
+import markdown from "../assets/images/mockups/markdown-reader.png";
+import json from "../assets/images/mockups/json-rendered.png";
 import { withBase } from "../lib/paths";
+
+const installUrl =
+  "https://chromewebstore.google.com/detail/crumbs-page-outline-markd/galemnojdnjhconjmcgnmmdadildchoi?utm_source=crumbs-app&utm_medium=website&utm_campaign=landing_page";
+
+const previews = [
+  {
+    id: "pages",
+    name: "Long pages",
+    image: pageOutline,
+    alt: "A Field Notes article with its Crumbs outline open beside it",
+    caption: "See the headings and jump straight to the section you need.",
+  },
+  {
+    id: "chats",
+    name: "ChatGPT",
+    video: withBase("/demos/chatgpt/crumbs-chatgpt.mp4"),
+    webm: withBase("/demos/chatgpt/crumbs-chatgpt.webm"),
+    image: conversation,
+    alt: "A ChatGPT conversation with prompts and response headings in the Crumbs outline",
+    caption: "Go back to your prompt or jump to a heading within a response.",
+  },
+  {
+    id: "markdown",
+    name: "Markdown",
+    video: withBase("/demos/markdown/crumbs-md.mp4"),
+    webm: withBase("/demos/markdown/crumbs-md.webm"),
+    image: markdown,
+    alt: "A Markdown document in the Crumbs reader, with its headings in an outline",
+    caption:
+      "Read formatted Markdown in the browser, then switch back to the source.",
+  },
+  {
+    id: "json",
+    name: "JSON",
+    video: withBase("/demos/json/crumbs-json-v2.mp4"),
+    webm: withBase("/demos/json/crumbs-json-v2.webm"),
+    image: json,
+    alt: "The Crumbs JSON reader with a nested response and a searchable outline",
+    caption:
+      "Fold away the branches you don’t need and search the ones you’ve closed.",
+  },
+];
+
+const scenarios = [
+  {
+    id: "find-a-chatgpt-reply",
+    title: "“It was somewhere in this chat.”",
+    without:
+      "Scroll back through the replies and skim until you recognize the answer.",
+    withCrumbs:
+      "Scan your prompts in the outline and jump back to the response you wanted.",
+  },
+  {
+    id: "find-a-page-section",
+    title: "You know the section, just not the words.",
+    without: "Guess a keyword and cycle through matches until one looks right.",
+    withCrumbs:
+      "Scan the headings to see how the page is organized, then pick a section.",
+  },
+  {
+    id: "find-a-json-field",
+    title: "One field in a wall of JSON.",
+    without:
+      "Follow a trail of braces to work out which object the field belongs to.",
+    withCrumbs:
+      "Open the response at the depth you choose and search inside collapsed branches.",
+  },
+];
+
+const tools = [
+  ["Table of contents extension", "Jump to headings on long web pages."],
+  ["ChatGPT navigator", "Move between messages in a conversation."],
+  [
+    "Markdown or JSON viewer",
+    "Read formatted Markdown or browse structured JSON.",
+  ],
+];
+
+const legacyFeatureSections = [
+  "appearance",
+  "appearance-accent",
+  "appearance-glazed",
+  "appearance-plain",
+  "appearance-quick-controls",
+  "chatgpt-outline",
+  "features",
+  "json-copy-data",
+  "json-large-documents",
+  "json-reader",
+  "json-rendered-or-raw",
+  "json-repeated-records",
+  "json-search-response",
+  "markdown-code-blocks",
+  "markdown-diagrams",
+  "markdown-local-files",
+  "markdown-reader",
+  "markdown-real-documents",
+  "outline-collapse-groups",
+  "outline-copy-section-link",
+  "outline-hover-preview",
+  "outline-move-with-document",
+  "outline-search-and-depth",
+  "page-outline",
+];
 ---
 
 <SiteLayout
-  title="Crumbs"
-  description="Navigate long pages and ChatGPT conversations with a searchable outline, and read standalone Markdown and JSON in Chrome."
-  bodyClass="landing-page"
+  title="Table of Contents & ChatGPT Navigator for Chrome"
+  description="Add a searchable table of contents to long pages, jump to headings within ChatGPT responses, and view Markdown and JSON in Chrome. Free, with no account required."
+  bodyClass="landing-page home-preview"
   outlineDemo
 >
-  <section class="hero shell">
+  <a slot="header-features" href={withBase("/features/")}>Features</a>
+  <a
+    slot="header-action"
+    class="button button-primary header-install"
+    href={`${installUrl}&utm_content=header_install`}
+    aria-label="Add to Chrome"
+  >
+    <span class="header-install-label">Add to Chrome</span>
+    <svg
+      class="header-install-icon"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.65"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9"></circle>
+      <circle cx="12" cy="12" r="3.5"></circle>
+      <path d="M12 8.5h8.3M9 13.75 4.85 6.55m10.18 7.2-4.15 7.18"></path>
+    </svg>
+  </a>
+
+  <section class="hero home-hero shell">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="small-dot"></span>Navigate any page</p>
-      <h1
-        id="landing-top"
-        data-crumbs-demo-heading
-        data-crumbs-demo-level="1"
-        data-crumbs-demo-label="Keep your place. Find what matters."
-      >
-        Keep your place.<br /><span>Find what matters.</span>
+      <h1 id="landing-top" data-crumbs-demo-heading data-crumbs-demo-level="1">
+        Stop scrolling to <span>find your place.</span>
       </h1>
       <p class="hero-lede">
-        Crumbs turns page headings and ChatGPT conversations into focused
-        outlines, and gives standalone Markdown and JSON a clean, browseable
-        view—entirely local and private.
+        Crumbs adds a searchable table of contents to long web pages. Jump to a
+        prompt or a heading within a ChatGPT response, and open Markdown and
+        JSON files right in Chrome.
       </p>
-      <p class="hero-price">Free for Chrome.</p>
       <div class="hero-actions">
         <a
           class="button button-primary"
-          href="https://chromewebstore.google.com/detail/crumbs-page-outline-markd/galemnojdnjhconjmcgnmmdadildchoi?utm_source=crumbs-app&utm_medium=website&utm_campaign=landing_page&utm_content=hero_install"
-        >
-          <svg
-            class="chrome-install-icon"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <defs>
-              <mask id="hero-chrome-icon-mask">
-                <circle cx="12" cy="12" r="10" fill="white"></circle>
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="4.2"
-                  fill="none"
-                  stroke="black"
-                  stroke-width="0.9"></circle>
-                <path
-                  d="M12 7.8H21.1M8.36 14.1 3.8 6.2M15.64 14.1 11.1 22"
-                  fill="none"
-                  stroke="black"
-                  stroke-width="0.9"></path>
-              </mask>
-            </defs>
-            <circle
-              cx="12"
-              cy="12"
-              r="10"
-              fill="currentColor"
-              mask="url(#hero-chrome-icon-mask)"></circle>
-          </svg>
-          Get it in Chrome
-        </a>
-        <a class="button button-secondary" href={withBase("/help/")}
-          >Browse help</a
+          href={`${installUrl}&utm_content=hero_install`}>Add to Chrome</a
         >
         <button
           class="button button-secondary crumbs-demo-hero-activate"
@@ -87,561 +171,774 @@ import { withBase } from "../lib/paths";
           <span data-crumbs-demo-hero-arrow aria-hidden="true">→</span>
         </button>
       </div>
-      <p class="availability-note">Available now on the Chrome Web Store.</p>
-    </div>
-
-    <div class="hero-visual">
-      <figure class="product-preview mockup-window mockup-window-hero">
-        <div class="mockup-toolbar" aria-hidden="true">
-          <span></span><span></span><span></span>
-          <p>A long page, made navigable</p>
-        </div>
-        <div class="hero-screenshot-composite">
-          <Image
-            src={heroExpanded}
-            alt="Crumbs expanded outline beside the Field Notes article"
-            width={1600}
-            layout="constrained"
-            format="webp"
-            quality={90}
-            loading="eager"
-            fetchpriority="high"
-          />
-          <svg
-            class="hero-collapsed-inset"
-            viewBox="2650 470 230 700"
-            role="img"
-            aria-label="Collapsed Crumbs heading rail and quick controls"
-          >
-            <image href={heroCollapsed.src} width="2880" height="1618" />
-          </svg>
-        </div>
-        <figcaption>
-          <span><i></i>Real extension states</span>
-          <span>Collapsed · Expanded</span>
-        </figcaption>
-      </figure>
-      <nav class="hero-highlights" aria-label="Crumbs features at a glance">
-        <a href="#page-outline">Outline navigation</a>
-        <a href="#page-outline">Search and depth</a>
-        <a href="#chatgpt-outline">ChatGPT outline</a>
-        <a href="#markdown-reader">Markdown + JSON</a>
-        <a href="#privacy">Private by design</a>
-      </nav>
-    </div>
-  </section>
-
-  <section class="section shell" id="features">
-    <div class="section-intro">
-      <p class="eyebrow">
-        <span class="small-dot"></span>Made for your reading flow
+      <p class="availability-note">
+        Free for desktop Chrome · No account required
       </p>
-      <h2
-        data-crumbs-demo-heading
-        data-crumbs-demo-level="2"
-        data-crumbs-demo-target="features"
-        data-crumbs-demo-label="Less hunting. More understanding."
-      >
-        Less hunting.<br />More understanding.
-      </h2>
-      <p>
-        Move through dense pages with a compact set of tools that stay out of
-        the way until you need them.
-      </p>
-    </div>
-    <nav class="feature-index" aria-label="Feature details">
-      <a href="#page-outline">
-        <span>01</span>
-        <strong>Page outline</strong>
-        <small>Collapse, preview, and jump between headings</small>
-      </a>
-      <a href="#chatgpt-outline">
-        <span>02</span>
-        <strong>ChatGPT conversation outline</strong>
-        <small>Search a long ChatGPT chat and jump to the part you need</small>
-      </a>
-      <a href="#markdown-reader">
-        <span>03</span>
-        <strong>Markdown reader</strong>
-        <small>Render rich documents or return to raw source</small>
-      </a>
-      <a href="#json-reader">
-        <span>04</span>
-        <strong>JSON reader</strong>
-        <small>Search, group, and copy deeply nested data</small>
-      </a>
-      <a href="#appearance">
-        <span>05</span>
-        <strong>Appearance</strong>
-        <small>Choose Glazed or Plain in light or dark</small>
-      </a>
-    </nav>
-  </section>
-
-  <section class="feature-detail shell" id="page-outline">
-    <div class="feature-detail-copy">
-      <p class="feature-kicker"><span>01</span>Navigate long pages</p>
-      <h2
-        data-crumbs-demo-heading
-        data-crumbs-demo-level="2"
-        data-crumbs-demo-target="page-outline"
-      >
-        A living outline that knows when to get out of the way.
-      </h2>
-      <p class="feature-lede">
-        Crumbs turns meaningful headings into a compact hierarchy, follows your
-        current section, and folds back into a narrow rail whenever it is not
-        hovered or pinned.
-      </p>
-      <ul class="feature-points">
-        <li>
-          <strong id="outline-move-with-document"
-            >Move with the document.</strong
-          >
-          Click a heading to scroll smoothly to it and briefly highlight the destination
-          on the page.
-        </li>
-        <li>
-          <strong id="outline-hover-preview"
-            >Preview without losing your flow.</strong
-          >
-          Hold <kbd>Shift</kbd> and hover over headings to move between sections
-          quickly, without changing the URL or adding a page highlight.
-        </li>
-        <li>
-          <strong id="outline-collapse-groups">Collapse nested groups.</strong>
-          Fold finished branches away, then reveal them again when you need their
-          detail.
-        </li>
-        <li>
-          <strong id="outline-copy-section-link"
-            >Copy a link to the exact section.</strong
-          >
-          Crumbs reuses a stable page anchor when one exists and can create a text-fragment
-          link like Chrome's Copy link to highlight.
-        </li>
-        <li>
-          <strong id="outline-search-and-depth"
-            >Search, then choose a depth.</strong
-          >
-          Filter headings by text or show only levels through H1, H2, H3, and beyond.
-          Hover a truncated heading to see its complete text in a tooltip.
-        </li>
-      </ul>
-    </div>
-    <figure class="feature-visual mockup-window">
-      <div class="mockup-toolbar" aria-hidden="true">
-        <span></span><span></span><span></span><p>Find a heading</p>
-      </div>
-      <Image
-        src={searchHeadings}
-        alt="Crumbs filtering a page outline to headings matching the word read"
-        width={1383}
-        layout="constrained"
-        format="webp"
-        quality={90}
-        loading="lazy"
-        decoding="async"
-      />
-      <figcaption>
-        <span><i></i>Search in place</span><span>Only matching headings</span>
-      </figcaption>
-    </figure>
-  </section>
-
-  <section
-    class="feature-detail feature-detail-reversed shell"
-    id="chatgpt-outline"
-  >
-    <div class="feature-detail-copy">
-      <p class="feature-kicker"><span>02</span>ChatGPT conversation outline</p>
-      <h2
-        data-crumbs-demo-heading
-        data-crumbs-demo-level="2"
-        data-crumbs-demo-target="chatgpt-outline"
-      >
-        Follow the conversation.
-      </h2>
-      <p class="feature-lede">
-        Search a long ChatGPT chat and jump straight to the part you need.
-      </p>
-      <ul class="feature-points">
-        <li>
-          <strong>Find the exchange you need.</strong> Jump to a prompt, response,
-          or heading within a response.
-        </li>
-        <li>
-          <strong>Explore a response’s structure.</strong> Expand its headings to
-          reach the part you want to revisit.
-        </li>
-        <li>
-          <strong>Keep time in view.</strong> Show optional message timestamps, with
-          approximate times remembered locally when enabled.
-        </li>
-      </ul>
-      <a class="feature-link" href={withBase("/help/chatgpt/")}
-        >Explore ChatGPT outlines <span aria-hidden="true">→</span></a
-      >
-    </div>
-    <figure class="feature-visual mockup-window">
-      <div class="mockup-toolbar" aria-hidden="true">
-        <span></span><span></span><span></span><p>
-          A long conversation, made navigable
-        </p>
-      </div>
-      <Image
-        src={conversation}
-        alt="ChatGPT conversation with prompts, response headings, and a message timestamp in the Crumbs outline"
-        width={1600}
-        layout="constrained"
-        format="webp"
-        quality={90}
-        loading="lazy"
-      />
-      <figcaption>
-        <span><i></i>ChatGPT conversation outline</span><span
-          >Prompts · Responses · Headings</span
-        >
-      </figcaption>
-    </figure>
-  </section>
-
-  <section class="feature-band" id="markdown-reader">
-    <div class="feature-detail feature-detail-reader shell">
-      <div class="feature-detail-copy">
-        <p class="feature-kicker"><span>03</span>Read Markdown</p>
-        <h2
-          data-crumbs-demo-heading
-          data-crumbs-demo-level="2"
-          data-crumbs-demo-target="markdown-reader"
-        >
-          Readable when you want it. Raw when you need it.
-        </h2>
-        <p class="feature-lede">
-          Open standalone Markdown from the web or from local files, then move
-          between a calm rendered document and its original source.
-        </p>
-        <ul class="feature-points">
-          <li>
-            <strong id="markdown-real-documents"
-              >Built for real documents.</strong
-            >
-            Read common Markdown plus GitHub-Flavored Markdown features such as tables,
-            task lists, strikethrough, autolinks, and alerts.
-          </li>
-          <li>
-            <strong id="markdown-diagrams">Diagrams stay useful.</strong>
-            Mermaid diagrams include zoom, pan, reset, and source-copy controls.
-          </li>
-          <li>
-            <strong id="markdown-code-blocks">Code remains practical.</strong>
-            Syntax-highlighted code blocks include quick copy and per-block line
-            wrapping.
-          </li>
-          <li>
-            <strong id="markdown-local-files">Local files are supported.</strong
-            >
-            Enable local Markdown in Crumbs and grant Chrome file access once; the
-            document itself remains on your device.
-          </li>
-        </ul>
-        <a class="feature-link" href={withBase("/help/markdown-reader/")}
-          >Explore Markdown support <span aria-hidden="true">→</span></a
-        >
-      </div>
-      <div class="reader-compare" aria-label="Rendered and Raw Markdown views">
-        <figure class="reader-shot">
-          <div class="shot-label">
-            <span>Rendered</span><small>Readable view</small>
-          </div>
-          <Image
-            src={markdownReader}
-            alt="A Markdown reading guide rendered in light mode with the Crumbs outline open"
-            width={1380}
-            layout="constrained"
-            format="webp"
-            quality={90}
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
-        <figure class="reader-shot reader-shot-raw">
-          <div class="shot-label">
-            <span>Raw</span><small>Original source</small>
-          </div>
-          <Image
-            src={markdownRaw}
-            alt="A Markdown document in Raw view with the Crumbs outline open"
-            width={1378}
-            layout="constrained"
-            format="webp"
-            quality={90}
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
-      </div>
     </div>
   </section>
 
   <section
-    class="json-feature-band"
-    id="json-reader"
-    data-crumbs-demo-surface="dark"
-    data-crumbs-demo-tint="#17191d"
+    class="showcase shell"
+    aria-label="Crumbs product demos"
+    data-showcase
   >
-    <div
-      class="feature-detail feature-detail-json feature-detail-reversed shell"
-    >
-      <div class="feature-detail-copy">
-        <p class="feature-kicker"><span>04</span>Explore JSON</p>
-        <h2
-          data-crumbs-demo-heading
-          data-crumbs-demo-level="2"
-          data-crumbs-demo-target="json-reader"
-        >
-          See the structure before the noise.
-        </h2>
-        <p class="feature-lede">
-          Turn standalone JSON responses into a collapsible tree, then search
-          and copy the exact field you need without leaving the tab.
-        </p>
-        <ul class="feature-points">
-          <li>
-            <strong id="json-rendered-or-raw"
-              >Rendered or source-faithful Raw.</strong
+    <div class="showcase-controls">
+      <div class="showcase-tabs" role="tablist" aria-label="Crumbs previews">
+        {
+          previews.map(({ id, name }, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${id}`}
+              aria-controls={`preview-${id}`}
+              aria-selected={index === 0 ? "true" : "false"}
+              tabindex={index === 0 ? 0 : -1}
             >
-            Explore nested objects and arrays, or return to the original decoded
-            response text at any time.
-          </li>
-          <li>
-            <strong id="json-search-response"
-              >Search the entire response.</strong
-            >
-            Find keys, values, or JSON Pointer paths—even inside collapsed and not-yet-mounted
-            branches.
-          </li>
-          <li>
-            <strong id="json-repeated-records"
-              >Understand repeated records.</strong
-            >
-            Grouped fields summarize occurrences, types, and small distinct-value
-            counts across arrays.
-          </li>
-          <li>
-            <strong id="json-copy-data">Copy without changing the data.</strong>
-            Copy raw JSON, exact values, properties, JSON Pointers, or JSONPath-style
-            locations without rounding large integers.
-          </li>
-          <li>
-            <strong id="json-large-documents"
-              >Stay responsive on large documents.</strong
-            >
-            Collections load progressively. Set the initial expansion depth and choose
-            a modifier to expand branches within rendering limits.
-          </li>
-        </ul>
-        <a class="feature-link" href={withBase("/help/json-reader/")}
-          >Explore JSON support <span aria-hidden="true">→</span></a
-        >
+              {name}
+            </button>
+          ))
+        }
       </div>
-
-      <figure
-        class="json-product-preview"
-        aria-label="Crumbs Rendered JSON reader with schema search results"
-      >
-        <Image
-          src={jsonRendered}
-          alt="Crumbs JSON reader displaying the package.json schema with nested definitions and outline search results"
-          width={1600}
-          layout="constrained"
-          format="webp"
-          quality={90}
-          loading="lazy"
-        />
-        <figcaption>
-          <span><i></i>Rendered response</span>
-          <span>Search · Explore · Copy</span>
-        </figcaption>
-      </figure>
+    </div>
+    <div class="showcase-frame">
+      {
+        previews.map(
+          ({ id, name, image, alt, caption, video, webm }, index) => (
+            <figure
+              class="mockup-window showcase-panel"
+              id={`preview-${id}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${id}`}
+              tabindex="0"
+              hidden={index > 0}
+            >
+              <div class="mockup-toolbar" aria-hidden="true">
+                <>
+                  <span />
+                  <span />
+                  <span />
+                </>
+                <p>{name}</p>
+              </div>
+              {video ? (
+                <ProductDemo id={`demo-${id}`} {name} {video} {webm}>
+                  <Image
+                    src={image}
+                    {alt}
+                    width={1440}
+                    layout="constrained"
+                    format="webp"
+                    loading="lazy"
+                  />
+                  <span class="showcase-caption" slot="caption">
+                    {caption}
+                  </span>
+                </ProductDemo>
+              ) : (
+                <Image
+                  src={image}
+                  {alt}
+                  width={1440}
+                  layout="constrained"
+                  format="webp"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchpriority={index === 0 ? "high" : undefined}
+                />
+              )}
+              {!video && (
+                <figcaption class="showcase-caption">
+                  <span>{caption}</span>
+                  <a
+                    class="button button-secondary showcase-example"
+                    href={withBase("/field-notes/")}
+                  >
+                    Open live example
+                  </a>
+                </figcaption>
+              )}
+            </figure>
+          ),
+        )
+      }
+      <div class="showcase-progress" aria-hidden="true">
+        <span data-showcase-progress></span>
+      </div>
     </div>
   </section>
 
-  <section
-    class="feature-detail feature-detail-appearance shell"
-    id="appearance"
-  >
-    <div class="feature-detail-copy">
-      <p class="feature-kicker"><span>05</span>Make it yours</p>
-      <h2
-        data-crumbs-demo-heading
-        data-crumbs-demo-level="2"
-        data-crumbs-demo-target="appearance"
-      >
-        Blend into the page—or hold a clear edge.
-      </h2>
-      <p class="feature-lede">
-        The interaction stays consistent while the surface adapts to the kind of
-        page you are reading.
-      </p>
-      <ul class="feature-points">
-        <li>
-          <strong id="appearance-glazed">Glazed adapts.</strong>
-          Its translucent, glass-like surface samples the page behind it and adjusts
-          its tint and light or dark treatment automatically.
-        </li>
-        <li>
-          <strong id="appearance-plain">Plain stays solid.</strong>
-          Choose a solid Light, Dark, or System appearance for stronger separation
-          from the page.
-        </li>
-        <li>
-          <strong id="appearance-accent">Add one quiet accent.</strong>
-          Choose Toast, Ube, Blueberry, Velvet, Custard, or Matcha across the outline,
-          settings, and destination highlights.
-        </li>
-        <li>
-          <strong id="appearance-quick-controls"
-            >Keep only useful controls nearby.</strong
-          >
-          Dock left or right and independently show or hide the Top, Bottom, and
-          Dock quick buttons.
-        </li>
-      </ul>
-    </div>
-    <figure class="feature-visual appearance-visual">
-      <img
-        src={withBase("/images/mockups/appearance-controls.png")}
-        alt="Crumbs appearance settings showing Glazed and Plain styles, six accents, and outline visibility controls"
-        width="1280"
-        height="720"
-        loading="lazy"
-        decoding="async"
-      />
-    </figure>
-  </section>
-
-  <section class="privacy-section" id="privacy">
-    <div class="shell privacy-grid">
-      <div class="privacy-copy">
-        <p class="eyebrow eyebrow-light">
-          <span class="small-dot"></span>Privacy by design
-        </p>
-        <h2
-          data-crumbs-demo-heading
-          data-crumbs-demo-level="2"
-          data-crumbs-demo-target="privacy"
-        >
-          Your reading stays on your device.
+  <section class="home-band" aria-labelledby="workflow">
+    <div class="section shell">
+      <div class="section-intro">
+        <h2 id="workflow" data-crumbs-demo-heading data-crumbs-demo-level="2">
+          You’ve been here.
         </h2>
         <p>
-          Crumbs processes page headings, ChatGPT conversations, and eligible
-          Markdown and JSON locally. It has no account system, analytics,
-          advertising, telemetry, or developer-operated backend.
+          You know the answer is on the page. Finding it is the part that takes
+          work.
         </p>
-        <a href={withBase("/privacy/")}
-          >Read the full privacy policy <span aria-hidden="true">→</span></a
-        >
       </div>
-      <ul class="privacy-list" aria-label="Privacy highlights">
-        <li>
-          <span>01</span><div>
-            <strong>No account required</strong><p>
-              There is no Crumbs profile to create or maintain.
-            </p>
-          </div>
-        </li>
-        <li>
-          <span>02</span><div>
-            <strong>Preferences stay local</strong><p>
-              Appearance, shortcuts, rules, and reader settings use Chrome's
-              local extension storage.
-            </p>
-          </div>
-        </li>
-        <li>
-          <span>03</span><div>
-            <strong>No page-content backend</strong><p>
-              Crumbs does not transmit handled page content or saved preferences
-              to the developer.
-            </p>
-          </div>
-        </li>
-      </ul>
+      <div class="scenarios">
+        {
+          scenarios.map(({ id, title, without, withCrumbs }) => (
+            <article class="scenario">
+              <h3 {id} data-crumbs-demo-heading data-crumbs-demo-level="3">
+                {title}
+              </h3>
+              <dl>
+                <div>
+                  <>
+                    <dt>Without Crumbs</dt>
+                    <dd>{without}</dd>
+                  </>
+                </div>
+                <div>
+                  <>
+                    <dt>With Crumbs</dt>
+                    <dd>{withCrumbs}</dd>
+                  </>
+                </div>
+              </dl>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </section>
 
-  <section class="section shell faq-section">
+  <section class="section shell" aria-labelledby="compare">
+    <div class="section-intro">
+      <h2 id="compare" data-crumbs-demo-heading data-crumbs-demo-level="2">
+        One extension, more ways to jump.
+      </h2>
+      <p>
+        See how much of a page or conversation you can navigate from the
+        outline.
+      </p>
+    </div>
+    <div class="comparison">
+      <div class="comparison-card">
+        <h3
+          id="single-purpose-tools"
+          data-crumbs-demo-heading
+          data-crumbs-demo-level="3"
+        >
+          What single-purpose tools do
+        </h3>
+        <dl>
+          {
+            tools.map(([name, detail]) => (
+              <div>
+                <>
+                  <dt>{name}</dt>
+                  <dd>{detail}</dd>
+                </>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="comparison-card comparison-crumbs">
+        <h3
+          id="crumbs-advantages"
+          data-crumbs-demo-heading
+          data-crumbs-demo-level="3"
+        >
+          Where Crumbs goes further
+        </h3>
+        <dl>
+          <div>
+            <dt>Every heading level and dark mode, free</dt><dd>
+              See the full H1–H6 outline, or show just the levels you need.
+            </dd>
+          </div>
+          <div>
+            <dt>Jump to headings within ChatGPT responses</dt><dd>
+              Go straight to the code example or recommendation buried in a long
+              reply.
+              <span class="guide-links">
+                <a class="guide-link" href={withBase("/help/chatgpt/")}>
+                  ChatGPT guide <span aria-hidden="true">→</span>
+                </a>
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt>Markdown and JSON readers</dt><dd>
+              Read rendered Markdown, search nested JSON, or switch to the raw
+              file.
+              <span class="guide-links">
+                <a class="guide-link" href={withBase("/help/markdown-reader/")}>
+                  Markdown guide <span aria-hidden="true">→</span>
+                </a>
+                <a class="guide-link" href={withBase("/help/json-reader/")}>
+                  JSON guide <span aria-hidden="true">→</span>
+                </a>
+              </span>
+            </dd>
+          </div>
+        </dl>
+        <a href={withBase("/features/")}
+          >Explore all features <span aria-hidden="true">→</span></a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy-section" aria-labelledby="privacy">
+    <div class="shell privacy-grid">
+      <div class="privacy-copy">
+        <h2 id="privacy" data-crumbs-demo-heading data-crumbs-demo-level="2">
+          Your reading stays on your device.
+        </h2>
+      </div>
+      <div class="privacy-copy">
+        <p>
+          Crumbs processes headings, chats, and supported files in your browser.
+          There’s no Crumbs account or analytics, and the extension doesn’t send
+          your reading to a server.
+        </p>
+        <a href={withBase("/privacy/")}
+          >Read the privacy policy <span aria-hidden="true">→</span></a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell" aria-labelledby="questions">
     <div class="section-intro compact">
-      <p class="eyebrow"><span class="small-dot"></span>Good to know</p>
       <h2 id="questions" data-crumbs-demo-heading data-crumbs-demo-level="2">
-        Questions, answered.
+        A few common questions.
       </h2>
     </div>
     <div class="faq-grid">
-      <details open>
-        <summary>What kinds of pages does Crumbs support?</summary>
+      <details>
+        <summary
+          ><h3
+            id="supported-pages"
+            data-crumbs-demo-heading
+            data-crumbs-demo-level="3"
+          >
+            What pages does Crumbs work on?
+          </h3></summary
+        >
         <p>
-          Crumbs outlines supported web pages with meaningful headings and
-          conversations on ChatGPT. It also provides reading views for eligible
-          standalone Markdown and JSON. Chrome blocks extensions on protected
-          pages such as the Chrome Web Store and <code>chrome://</code> pages.
+          Crumbs works on supported pages with headings and on ChatGPT
+          conversations. Chrome blocks extensions on protected pages like the
+          Chrome Web Store.
         </p>
       </details>
       <details>
-        <summary>Is Crumbs free?</summary>
+        <summary
+          ><h3
+            id="free-extension"
+            data-crumbs-demo-heading
+            data-crumbs-demo-level="3"
+          >
+            Is Crumbs free?
+          </h3></summary
+        >
         <p>
-          Yes. Crumbs is free at launch. We plan to keep the core features free
-          and may introduce a paid Pro plan for additional features later.
+          Yes. The current extension is free to install and use on desktop
+          Chrome.
         </p>
       </details>
       <details>
-        <summary>Can it read local Markdown and JSON files?</summary>
+        <summary
+          ><h3
+            id="local-files"
+            data-crumbs-demo-heading
+            data-crumbs-demo-level="3"
+          >
+            Can I open files from my computer?
+          </h3></summary
+        >
         <p>
-          Yes. Enable the matching local-file switch under <strong
-            >Readers</strong
-          >{" "}in Crumbs settings and grant Chrome’s <strong
-            >Allow access to file URLs</strong
-          >{" "}permission. Refresh the file after changing these settings.
+          Yes. Turn on local Markdown or JSON support in Crumbs and allow access
+          to file URLs in Chrome’s extension settings. See the <a
+            href={withBase("/help/")}>reader guides</a
+          > for setup.
         </p>
       </details>
       <details>
-        <summary>Does Crumbs save document contents?</summary>
+        <summary
+          ><h3
+            id="saved-content"
+            data-crumbs-demo-heading
+            data-crumbs-demo-level="3"
+          >
+            Does Crumbs save what I read?
+          </h3></summary
+        >
         <p>
-          Crumbs does not save page content, ChatGPT message text, or Markdown
-          and JSON contents. It can remember preferences such as a document’s
-          Raw-view choice. If approximate times are enabled, Crumbs can save
-          local timestamps and message identifiers for new prompts you send on
-          this device.
-        </p>
-      </details>
-      <details>
-        <summary>Where can I install it?</summary>
-        <p>
-          <a
-            href="https://chromewebstore.google.com/detail/crumbs-page-outline-markd/galemnojdnjhconjmcgnmmdadildchoi?utm_source=crumbs-app&utm_medium=website&utm_campaign=landing_page&utm_content=faq_install"
-            >Install Crumbs from the Chrome Web Store</a
-          >.
+          Crumbs doesn’t save page, chat, or file contents. It stores
+          preferences locally and can save approximate times for new prompts you
+          send on this device if you enable the setting.
         </p>
       </details>
     </div>
   </section>
 
   <section class="closing-cta shell">
-    <div>
-      <p class="eyebrow">
-        <span class="small-dot"></span>Already using Crumbs?
-      </p>
-      <h2
-        id="find-an-answer"
-        data-crumbs-demo-heading
-        data-crumbs-demo-level="2"
-      >
-        Find an answer and get back to the page.
-      </h2>
-    </div>
-    <a class="button button-primary" href={withBase("/help/")}
-      >Open the help center</a
+    <h2 id="get-crumbs" data-crumbs-demo-heading data-crumbs-demo-level="2">
+      Start with the tab you keep scrolling through.
+    </h2>
+    <a
+      class="button button-primary"
+      href={`${installUrl}&utm_content=closing_install`}>Add to Chrome</a
     >
   </section>
 </SiteLayout>
+
+<script
+  is:inline
+  define:vars={{
+    legacyFeatureSections,
+    featuresPath: withBase("/features/"),
+    helpPath: withBase("/help/"),
+  }}
+>
+  const section = window.location.hash.slice(1);
+  if (legacyFeatureSections.includes(section)) {
+    window.location.replace(
+      featuresPath + window.location.search + window.location.hash,
+    );
+  } else if (section === "find-an-answer") {
+    window.location.replace(helpPath + window.location.search);
+  }
+</script>
+
+<script>
+  import { loadProductDemoVideo } from "../scripts/product-demo-video";
+
+  const showcase = document.querySelector("[data-showcase]");
+  if (showcase) {
+    const tabs = Array.from(
+      showcase.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+    );
+
+    const progress = showcase.querySelector<HTMLElement>(
+      "[data-showcase-progress]",
+    )!;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const videos = Array.from(showcase.querySelectorAll("video"));
+    const rotation = progress.animate(
+      [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+      { duration: 7000, fill: "both" },
+    );
+    let activeIndex = 0;
+    let manuallySelected = false;
+
+    function updateRotation() {
+      const paused =
+        manuallySelected ||
+        reducedMotion.matches ||
+        document.hidden ||
+        showcase!.matches(":hover, :has(:focus-visible)") ||
+        videos.some((video) => !video.paused && !video.ended);
+      if (paused) rotation.pause();
+      else rotation.play();
+    }
+
+    function updateProgress() {
+      progress.parentElement!.hidden =
+        manuallySelected || reducedMotion.matches;
+      updateRotation();
+    }
+
+    function selectTab(activeTab: HTMLButtonElement, manual = true) {
+      activeIndex = tabs.indexOf(activeTab);
+      rotation.currentTime = 0;
+      if (manual) {
+        manuallySelected = true;
+        updateProgress();
+      }
+      for (const tab of tabs) {
+        const selected = tab === activeTab;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        const panel = document.getElementById(
+          tab.getAttribute("aria-controls") ?? "",
+        );
+        if (panel) {
+          panel.hidden = !selected;
+          const video = panel.querySelector("video");
+          const playLink = panel.querySelector<HTMLAnchorElement>(
+            "[data-product-play]",
+          );
+          if (manual && selected && video && playLink)
+            loadProductDemoVideo(video, playLink.href, "auto");
+          if (!selected) video?.pause();
+        }
+      }
+    }
+
+    rotation.onfinish = () => {
+      selectTab(tabs[(activeIndex + 1) % tabs.length], false);
+      updateRotation();
+    };
+    reducedMotion.addEventListener("change", updateProgress);
+    document.addEventListener("visibilitychange", updateRotation);
+    for (const event of [
+      "pointerenter",
+      "pointerleave",
+      "focusin",
+      "focusout",
+      "play",
+      "pause",
+      "ended",
+    ]) {
+      showcase.addEventListener(
+        event,
+        () => requestAnimationFrame(updateRotation),
+        true,
+      );
+    }
+    updateProgress();
+
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener("click", () => selectTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        const destinations: Record<string, number> = {
+          ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+          ArrowRight: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        };
+        const destination = destinations[event.key];
+        if (destination === undefined) return;
+        event.preventDefault();
+        const nextTab = tabs[destination];
+        selectTab(nextTab);
+        nextTab.focus();
+      });
+    }
+  }
+</script>
+
+<style>
+  :global(.home-preview .header-nav .header-install) {
+    min-height: 36px;
+    padding: 6px 12px;
+    background: var(--text);
+    color: var(--page);
+    white-space: nowrap;
+  }
+
+  .header-install-icon {
+    display: none;
+  }
+
+  :global(.home-preview main) :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+
+  @media (max-width: 520px) {
+    :global(.home-preview .header-inner) {
+      width: calc(100% - 28px);
+    }
+
+    :global(.home-preview .header-nav .header-install) {
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      min-height: 32px;
+      padding: 0;
+      border-radius: 8px;
+    }
+
+    .header-install-label {
+      display: none;
+    }
+
+    .header-install-icon {
+      display: block;
+    }
+
+    :global(.home-preview .header-inner),
+    :global(.home-preview .header-nav) {
+      gap: 8px;
+    }
+
+    :global(.home-preview .brand img) {
+      width: 104px;
+    }
+  }
+
+  .home-hero {
+    display: block;
+    min-height: 0;
+    padding-block: clamp(52px, 7vw, 92px) clamp(28px, 4vw, 48px);
+    text-align: center;
+  }
+
+  .home-hero h1,
+  .home-hero .hero-lede {
+    margin-inline: auto;
+  }
+
+  .home-hero .hero-actions {
+    justify-content: center;
+  }
+
+  .showcase {
+    margin-bottom: clamp(52px, 7vw, 96px);
+  }
+
+  .home-hero h1 {
+    font-size: clamp(48px, 4.8vw, 64px);
+  }
+
+  .home-hero h1 span {
+    display: inline-block;
+  }
+
+  .showcase-controls {
+    margin-bottom: 10px;
+  }
+
+  .showcase-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .showcase-tabs button {
+    min-height: 44px;
+    padding: 7px 15px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  .showcase-tabs button[aria-selected="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 650;
+  }
+
+  .showcase-frame {
+    position: relative;
+  }
+
+  .showcase-panel {
+    margin: 0;
+    padding-bottom: 6px;
+  }
+
+  .showcase-progress {
+    position: absolute;
+    inset: auto 16px 6px;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    pointer-events: none;
+  }
+
+  .showcase-progress span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--accent) 52%, var(--surface));
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .showcase-panel:not([hidden]) {
+      animation: showcase-fade-in 240ms ease-out;
+    }
+  }
+
+  @keyframes showcase-fade-in {
+    from {
+      opacity: 0.5;
+    }
+  }
+
+  .showcase-panel :is(img, video) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: var(--surface-soft);
+  }
+
+  .showcase-panel > figcaption {
+    min-height: 62px;
+    justify-content: flex-start;
+    padding: 9px clamp(12px, 2vw, 18px);
+  }
+
+  .showcase-example {
+    min-height: 40px;
+    margin-inline-start: auto;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  .showcase-caption {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .home-band {
+    border-block: 1px solid var(--border);
+    background: var(--surface-soft);
+  }
+
+  .scenarios,
+  .comparison {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .comparison {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .scenario,
+  .comparison-card {
+    padding: clamp(20px, 3vw, 36px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .scenario h3,
+  .comparison-card h3 {
+    margin: 0 0 18px;
+    font-size: clamp(20px, 2vw, 26px);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  dl div {
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  dt {
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  dd {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .scenario dt,
+  .comparison-crumbs dt {
+    color: var(--accent);
+  }
+
+  .scenario dl div:first-child dt {
+    color: var(--text);
+  }
+
+  .scenario dl div:last-child {
+    padding-bottom: 0;
+  }
+
+  .comparison-crumbs {
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+    background: var(--accent-soft);
+  }
+
+  .comparison-crumbs > a {
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .comparison-crumbs > a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .guide-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin-top: 10px;
+  }
+
+  .guide-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 32px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .guide-link span {
+    color: var(--accent);
+  }
+
+  .guide-link:hover {
+    border-color: var(--accent);
+  }
+
+  .faq-grid summary h3 {
+    display: inline;
+    margin: 0;
+    font: inherit;
+  }
+
+  .privacy-copy h2 {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 520px) {
+    .showcase-tabs {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .showcase-tabs button {
+      min-height: 36px;
+      padding: 4px 3px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .showcase-caption {
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .scenarios,
+    .comparison {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-hero h1 {
+      font-size: clamp(42px, 9vw, 60px);
+    }
+  }
+</style>
