@@ -135,71 +135,81 @@ const tools = [
     aria-label="Crumbs product demos"
     data-showcase
   >
-    <div class="showcase-tabs" role="tablist" aria-label="Crumbs previews">
-      {
-        previews.map(({ id, name }, index) => (
-          <button
-            type="button"
-            role="tab"
-            id={`tab-${id}`}
-            aria-controls={`preview-${id}`}
-            aria-selected={index === 0 ? "true" : "false"}
-            tabindex={index === 0 ? 0 : -1}
-          >
-            {name}
-          </button>
-        ))
-      }
+    <div class="showcase-controls">
+      <div class="showcase-tabs" role="tablist" aria-label="Crumbs previews">
+        {
+          previews.map(({ id, name }, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${id}`}
+              aria-controls={`preview-${id}`}
+              aria-selected={index === 0 ? "true" : "false"}
+              tabindex={index === 0 ? 0 : -1}
+            >
+              {name}
+            </button>
+          ))
+        }
+      </div>
+      <button class="showcase-cycle" type="button" data-showcase-cycle hidden
+        >Pause rotation</button
+      >
     </div>
-    {
-      previews.map(({ id, name, image, alt, caption, video }, index) => (
-        <figure
-          class="mockup-window showcase-panel"
-          id={`preview-${id}`}
-          role="tabpanel"
-          aria-labelledby={`tab-${id}`}
-          tabindex="0"
-          hidden={index > 0}
-        >
-          <div class="mockup-toolbar" aria-hidden="true">
-            <>
-              <span />
-              <span />
-              <span />
-            </>
-            <p>{name}</p>
-          </div>
-          {video ? (
-            <ProductDemo id={`demo-${id}`} {name} {video}>
+    <div class="showcase-frame">
+      {
+        previews.map(({ id, name, image, alt, caption, video }, index) => (
+          <figure
+            class="mockup-window showcase-panel"
+            id={`preview-${id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${id}`}
+            tabindex="0"
+            hidden={index > 0}
+          >
+            <div class="mockup-toolbar" aria-hidden="true">
+              <>
+                <span />
+                <span />
+                <span />
+              </>
+              <p>{name}</p>
+            </div>
+            {video ? (
+              <ProductDemo id={`demo-${id}`} {name} {video}>
+                <Image
+                  src={image}
+                  {alt}
+                  width={1440}
+                  layout="constrained"
+                  format="webp"
+                  loading="lazy"
+                />
+                <span class="showcase-caption" slot="caption">
+                  {caption}
+                </span>
+              </ProductDemo>
+            ) : (
               <Image
                 src={image}
                 {alt}
                 width={1440}
                 layout="constrained"
                 format="webp"
-                loading="lazy"
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchpriority={index === 0 ? "high" : undefined}
               />
-            </ProductDemo>
-          ) : (
-            <Image
-              src={image}
-              {alt}
-              width={1440}
-              layout="constrained"
-              format="webp"
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchpriority={index === 0 ? "high" : undefined}
-            />
-          )}
-          <figcaption>
-            <span>
-              <i />
-              {caption}
-            </span>
-          </figcaption>
-        </figure>
-      ))
-    }
+            )}
+            {!video && (
+              <figcaption class="showcase-caption">{caption}</figcaption>
+            )}
+          </figure>
+        ))
+      }
+      <div class="showcase-progress" aria-hidden="true">
+        <span data-showcase-progress></span>
+      </div>
+    </div>
   </section>
 
   <section class="home-band" aria-labelledby="workflow">
@@ -437,7 +447,44 @@ const tools = [
       video.src = source;
     }
 
-    function selectTab(activeTab: HTMLButtonElement) {
+    const progress = showcase.querySelector<HTMLElement>(
+      "[data-showcase-progress]",
+    )!;
+    const cycleButton = showcase.querySelector<HTMLButtonElement>(
+      "[data-showcase-cycle]",
+    )!;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const videos = Array.from(showcase.querySelectorAll("video"));
+    const rotation = progress.animate(
+      [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+      { duration: 7000, fill: "both" },
+    );
+    let activeIndex = 0;
+    let pausedByUser = false;
+
+    function updateRotation() {
+      const paused =
+        pausedByUser ||
+        reducedMotion.matches ||
+        document.hidden ||
+        showcase!.matches(":hover, :has(:focus-visible)") ||
+        videos.some((video) => !video.paused && !video.ended);
+      if (paused) rotation.pause();
+      else rotation.play();
+    }
+
+    function updateCycleControl() {
+      cycleButton.hidden = reducedMotion.matches;
+      progress.parentElement!.hidden = reducedMotion.matches;
+      cycleButton.textContent = pausedByUser
+        ? "Resume rotation"
+        : "Pause rotation";
+      updateRotation();
+    }
+
+    function selectTab(activeTab: HTMLButtonElement, manual = true) {
+      activeIndex = tabs.indexOf(activeTab);
+      rotation.currentTime = 0;
       for (const tab of tabs) {
         const selected = tab === activeTab;
         tab.setAttribute("aria-selected", String(selected));
@@ -451,11 +498,39 @@ const tools = [
           const playLink = panel.querySelector<HTMLAnchorElement>(
             "[data-product-play]",
           );
-          if (selected && video && playLink) prepareVideo(video, playLink.href);
+          if (manual && selected && video && playLink)
+            prepareVideo(video, playLink.href);
           if (!selected) video?.pause();
         }
       }
     }
+
+    rotation.onfinish = () => {
+      selectTab(tabs[(activeIndex + 1) % tabs.length], false);
+      updateRotation();
+    };
+    cycleButton.addEventListener("click", () => {
+      pausedByUser = !pausedByUser;
+      updateCycleControl();
+    });
+    reducedMotion.addEventListener("change", updateCycleControl);
+    document.addEventListener("visibilitychange", updateRotation);
+    for (const event of [
+      "pointerenter",
+      "pointerleave",
+      "focusin",
+      "focusout",
+      "play",
+      "pause",
+      "ended",
+    ]) {
+      showcase.addEventListener(
+        event,
+        () => requestAnimationFrame(updateRotation),
+        true,
+      );
+    }
+    updateCycleControl();
 
     for (const [index, tab] of tabs.entries()) {
       tab.addEventListener("click", () => selectTab(tab));
@@ -544,11 +619,28 @@ const tools = [
     display: inline-block;
   }
 
+  .showcase-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+  }
+
+  .showcase-cycle {
+    min-height: 44px;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
   .showcase-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 12px;
   }
 
   .showcase-tabs button {
@@ -568,8 +660,41 @@ const tools = [
     font-weight: 650;
   }
 
+  .showcase-frame {
+    position: relative;
+  }
+
   .showcase-panel {
     margin: 0;
+  }
+
+  .showcase-progress {
+    position: absolute;
+    inset: auto 1px 1px;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 3px;
+    pointer-events: none;
+  }
+
+  .showcase-progress span {
+    display: block;
+    height: 100%;
+    background: color-mix(in srgb, var(--accent) 52%, var(--surface));
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .showcase-panel:not([hidden]) {
+      animation: showcase-fade-in 240ms ease-out;
+    }
+  }
+
+  @keyframes showcase-fade-in {
+    from {
+      opacity: 0.5;
+    }
   }
 
   .showcase-panel :is(img, video) {
@@ -581,8 +706,12 @@ const tools = [
     background: var(--surface-soft);
   }
 
-  .showcase-panel figcaption {
-    min-height: 56px;
+  .showcase-panel > figcaption {
+    min-height: 61px;
+  }
+
+  .showcase-caption {
+    color: var(--muted);
     font-size: 13px;
     letter-spacing: normal;
     text-transform: none;
@@ -681,6 +810,7 @@ const tools = [
 
   @media (max-width: 520px) {
     .showcase-tabs {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
