@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import ProductDemo from "../components/ProductDemo.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import pageOutline from "../assets/images/mockups/hero-expanded.png";
 import conversation from "../assets/images/mockups/chatgpt-conversation.png";
@@ -168,24 +169,26 @@ const tools = [
             </>
             <p>{name}</p>
           </div>
-          <Image
-            data-showcase-screenshot
-            src={image}
-            {alt}
-            width={1440}
-            layout="constrained"
-            format="webp"
-            loading={index === 0 ? "eager" : "lazy"}
-            fetchpriority={index === 0 ? "high" : undefined}
-          />
-          {video && (
-            <video
-              id={`demo-${id}`}
-              aria-label={`${name} demo`}
-              controls
-              playsinline
-              preload="none"
-              hidden
+          {video ? (
+            <ProductDemo id={`demo-${id}`} {name} {video}>
+              <Image
+                src={image}
+                {alt}
+                width={1440}
+                layout="constrained"
+                format="webp"
+                loading="lazy"
+              />
+            </ProductDemo>
+          ) : (
+            <Image
+              src={image}
+              {alt}
+              width={1440}
+              layout="constrained"
+              format="webp"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : undefined}
             />
           )}
           <figcaption>
@@ -193,16 +196,6 @@ const tools = [
               <i />
               {caption}
             </span>
-            {video && (
-              <a
-                class="button button-secondary showcase-play"
-                href={video}
-                aria-controls={`demo-${id}`}
-                data-showcase-play
-              >
-                Play {name} demo
-              </a>
-            )}
           </figcaption>
         </figure>
       ))
@@ -456,43 +449,12 @@ const tools = [
           panel.hidden = !selected;
           const video = panel.querySelector("video");
           const playLink = panel.querySelector<HTMLAnchorElement>(
-            "[data-showcase-play]",
+            "[data-product-play]",
           );
           if (selected && video && playLink) prepareVideo(video, playLink.href);
           if (!selected) video?.pause();
         }
       }
-    }
-
-    for (const link of showcase.querySelectorAll<HTMLAnchorElement>(
-      "[data-showcase-play]",
-    )) {
-      const panel = link.closest("[role=tabpanel]");
-      const video = panel?.querySelector("video");
-      const screenshot = panel?.querySelector<HTMLImageElement>(
-        "[data-showcase-screenshot]",
-      );
-      if (!video || !screenshot) continue;
-
-      link.addEventListener("click", (event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-          return;
-        event.preventDefault();
-
-        if (video.hidden) {
-          prepareVideo(video, link.href);
-          video.poster = screenshot.currentSrc || screenshot.src;
-          screenshot.hidden = true;
-          video.hidden = false;
-          link.textContent = "Back to screenshot";
-          void video.play().catch(() => {});
-        } else {
-          video.pause();
-          video.hidden = true;
-          screenshot.hidden = false;
-          link.textContent = `Play ${video.getAttribute("aria-label")}`;
-        }
-      });
     }
 
     for (const [index, tab] of tabs.entries()) {
@@ -715,13 +677,6 @@ const tools = [
 
   .privacy-copy h2 {
     margin-bottom: 0;
-  }
-
-  .showcase-panel .showcase-play {
-    min-height: 44px;
-    padding: 6px 12px;
-    letter-spacing: normal;
-    text-transform: none;
   }
 
   @media (max-width: 520px) {

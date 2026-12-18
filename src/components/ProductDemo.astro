@@ -1,0 +1,98 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  video: string;
+}
+
+const { id, name, video } = Astro.props;
+const playLabel = `Play ${name} demo`;
+---
+
+<div class="product-demo" data-product-demo>
+  <a
+    class="poster"
+    href={video}
+    aria-label={playLabel}
+    aria-controls={id}
+    data-product-poster
+  >
+    <slot />
+  </a>
+  <video
+    id={id}
+    aria-label={`${name} demo`}
+    controls
+    playsinline
+    preload="none"
+    hidden></video>
+  <a class="button play" href={video} aria-controls={id} data-product-play
+    >{playLabel}</a
+  >
+</div>
+
+<script>
+  for (const demo of document.querySelectorAll("[data-product-demo]")) {
+    const poster = demo.querySelector<HTMLAnchorElement>(
+      "[data-product-poster]",
+    );
+    const image = poster?.querySelector("img");
+    const play = demo.querySelector<HTMLAnchorElement>("[data-product-play]");
+    const video = demo.querySelector("video");
+    if (!poster || !image || !play || !video) continue;
+    const label = play.textContent;
+
+    for (const link of [poster, play]) {
+      link.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+          return;
+        event.preventDefault();
+        if (video.hidden) {
+          if (!video.hasAttribute("src")) video.src = play.href;
+          video.poster = image.currentSrc || image.src;
+          poster.hidden = true;
+          video.hidden = false;
+          play.textContent = "Back to screenshot";
+          if (link === poster) video.focus();
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+          video.hidden = true;
+          poster.hidden = false;
+          play.textContent = label;
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .poster {
+    display: block;
+  }
+
+  .poster :global(img),
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  video {
+    aspect-ratio: 16 / 9;
+    background: #17191d;
+  }
+
+  .play {
+    min-height: 44px;
+    margin: 8px 12px;
+    padding: 6px 12px;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--page);
+  }
+
+  .play:hover {
+    color: var(--page);
+  }
+</style>
