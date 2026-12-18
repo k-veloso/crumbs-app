@@ -94,8 +94,26 @@ const tools = [
   <a
     slot="header-action"
     class="button button-primary header-install"
-    href={`${installUrl}&utm_content=header_install`}>Add to Chrome</a
+    href={`${installUrl}&utm_content=header_install`}
+    aria-label="Add to Chrome"
   >
+    <span class="header-install-label">Add to Chrome</span>
+    <svg
+      class="header-install-icon"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.65"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9"></circle>
+      <circle cx="12" cy="12" r="3.5"></circle>
+      <path d="M12 8.5h8.3M9 13.75 4.85 6.55m10.18 7.2-4.15 7.18"></path>
+    </svg>
+  </a>
 
   <section class="hero home-hero shell">
     <div class="hero-copy">
@@ -552,6 +570,10 @@ const tools = [
     white-space: nowrap;
   }
 
+  .header-install-icon {
+    display: none;
+  }
+
   :global(.home-preview main) :is(h1, h2, h3) {
     text-wrap: balance;
   }
@@ -562,8 +584,20 @@ const tools = [
     }
 
     :global(.home-preview .header-nav .header-install) {
-      padding-inline: 8px;
-      font-size: 12px;
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      min-height: 32px;
+      padding: 0;
+      border-radius: 8px;
+    }
+
+    .header-install-label {
+      display: none;
+    }
+
+    .header-install-icon {
+      display: block;
     }
 
     :global(.home-preview .header-inner),
@@ -572,13 +606,7 @@ const tools = [
     }
 
     :global(.home-preview .brand img) {
-      width: 72px;
-    }
-  }
-
-  @media (max-width: 380px) {
-    :global(.home-preview .header-help) {
-      display: none;
+      width: 104px;
     }
   }
 
