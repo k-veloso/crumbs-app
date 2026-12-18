@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import ProductDemo from "../components/ProductDemo.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import markdownRaw from "../assets/images/mockups/markdown-raw.png";
 import markdownReader from "../assets/images/mockups/markdown-reader.png";
@@ -203,15 +204,21 @@ const installUrl =
           A long conversation, made navigable
         </p>
       </div>
-      <Image
-        src={conversation}
-        alt="ChatGPT conversation with prompts, response headings, and a message timestamp in the Crumbs outline"
-        width={1600}
-        layout="constrained"
-        format="webp"
-        quality={90}
-        loading="lazy"
-      />
+      <ProductDemo
+        id="feature-demo-chatgpt"
+        name="ChatGPT"
+        video={withBase("/demos/chatgpt/crumbs-chatgpt.mp4")}
+      >
+        <Image
+          src={conversation}
+          alt="ChatGPT conversation with prompts, response headings, and a message timestamp in the Crumbs outline"
+          width={1600}
+          layout="constrained"
+          format="webp"
+          quality={90}
+          loading="lazy"
+        />
+      </ProductDemo>
       <figcaption>
         <span><i></i>ChatGPT conversation outline</span><span
           >Prompts · Responses · Headings</span
@@ -267,16 +274,22 @@ const installUrl =
           <div class="shot-label">
             <span>Rendered</span><small>Readable view</small>
           </div>
-          <Image
-            src={markdownReader}
-            alt="A public Markdown document rendered in dark mode with the Crumbs outline open"
-            width={1380}
-            layout="constrained"
-            format="webp"
-            quality={90}
-            loading="lazy"
-            decoding="async"
-          />
+          <ProductDemo
+            id="feature-demo-markdown"
+            name="Markdown"
+            video={withBase("/demos/markdown/crumbs-md.mp4")}
+          >
+            <Image
+              src={markdownReader}
+              alt="A public Markdown document rendered in dark mode with the Crumbs outline open"
+              width={1380}
+              layout="constrained"
+              format="webp"
+              quality={90}
+              loading="lazy"
+              decoding="async"
+            />
+          </ProductDemo>
         </figure>
         <figure class="reader-shot reader-shot-raw">
           <div class="shot-label">
@@ -363,15 +376,21 @@ const installUrl =
           class="json-product-preview"
           aria-label="Crumbs Rendered JSON reader with schema search results"
         >
-          <Image
-            src={jsonRendered}
-            alt="Crumbs JSON reader displaying the package.json schema with nested definitions and outline search results"
-            width={1600}
-            layout="constrained"
-            format="webp"
-            quality={90}
-            loading="lazy"
-          />
+          <ProductDemo
+            id="feature-demo-json"
+            name="JSON"
+            video={withBase("/demos/json/crumbs-json-v2.mp4")}
+          >
+            <Image
+              src={jsonRendered}
+              alt="Crumbs JSON reader displaying the package.json schema with nested definitions and outline search results"
+              width={1600}
+              layout="constrained"
+              format="webp"
+              quality={90}
+              loading="lazy"
+            />
+          </ProductDemo>
           <figcaption>
             <span><i></i>Rendered response</span>
             <span>Search · Explore · Copy</span>
@@ -500,6 +519,17 @@ const installUrl =
 
   .features-demo p {
     margin: 0 0 10px;
+  }
+
+  .reader-compare {
+    display: grid;
+    min-height: 0;
+    gap: 16px;
+  }
+
+  .reader-compare .reader-shot {
+    position: static;
+    width: 100%;
   }
 
   .json-preview-pair {
