@@ -30,6 +30,7 @@ const {
 } = Astro.props;
 const pageTitle = title === "Crumbs" ? title : `${title} · Crumbs`;
 const canonical = new URL(canonicalPath, Astro.site);
+const isHome = Astro.url.pathname === withBase("/");
 const isHelp = Astro.url.pathname.includes("/help/");
 const isPrivacy = Astro.url.pathname.includes("/privacy/");
 ---
@@ -91,11 +92,17 @@ const isPrivacy = Astro.url.pathname.includes("/privacy/");
             href={withBase("/help/")}
             aria-current={isHelp ? "page" : undefined}>Help</a
           >
-          <a
-            class="header-privacy"
-            href={withBase("/privacy/")}
-            aria-current={isPrivacy ? "page" : undefined}>Privacy</a
-          >
+          {
+            !isHome && (
+              <a
+                class="header-privacy"
+                href={withBase("/privacy/")}
+                aria-current={isPrivacy ? "page" : undefined}
+              >
+                Privacy
+              </a>
+            )
+          }
           {outlineDemo && <SiteOutlineDemo depth={outlineDemoDepth} />}
           <div class="site-theme-controls" data-site-theme></div>
           <slot name="header-action" />
@@ -113,9 +120,13 @@ const isPrivacy = Astro.url.pathname.includes("/privacy/");
           <a href={withBase("/changelog/")}>Changelog</a>
           <a href={withBase("/privacy/")}>Privacy</a>
           <a href={withBase("/contact/")}>Contact</a>
-          <a href="https://github.com/k-veloso/crumbs-app"
-            >GitHub <span aria-hidden="true">↗</span></a
-          >
+          {
+            !isHome && (
+              <a href="https://github.com/k-veloso/crumbs-app">
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+            )
+          }
         </nav>
       </div>
       {
