@@ -12,6 +12,7 @@ const requiredRoutes = [
   "",
   "preview/",
   "features-preview/",
+  "field-notes/",
   "help/",
   "help/getting-started/",
   "help/choose-where-crumbs-appears/",
