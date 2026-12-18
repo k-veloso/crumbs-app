@@ -324,24 +324,25 @@ const tools = [
             <dt>Jump to headings within ChatGPT responses</dt><dd>
               Go straight to the code example or recommendation buried in a long
               reply.
-              <br />
-              <a class="guide-link" href={withBase("/help/chatgpt/")}
-                >Navigate long ChatGPT conversations</a
-              >
+              <span class="guide-links">
+                <a class="guide-link" href={withBase("/help/chatgpt/")}>
+                  ChatGPT guide <span aria-hidden="true">→</span>
+                </a>
+              </span>
             </dd>
           </div>
           <div>
             <dt>Markdown and JSON readers</dt><dd>
               Read rendered Markdown, search nested JSON, or switch to the raw
               file.
-              <br />
-              <a class="guide-link" href={withBase("/help/markdown-reader/")}
-                >Open Markdown files in Chrome</a
-              >
-              <br />
-              <a class="guide-link" href={withBase("/help/json-reader/")}
-                >View and search JSON in Chrome</a
-              >
+              <span class="guide-links">
+                <a class="guide-link" href={withBase("/help/markdown-reader/")}>
+                  Markdown guide <span aria-hidden="true">→</span>
+                </a>
+                <a class="guide-link" href={withBase("/help/json-reader/")}>
+                  JSON guide <span aria-hidden="true">→</span>
+                </a>
+              </span>
             </dd>
           </div>
         </dl>
@@ -817,11 +818,42 @@ const tools = [
     display: inline-block;
     margin-top: 10px;
     font-weight: 650;
+    text-decoration: none;
+  }
+
+  .comparison-crumbs > a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .guide-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin-top: 10px;
   }
 
   .guide-link {
-    display: inline-block;
-    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 32px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .guide-link span {
+    color: var(--accent);
+  }
+
+  .guide-link:hover {
+    border-color: var(--accent);
   }
 
   .faq-grid summary h3 {
