@@ -14,6 +14,7 @@ interface Props {
   outlineDemo?: boolean;
   outlineDemoDepth?: 3 | 4;
   noindex?: boolean;
+  canonicalPath?: string;
 }
 
 const {
@@ -23,10 +24,11 @@ const {
   outlineDemo = false,
   outlineDemoDepth = 3,
   noindex = false,
+  canonicalPath = Astro.url.pathname === "/404/"
+    ? "/404.html"
+    : Astro.url.pathname,
 } = Astro.props;
 const pageTitle = title === "Crumbs" ? title : `${title} · Crumbs`;
-const canonicalPath =
-  Astro.url.pathname === "/404/" ? "/404.html" : Astro.url.pathname;
 const canonical = new URL(canonicalPath, Astro.site);
 const isHelp = Astro.url.pathname.includes("/help/");
 const isPrivacy = Astro.url.pathname.includes("/privacy/");
