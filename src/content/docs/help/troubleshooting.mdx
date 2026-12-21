@@ -5,9 +5,13 @@ description: Resolve common outline, shortcut, Markdown, JSON, theme, and site-r
 
 import HelpControl from "../../../components/HelpControl.astro";
 
+[Check the version in About Crumbs](../getting-started/#find-your-extension-version). Version 1.0.0 is the store release. The 1.1.0 steps below cover the upcoming update.
+
 ## The outline does not appear
 
-- Open the Crumbs popup and confirm the outline is set to **Show**. Pin/unpin does not turn the outline on or off.
+- Exit fullscreen and open Crumbs from Chrome’s toolbar. In 1.0.0, choose **Show**. Pinning only keeps an open outline expanded.
+- In 1.1.0, turn on **General → Enable page outline** for ordinary webpages. Choose **Show outline on this tab** to try a page without saving a site.
+- On a document, enable the matching reader. Check **More options → Enable outline** in 1.1.0 if the toolbar is visible but the rail is missing.
 - Check whether the current site is excluded by your site rules.
 - Refresh tabs that were already open when Crumbs was installed or updated.
 - Chrome blocks extensions on some protected browser pages, including the Chrome Web Store and `chrome://` pages.
@@ -35,17 +39,17 @@ If jumping doesn’t work as expected, [report the problem](../../contact/). Inc
 
 ChatGPT loads long conversations in portions. Crumbs cannot list messages that ChatGPT has not loaded yet. Use <HelpControl icon="top">**Jump to Top**</HelpControl>, or **Go to top** in the outline’s older-messages notice, then wait for ChatGPT to load earlier content. Repeat if more history is still missing. It may take several attempts; one jump does not guarantee that the entire conversation is loaded.
 
-An outline entry can also remain listed after ChatGPT removes its content from the visible page. If a tooltip says **Not loaded**, selecting it jumps toward the nearest loaded entry. Let ChatGPT load that area, then select the entry again if needed. See [ChatGPT Conversations](../chatgpt/#load-older-messages).
+If an entry is listed but unloaded, select it. In 1.0.0 you may need to select it again after the messages load. In 1.1.0, wait while **Finding this section…** is visible. Select **Stop** to cancel. If it times out, check the selected conversation branch and retry. See [ChatGPT Conversations](../chatgpt/#load-older-messages).
 
 ## The ChatGPT outline is empty or looks different
 
-Confirm **AI Chat → ChatGPT → Conversation outline** is enabled, the popup is set to **Show**, and your site rules allow chatgpt.com. Check the detail level in the outline and clear any search query. Response headings appear when a response contains headings.
+In 1.0.0, confirm **AI Chat → ChatGPT → Conversation outline** is enabled. In 1.1.0 turn on **AI Chat → ChatGPT** and approve the requested sites. The general website switch does not control ChatGPT. Clear the search and increase the detail level. Some responses contain no headings.
 
 The ChatGPT outline follows the current conversation and selected response branch. Editing a prompt or switching a response can change its entries. Wait for streaming or loading to settle; refresh if the outline still appears out of sync after an extension update. Claude, Gemini, and Perplexity conversation outlines are not supported yet.
 
 ## ChatGPT message times are missing or approximate
 
-Check **AI Chat → ChatGPT → Show times in the outline**. When ChatGPT does not provide a time, Crumbs can remember approximate times for new prompts sent on this device if **Save approximate times on this device** is enabled. It does not reconstruct missing times for older history. **Clear saved times** removes locally saved times.
+Check **AI Chat → ChatGPT → Show times in the outline**. In 1.1.0, hover over a completed response to see whether its time came from ChatGPT or was observed on this device. Response headings do not repeat the time. **Save approximate times on this device** cannot reconstruct older messages. Turning it off leaves existing records in place. Use **Clear saved times** to remove them.
 
 ## A shortcut does not work
 
@@ -69,13 +73,21 @@ Copied links use the page's own anchor where possible, or a text fragment. Their
 
 New rules use shared domains and wildcard patterns. `example.com/*` does not include subdomains; use `*.example.com/*` for those. `localhost/*` matches any port, while `localhost:5173/*` limits it to one port. Paths are case-sensitive, and new rules ignore query strings and fragments.
 
-A bare path such as `/blog/` needs a domain or wildcards, such as `*/blog/*`. Invalid batches are not partially added, so fix the reported entry before submitting again. Open **Pattern examples** in the popup or see the [pattern guide](../choose-where-crumbs-appears/#match-a-whole-site-or-just-part-of-it).
+Use a domain with the path, such as `example.com/blog/*`. In 1.1.0 a cross-site pattern like `*/blog/*` works in **Except these**, but cannot grant access in **Specific sites**. Check for skipped entries after pasting a list. See the [pattern guide](../choose-where-crumbs-appears/#match-a-whole-site-or-just-part-of-it).
 
 Older Markdown rules keep their original matching behavior and labels until removed. Check which type you are editing before comparing it with a new rule.
 
+## A saved site asks for approval again
+
+In 1.1.0 a saved rule can remain after Chrome revokes access. Open the popup on the affected site and select **Restore access** or **Restore saved access** if available. For a document, check the reader’s **Website access** list against the host in the address bar. Approving a repository site may leave its raw file host unapproved.
+
+If removing a rule leaves Chrome access in place, check whether another enabled feature uses that host or All sites. Review **Manage in Chrome** before changing a shared permission.
+
+If suggestions fail, add the domain manually. Suggestions are optional. If cleanup was interrupted, restart Chrome to let Crumbs retry removing the permission.
+
 ## Local Markdown is not rendered
 
-Two controls must be enabled:
+Enable the Markdown reader first, then check both controls.
 
 1. **Local Markdown files** in the Crumbs popup's **Readers** tab.
 2. **Allow access to file URLs** on Chrome's extension Details page.
@@ -88,9 +100,11 @@ Crumbs only renders eligible Markdown files. It does not edit files or watch the
 
 Use the Rendered/Raw control to select **Rendered**. That removes the locally saved Raw preference for the document. Automatic-rendering URL rules can affect the initial view of detected web Markdown. **Show/Hide** controls the floating outline separately from the document's reading view.
 
+In 1.1.0, if there is no reader toolbar, check the file size. Above 1 million characters or 20,000 lines, Crumbs leaves the text in Chrome. If Raw shows fewer headings, choose Rendered once to include headings written in supported HTML.
+
 ## Markdown and the outline have different themes
 
-This is expected: the document has its own Light/Dark/System preference. Change it from the document's <HelpControl icon="palette">palette icon</HelpControl> or **Readers → Reader appearance** in the popup. Glazed/Plain and Plain's theme control the floating outline separately. Mermaid diagrams retain a light canvas in either document theme.
+This is expected: the document has its own Light/Dark/System preference. Change it from the document's <HelpControl icon="palette">palette icon</HelpControl> or **Readers → Reader appearance** in the popup. Glazed/Plain and Plain's theme control the floating outline separately. In 1.1.0, Mermaid diagrams can redraw when you change the document theme.
 
 ## A Markdown image does not load
 
@@ -102,13 +116,13 @@ Hover over or focus the icon for an explanation. The markup may be restricted, s
 
 ## JSON stays in Raw view
 
-Select **Rendered** from the document control. Invalid JSON, responses larger than the rendering limits, or documents nested beyond 128 levels remain in Raw with an explanation. Crumbs does not repair trailing commas, comments, incomplete responses, or other invalid syntax.
+Choose **Rendered** to build the field index. Invalid JSON or a document above the [rendering limits](../json-reader/#rendering-limits) can stay in Raw with an explanation. Above 10 million characters Chrome keeps its own viewer without the Crumbs toolbar. Crumbs does not repair comments, trailing commas or incomplete JSON.
 
 Crumbs recognizes standalone JSON responses, not JSON examples embedded in HTML, already-rendered repository pages, downloads, streaming NDJSON, or custom JSON viewers. See [Reading JSON](../json-reader/) for the supported content types and limits.
 
 ## A JSON field is missing from the tree or outline
 
-Large objects and arrays load progressively. Select **Show more**, expand the parent branch, or use the Crumbs search to find the key, value, or JSON Pointer path. Search includes accepted fields that are not currently mounted or visible in the outline.
+In 1.1.0, choose **All depths** in the outline to clear an exact level filter. Large objects and arrays load progressively. Select **Show more**, expand the parent branch, or use the Crumbs search to find the key, value, or JSON Pointer path. Search includes accepted fields that are not currently mounted or visible in the outline.
 
 Browser Find only searches mounted lines in Rendered view. Switch to Raw or use Crumbs search for the complete response.
 
