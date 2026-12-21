@@ -9,7 +9,7 @@ import { withBase } from "../../../lib/paths";
 
 Keep Crumbs close when you need it, and choose where it stays out of the way.
 
-Crumbs starts with **All sites** selected. After installation, its outline can appear automatically on supported pages. The narrow rail keeps navigation nearby without leaving the full outline open.
+**Version 1.0.0** starts with **All sites**. **Upcoming 1.1.0** starts new installations with **Specific sites** and an empty list. Upgrades can retain earlier settings. The screenshots below show the 1.0.0 controls.
 
 <img
   src={withBase("/images/help/site-visibility/all-sites-default.png")}
@@ -17,9 +17,23 @@ Crumbs starts with **All sites** selected. After installation, its outline can a
   width="344"
 />
 
-_All sites is selected by default. You can change it under General → Where outlines appear._
+_Version 1.0.0 with All sites selected under General → Where outlines appear._
 
 If you prefer to see Crumbs only on certain sites—or want it out of the way during meetings—you can change where it appears automatically. You can also hide it temporarily on the current page.
+
+## Site access in 1.1.0
+
+1. On a webpage, open Crumbs from Chrome’s toolbar. Choose **Show outline on this tab** for temporary use. Choose **Always show on this site** for automatic use.
+2. For Markdown or JSON, enable that reader under **Readers**. Choose **Website access → Specific sites** and add the host that serves the file. A reader approval covers the site. The regular outline’s list does not enable the reader.
+3. For ChatGPT, use **AI Chat → ChatGPT**. Review Chrome’s request if one appears. You can cancel and keep your previous settings.
+
+Chrome grants access by site. An outline rule such as `example.com/docs/*` limits where Crumbs runs within the site. Another enabled feature may still need that site after you remove an outline rule. If Chrome has revoked a saved approval, choose **Restore access** or **Restore saved access** when offered. Use **Manage in Chrome** to review permissions.
+
+### Optional suggestions during setup
+
+Enter sites yourself or choose **Suggest from my top sites** for websites. For a reader, **Suggest from my history** looks for matching file visits in the past 30 days and shows up to 10 domains. For example, a recent visit to `docs.example.com/guide.md` can suggest `docs.example.com` for Markdown.
+
+Each lookup needs its own Chrome permission. Crumbs processes the results locally, removes the permission after the lookup and retries interrupted cleanup on startup. Only sites you confirm become rules. You can skip suggestions and add a domain by hand.
 
 ## Choose the setup that fits your day
 
@@ -50,6 +64,8 @@ _Select Hide to dismiss the outline temporarily. Reopen Crumbs from Chrome's too
 
 To bring it back, open Crumbs from Chrome's extension toolbar and select **Show** in the current-page card. You can also open settings from the toolbar to hide it directly.
 
+In 1.1.0 look for **Hide outline until reload** and **Show outline**. The reader toolbar is separate.
+
 **Show/Hide applies to the current page session.** Reloading the page resets that temporary choice, and Crumbs follows your saved site rules again.
 
 Unpinning is different: it lets the expanded outline collapse into a rail. **Hide** removes the floating outline from view.
@@ -75,7 +91,7 @@ _Specific sites shows the outline automatically only on matching sites. Your lis
 
 ### Build your list as you browse
 
-You do not need to plan your whole list in advance. When you reach a site where Crumbs is useful, open settings and select **Add current site**.
+In 1.0.0, choose **Add current site**. In 1.1.0, use **Always show on this site** on the current-page card.
 
 The button adds the current domain. For example, adding `example.com` covers pages on that domain. If you only want one part of a site, enter a more specific URL pattern such as `example.com/docs/*` instead.
 
@@ -98,7 +114,7 @@ Choose **Except these** if you like having the outline nearby most of the time, 
 
 _This example keeps the outline from appearing automatically on the listed meeting and social sites._
 
-Use **Add current site** to add the current domain quickly, or enter a URL pattern for a narrower exception.
+In 1.0.0, use **Add current site** to add an exception. In 1.1.0, look for **Don’t show on this site**. You can also enter a URL pattern for a narrower exception.
 
 **Tip:** If the rail distracts you during meetings, add the relevant meeting site's domain. Crumbs can remain available on your reading and documentation sites without appearing automatically on that meeting site.
 
@@ -106,7 +122,7 @@ An empty **Except these** list excludes nothing, so Crumbs remains available acr
 
 ## Match a whole site or just part of it
 
-Both site-list modes use the same matching rules. A domain is convenient when you want one choice for the whole site; a URL pattern gives you more control.
+For **Specific sites**, start with a domain. In 1.1.0, cross-site wildcards such as `*/blog/*` work only in **Except these** for website outlines. They cannot grant Chrome access to an unspecified host.
 
 | Rule                             | Matches                                           |
 | -------------------------------- | ------------------------------------------------- |
@@ -131,7 +147,7 @@ If you already know which sites you want, paste multiple rules separated by comm
 example.com, *.example.org/*, example.net/docs/*
 ```
 
-Duplicates are ignored. If any entry in a pasted batch is invalid, correct it and add the batch again; valid entries are not added separately from an invalid batch.
+Duplicates are ignored. Version 1.0.0 rejects a batch with an invalid entry. In 1.1.0, review the skipped entries before confirming valid sites. If none are valid, correct the list and try again. The separate saved reader URL filter still validates its entire batch.
 
 You can remove individual entries or open the list menu to:
 
@@ -147,8 +163,8 @@ Remember that clearing a list has different effects in the two modes:
 
 ## A comfortable starting point
 
-If you like discovering the outline as you browse, keep **All sites** and use **Hide** for occasional interruptions. Add exceptions if the same sites repeatedly get in the way.
+If you like discovering the outline as you browse, choose **All sites** and use **Hide** for occasional interruptions. Add exceptions if the same sites repeatedly get in the way.
 
-If you prefer to invite Crumbs in only when it is useful, choose **Specific sites**, leave the list empty, and build it with **Add current site** as you go.
+If you prefer to invite Crumbs in only when it is useful, choose **Specific sites**, leave the list empty, and add one site at a time from the popup.
 
 You can change your approach later. Choose the setup that fits how you read and work.

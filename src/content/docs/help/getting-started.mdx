@@ -5,17 +5,27 @@ description: Learn page navigation, site rules, appearance controls, and section
 
 import HelpControl from "../../../components/HelpControl.astro";
 
-Crumbs requires Chrome 127 or newer. After installing it, open a page with headings. A narrow rail appears at the edge of supported pages.
+Crumbs requires Chrome 127 or newer. [Check your version](#find-your-extension-version) if your settings look different. Try a long article or documentation page with several headings.
 
 ## Try the Quick Start Guide
 
-Crumbs opens an interactive Quick Start Guide when you first install it. Use it to practice expanding the outline, jumping between headings, pinning it open, and copying section links. It also includes optional setup for local Markdown and JSON files.
+**Version 1.0.0** opens an interactive Quick Start Guide on first install. Practice expanding the outline, jumping between headings, pinning it open and copying section links. On supported webpages, look for a narrow rail along the edge.
 
 To open it again:
 
 1. Open Crumbs from Chrome’s extension toolbar.
 2. Select the <HelpControl icon="info">**info icon**</HelpControl> to open **About Crumbs**.
 3. Select **Quick Start Guide**.
+
+## Set up the upcoming 1.1.0 release
+
+Open **About Crumbs → Setup guide** or choose **Options** from Chrome’s menu for Crumbs. A new installation starts with **Websites** selected. An upgrade can keep your previous choices.
+
+- **Try one page.** With Websites enabled, open an article, select Crumbs in Chrome’s toolbar and choose **Show outline on this tab**. This leaves your saved list unchanged.
+- **Choose features individually.** Select the features you want and choose **Continue with setup**. Approve the sites you want for each feature. To read documents without a rail on ordinary pages, turn off **General → Enable page outline** and enable the readers you need.
+- **Enable all four features.** Choose **Start quick setup**, try the demo and select **Enable on all sites**. Review the request before approving. Local files still need [Chrome file access](../markdown-reader/#local-markdown-files).
+
+To keep an article site on your list, choose **Always show on this site**. For a reader, look for **Read on this tab** or **Always read on this site**. The available actions depend on the page.
 
 ## Navigate a page
 
@@ -59,7 +69,7 @@ The control is hidden when Crumbs cannot create a reliable target, including loc
 
 ## Choose where Crumbs appears
 
-Crumbs starts with **All sites** selected, so the outline appears automatically on supported pages. You can keep that default or choose where it stays out of the way.
+Version 1.0.0 starts with **All sites**. A fresh 1.1.0 setup starts with **Specific sites** and an empty list unless you choose broader access.
 
 - **All sites:** show the outline on every supported page.
 - **Specific sites:** show it automatically only on listed domains or URL patterns. Leave the list empty if you prefer to show it manually.
@@ -77,7 +87,7 @@ See [Choose where Crumbs appears](../choose-where-crumbs-appears/) for setup tip
 
 - **General:** accent, outline appearance, where outlines appear, and Controls. Expand **Keyboard shortcuts** or **Quick buttons** under Controls to customize them.
 - **Readers:** a shared reader appearance plus separate Markdown and JSON switches, local-file controls, and More options.
-- **AI Chat:** ChatGPT conversation display and question-time settings.
+- **AI Chat:** ChatGPT conversation display and message times.
 
 The popup’s current-page card identifies the page type. Its **Show/Hide** control affects floating navigation, not a reader’s Rendered/Raw view.
 
@@ -90,7 +100,7 @@ Open the Crumbs settings popup and select the <HelpControl icon="info">**info ic
 - **Glazed** adapts its light/dark appearance and subtle tint to the page background.
 - **Plain** provides solid Light, Dark, and System themes.
 
-Choose from Toast, Ube, Blueberry, Velvet, Custard, and Matcha accents. The accent applies across the popup, outline, and heading-jump highlights.
+Choose from Toast, Ube, Blueberry, Velvet, Custard, and Matcha accents. The accent applies across the popup, outline and heading highlights. In 1.1.0 it also applies to the readers.
 
 Under **General → Controls → Quick buttons**, independently show or hide <HelpControl icon="top">**Jump to Top**</HelpControl>, <HelpControl icon="bottom">**Jump to Bottom**</HelpControl>, and <HelpControl icon="dock-left">**Dock Left**</HelpControl> / <HelpControl icon="dock-right">**Right**</HelpControl>. Markdown's Rendered/Raw control is separate.
 

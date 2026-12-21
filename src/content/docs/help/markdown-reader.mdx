@@ -9,6 +9,18 @@ Crumbs formats eligible standalone Markdown documents and provides heading navig
 
 Crumbs remembers Raw-view choices locally for up to 500 documents. Choosing Rendered removes that document's exception. Document contents are never saved.
 
+## Opening Markdown in upcoming 1.1.0
+
+1. Turn on **Readers → Markdown reader**. It starts off on a fresh install.
+2. For a web document, open the raw file. Choose **Read on this tab** when available, or add its host under **Website access → Specific sites**. A GitHub repository page and a file served from `raw.githubusercontent.com` use different hosts.
+3. For a local document, check [local file access](#local-markdown-files). Refresh after changing access.
+
+Under **More options**, **Enable outline** controls the rail and **Render automatically** controls the starting view. Turn off **Wider tables** to keep tables within the text column. Extra-wide tables scroll sideways.
+
+Opening in **Raw** builds a lightweight outline of headings and fenced blocks. Switch to **Rendered** for richer labels and headings written in HTML. Crumbs tries to keep your position when switching. A saved Raw choice expires after 90 days. Markdown and JSON share the 500-document limit.
+
+Above 1 million source characters or 20,000 lines, Chrome shows the original text. There is no reader toolbar or heading list for that file. Try a smaller section in a separate file if you need formatting.
+
 ## Supported syntax
 
 | Feature                   | Syntax or example                                                                                          | What Crumbs renders                                                               |
@@ -38,7 +50,7 @@ Supported README layouts can preserve image sizes, centered headings and paragra
 
 Markdown defaults to **System**, following your system's light or dark appearance. Select **Light**, **Dark**, or **System** from the <HelpControl icon="palette">palette icon</HelpControl> at the document's top right, or under **Readers → Reader appearance** in the extension popup.
 
-This preference saves locally and applies across open Markdown and JSON documents in both Rendered and Raw views. It is independent of the Glazed/Plain style and Plain theme used by the floating outline. Mermaid diagrams use a light canvas in either reading theme.
+This preference saves locally and applies across open Markdown and JSON documents in both Rendered and Raw views. It is independent of the Glazed/Plain style and Plain theme used by the floating outline. In 1.1.0, Mermaid diagrams follow the reader theme.
 
 ## Copy Markdown, code, or diagram source
 
@@ -55,7 +67,9 @@ For Mermaid diagrams, drag to pan, use the zoom controls, or select the percenta
 
 ## Automatic rendering
 
-Open **Readers → Markdown reader** in the popup. Enable the reader, then open **More options → Render automatically**. Under **Websites**, choose **All detected Markdown** or **Only matching URLs**.
+In 1.0.0, open **Readers → Markdown reader** in the popup. Enable the reader, then open **More options → Render automatically**. Under **Websites**, choose **All detected Markdown** or **Only matching URLs**.
+
+In 1.1.0, use **Website access** to add sites. **Saved URL filter** appears if you already have URL rules or a matching-only setting. It does not grant access to a site.
 
 For matching URLs, enter domains or wildcard patterns separated by commas. These use the same [domain and pattern syntax](../choose-where-crumbs-appears/#match-a-whole-site-or-just-part-of-it) as General's Specific sites and Except these lists. For example, `example.com/*` matches one domain, `*.example.com/*` includes its subdomains, and `localhost/*` matches localhost on any port.
 
@@ -69,10 +83,10 @@ These settings do not convert ordinary HTML pages, GitHub's already-rendered fil
 
 Reload after changing reader settings; the shared reader theme updates immediately.
 
-Local Markdown is off by default:
+Local Markdown starts off in 1.0.0. In 1.1.0, the local option defaults on when you enable the reader. A saved off preference stays off. Check both switches and Chrome’s permission.
 
 1. Open the Crumbs popup's **Readers** tab.
-2. Enable **Local Markdown files**.
+2. Enable **Markdown reader** and **Local Markdown files**.
 3. Select **Open extension settings** if **One more step required** appears.
 4. On Crumbs' Chrome Details page, enable **Allow access to file URLs**.
 5. Refresh the Markdown file.
