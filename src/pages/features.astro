@@ -81,8 +81,8 @@ const installUrl =
       </h2>
       <p class="feature-lede">
         Open a long guide, search for a heading, and jump to it. The page
-        outline follows your current section and folds into a rail when you move
-        away.
+        outline follows your current section. Pin it to keep it open, or move
+        away to let it fold into a rail.
       </p>
       <ul class="feature-points">
         <li>
@@ -183,7 +183,8 @@ const installUrl =
       <ul class="feature-points">
         <li>
           <strong>Find the exchange you need.</strong> Jump to a prompt, response,
-          or heading within a response.
+          or heading within a response. Search covers messages that have loaded in
+          this conversation.
         </li>
         <li>
           <strong>Choose how much detail to show.</strong> Start with prompts only
@@ -239,8 +240,8 @@ const installUrl =
           Markdown viewer for Chrome
         </h2>
         <p class="feature-lede">
-          Open a README or a local Markdown file in Chrome. Use Rendered to read
-          tables, code, and diagrams, or switch to Raw to check the source.
+          Open a raw README or a local Markdown file in Chrome. Use Rendered to
+          read tables, code, and diagrams, or switch to Raw to check the source.
         </p>
         <ul class="feature-points">
           <li>
@@ -262,8 +263,8 @@ const installUrl =
           <li>
             <strong id="markdown-local-files">Local files are supported.</strong
             >
-            Enable local Markdown in Crumbs and grant Chrome file access once; the
-            document itself remains on your device.
+            Enable the Markdown reader and local files in Crumbs, then allow file
+            access in Chrome. Refresh the tab after editing the file.
           </li>
         </ul>
         <a class="feature-link" href={withBase("/help/markdown-reader/")}
@@ -342,10 +343,10 @@ const installUrl =
           </li>
           <li>
             <strong id="json-search-response"
-              >Search the entire response.</strong
+              >Find a field in a nested response.</strong
             >
-            Find keys, values, or JSON Pointer paths—even inside collapsed and not-yet-mounted
-            branches.
+            In Rendered view, search keys, values and JSON Pointer paths, even inside
+            collapsed branches.
           </li>
           <li>
             <strong id="json-repeated-records"
@@ -361,10 +362,11 @@ const installUrl =
           </li>
           <li>
             <strong id="json-large-documents"
-              >Stay responsive on large documents.</strong
+              >Open large collections in stages.</strong
             >
             Collections load progressively. Set the initial expansion depth and choose
-            a modifier to expand branches within rendering limits.
+            a modifier to expand branches. Above 10 million characters, Chrome displays
+            the original response without the reader toolbar.
           </li>
         </ul>
         <a class="feature-link" href={withBase("/help/json-reader/")}

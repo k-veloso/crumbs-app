@@ -1,11 +1,24 @@
 # Crumbs website maintenance
 
+## Product facts at each release
+
+Use the [Crumbs technical product reference](https://github.com/k-veloso/crumbs/blob/main/docs/product-reference.md) for behavior, defaults, feature boundaries, permissions and limits. The extension release notes supply changelog entries. Confirm publication separately in the store before describing a change as available. The website demo and screenshots are examples.
+
+This pass covers extension revision `dd3aaa2` (upcoming 1.1.0) alongside store version 1.0.0. For the next pass:
+
+1. Compare the reference at the last published tag with the release candidate. Review every row of its editorial map. Note the source revision and affected routes in the website PR.
+2. Check the Help index, individual guides, troubleshooting, Features, homepage FAQ, screenshots, demos and privacy page. Keep the old steps where installed versions differ. Label new behavior until publication.
+3. Verify exact labels and permission flows on fresh and upgraded profiles. Build the site, run the checks below and follow the generated links, including heading anchors. Preserve links from the extension.
+4. After confirmed publication, update the revision above, promote the new instructions and remove outdated version notes. Reconcile the changelog separately.
+
 ## Routes
 
 - `/` — product landing page
 - `/help/` — searchable Starlight help center
 - `/help/getting-started/` — page navigation, rules, and appearance
-- `/help/chatgpt/` — conversation outlines, older messages, and question times
+- `/features/` — public product capabilities and demonstrations
+- `/help/choose-where-crumbs-appears/` — temporary use, approvals, exclusions and suggestions
+- `/help/chatgpt/` — conversation outlines, older messages and message times
 - `/help/markdown-reader/` — Markdown rendering and local files
 - `/help/json-reader/` — JSON rendering, search, copying, and limits
 - `/help/shortcuts/` — keyboard shortcuts and hover preview
