@@ -26,7 +26,6 @@ This pass covers extension revision `dd3aaa2` (upcoming 1.1.0) alongside store v
 - `/changelog/` — release notes
 - `/privacy/` — privacy policy
 - `/contact/` — public support route
-- `/onboarding/` — future onboarding scaffold; no extension integration is active
 
 The previous top-level guide paths are generated as redirect pages. See [the URL migration table](url-migration.md) for details.
 
@@ -69,7 +68,7 @@ GitHub Pages uses **GitHub Actions** as its publishing source. After merging to 
 
 ## Content and contact maintenance
 
-Help articles live in `src/content/docs/help/`. Landing, privacy, contact, redirects, and onboarding routes live in `src/pages/`.
+Help articles live in `src/content/docs/help/`. Landing, privacy, contact, and redirect routes live in `src/pages/`.
 
 The public support and privacy contact email is [karl.ext.dev@gmail.com](mailto:karl.ext.dev@gmail.com). Keep the contact page, privacy policy, and help contact references consistent when it changes. The homepage currently links to the Chrome Web Store homepage. Use a direct install link once the Crumbs listing URL is verified.
 

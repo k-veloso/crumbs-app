@@ -1195,7 +1195,6 @@ summary:focus-visible {
 }
 
 .prose h1,
-.onboarding-shell h1,
 .redirect-card h1 {
   margin-bottom: 30px;
   font-size: clamp(38px, 5vw, 58px);
@@ -1213,8 +1212,7 @@ summary:focus-visible {
 }
 
 .prose p,
-.prose li,
-.onboarding-lede {
+.prose li {
   color: var(--muted);
   font-size: 15px;
   line-height: 1.85;
@@ -1266,48 +1264,6 @@ summary:focus-visible {
 
 .prose th {
   background: var(--surface-soft);
-}
-
-.onboarding-shell {
-  min-height: 650px;
-}
-
-.onboarding-lede {
-  max-width: 720px;
-}
-
-.onboarding-card {
-  display: grid;
-  max-width: 680px;
-  grid-template-columns: 50px 1fr;
-  gap: 22px;
-  margin-top: 42px;
-  padding: 28px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--surface);
-}
-
-.onboarding-card > span {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 22px;
-}
-
-.onboarding-card h2 {
-  margin: 0 0 8px;
-  font-size: 20px;
-}
-
-.onboarding-card p {
-  margin: 0 0 12px;
-  color: var(--muted);
-  font-size: 13px;
 }
 
 .redirect-card {

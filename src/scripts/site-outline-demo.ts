@@ -735,7 +735,7 @@ export function initSiteOutlineDemo() {
         if (label)
           label.textContent = controller.demoEnabled
             ? "Hide demo outline"
-            : "Try crumbs on this site";
+            : "Try the live demo";
         if (arrow) arrow.hidden = controller.demoEnabled;
       });
 

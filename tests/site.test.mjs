@@ -25,7 +25,6 @@ const requiredRoutes = [
   "changelog/",
   "privacy/",
   "contact/",
-  "onboarding/",
   "getting-started/",
   "markdown-reader/",
   "shortcuts/",
@@ -77,7 +76,7 @@ test("all public routes are generated", async () => {
   }
 });
 
-test("launch pages are indexable and old previews redirect", async () => {
+test("launch pages are indexable and legacy pages redirect", async () => {
   const files = (await readdir(dist)).filter((file) =>
     /^sitemap-\d+\.xml$/.test(file),
   );
@@ -99,6 +98,12 @@ test("launch pages are indexable and old previews redirect", async () => {
   for (const [route, target] of [
     ["preview", "/"],
     ["features-preview", "/features/"],
+    ...[
+      "getting-started",
+      "markdown-reader",
+      "shortcuts",
+      "troubleshooting",
+    ].map((route) => [route, `/help/${route}/`]),
   ]) {
     const html = await readFile(path.join(dist, route, "index.html"), "utf8");
     assert.match(html, /<meta name="robots" content="noindex"/);
@@ -108,6 +113,18 @@ test("launch pages are indexable and old previews redirect", async () => {
     );
     assert.ok(!sitemap.includes(`${siteOrigin}/${route}/`));
   }
+});
+
+test("retired onboarding is absent and robots advertises the sitemap", async () => {
+  assert.equal(await exists(path.join(dist, "onboarding")), false);
+  const robots = await readFile(path.join(dist, "robots.txt"), "utf8");
+  assert.ok(robots.includes(`Sitemap: ${siteOrigin}/sitemap-index.xml`));
+  assert.ok(await exists(path.join(dist, "sitemap-index.xml")));
+  const help = await readFile(path.join(dist, "help/index.html"), "utf8");
+  assert.match(
+    help,
+    /<title>Guides and troubleshooting \| Crumbs Help<\/title>/,
+  );
 });
 
 test("the build contains no stale repository base paths", async () => {
