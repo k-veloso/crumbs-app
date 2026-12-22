@@ -102,12 +102,8 @@ const { depth = 3 } = Astro.props;
         <div class="crumbs-demo-depth-row" data-search-active="false">
           <div
             class="crumbs-demo-depth-track"
-            role="slider"
-            tabindex="0"
-            aria-label={`Show headings up to level H${depth}`}
-            aria-valuemin="1"
-            aria-valuemax={depth}
-            aria-valuenow={depth}
+            role="group"
+            aria-label="Heading depth"
           >
             <span class="crumbs-demo-depth-rail" aria-hidden="true"></span><span
               class="crumbs-demo-depth-fill"

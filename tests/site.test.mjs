@@ -25,7 +25,6 @@ const requiredRoutes = [
   "changelog/",
   "privacy/",
   "contact/",
-  "onboarding/",
   "getting-started/",
   "markdown-reader/",
   "shortcuts/",
@@ -77,7 +76,7 @@ test("all public routes are generated", async () => {
   }
 });
 
-test("launch pages are indexable and old previews redirect", async () => {
+test("launch pages are indexable and legacy pages redirect", async () => {
   const files = (await readdir(dist)).filter((file) =>
     /^sitemap-\d+\.xml$/.test(file),
   );
@@ -99,6 +98,12 @@ test("launch pages are indexable and old previews redirect", async () => {
   for (const [route, target] of [
     ["preview", "/"],
     ["features-preview", "/features/"],
+    ...[
+      "getting-started",
+      "markdown-reader",
+      "shortcuts",
+      "troubleshooting",
+    ].map((route) => [route, `/help/${route}/`]),
   ]) {
     const html = await readFile(path.join(dist, route, "index.html"), "utf8");
     assert.match(html, /<meta name="robots" content="noindex"/);
@@ -108,6 +113,18 @@ test("launch pages are indexable and old previews redirect", async () => {
     );
     assert.ok(!sitemap.includes(`${siteOrigin}/${route}/`));
   }
+});
+
+test("retired onboarding is absent and robots advertises the sitemap", async () => {
+  assert.equal(await exists(path.join(dist, "onboarding")), false);
+  const robots = await readFile(path.join(dist, "robots.txt"), "utf8");
+  assert.ok(robots.includes(`Sitemap: ${siteOrigin}/sitemap-index.xml`));
+  assert.ok(await exists(path.join(dist, "sitemap-index.xml")));
+  const help = await readFile(path.join(dist, "help/index.html"), "utf8");
+  assert.match(
+    help,
+    /<title>Guides and troubleshooting \| Crumbs Help<\/title>/,
+  );
 });
 
 test("the build contains no stale repository base paths", async () => {
@@ -182,7 +199,16 @@ test("landing and help pages include the controlled outline demo", async () => {
   const subheadings = landing.match(
     /<h3\b[^>]*data-crumbs-demo-level="3"[^>]*>/g,
   );
-  assert.equal(subheadings?.length, 9);
+  assert.equal(subheadings?.length, 11);
+  for (const slug of [
+    "getting-started",
+    "chatgpt",
+    "markdown-reader",
+    "json-reader",
+  ]) {
+    assert.ok(landing.includes(`id="guide-${slug}"`));
+    assert.ok(landing.includes(`href="/help/${slug}/"`));
+  }
 
   assert.match(
     landing,
@@ -236,6 +262,28 @@ test("production glass surfaces retain the standard backdrop filter", async () =
       rule[1],
       /(?:^|;)backdrop-filter:var\(--crumbs-glass-filter\)/,
       `${selector} lost its standard backdrop-filter during the build`,
+    );
+  }
+});
+
+test("marketing pages share navigation and preserve install attribution", async () => {
+  for (const [route, campaign] of [
+    ["", "landing_page"],
+    ["features", "features_page"],
+    ["field-notes", "site"],
+    ["contact", "site"],
+    ["privacy", "site"],
+    ["changelog", "site"],
+  ]) {
+    const html = await readFile(path.join(dist, route, "index.html"), "utf8");
+    const header = html.split('<nav class="header-nav"')[1].split("<main")[0];
+    for (const path of ["features", "help", "changelog"])
+      assert.ok(header.includes(`href="/${path}/"`), route);
+    assert.ok(
+      header.includes(
+        `utm_campaign=${campaign}&amp;utm_content=header_install`,
+      ),
+      route,
     );
   }
 });
@@ -309,5 +357,44 @@ test("both reader guides identify the Rendered and Raw view icons", async () => 
       /<strong>Raw<\/strong><svg[^>]+data-help-icon="view-raw"/,
       guide,
     );
+  }
+});
+
+test("structured data describes public pages and excludes redirects and 404", async () => {
+  const sitemap = await readFile(path.join(dist, "sitemap-0.xml"), "utf8");
+  for (const file of (await walk(dist)).filter((file) =>
+    file.endsWith(".html"),
+  )) {
+    const route = routeForHtml(file);
+    const url = siteOrigin + route;
+    const html = await readFile(file, "utf8");
+    const scripts = [
+      ...html.matchAll(
+        /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
+      ),
+    ];
+    const listed = sitemap.includes(`<loc>${url}</loc>`);
+    assert.equal(scripts.length, listed ? 1 : 0, route);
+    if (!listed) continue;
+    const data = JSON.parse(scripts[0][1]);
+    assert.equal(data["@context"], "https://schema.org");
+    const byType = (type) =>
+      data["@graph"].find((node) => node["@type"] === type);
+    if (route === "/") {
+      assert.equal(byType("WebSite").url, url);
+      const app = byType("SoftwareApplication");
+      assert.equal(app.name, "Crumbs");
+      assert.equal(app.offers.price, 0);
+      assert.equal(app.isAccessibleForFree, true);
+      assert.ok(html.includes(app.downloadUrl + "?utm_source="));
+      assert.equal(new URL(app.downloadUrl).search, "");
+    } else {
+      const trail = byType("BreadcrumbList").itemListElement;
+      assert.equal(trail.at(-1).item, url);
+      assert.equal(trail[0].item, siteOrigin + "/");
+      if (route.startsWith("/help/") && route !== "/help/")
+        assert.equal(trail[1].item, siteOrigin + "/help/");
+      if (route === "/field-notes/") assert.equal(byType("Article").url, url);
+    }
   }
 });

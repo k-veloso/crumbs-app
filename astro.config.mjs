@@ -10,7 +10,14 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) =>
-        !["/preview/", "/features-preview/"].includes(new URL(page).pathname),
+        ![
+          "/preview/",
+          "/features-preview/",
+          "/getting-started/",
+          "/markdown-reader/",
+          "/shortcuts/",
+          "/troubleshooting/",
+        ].includes(new URL(page).pathname),
     }),
     starlight({
       title: "Crumbs Help",
@@ -40,9 +47,9 @@ export default defineConfig({
               label: "Where Crumbs appears",
               slug: "help/choose-where-crumbs-appears",
             },
-            { label: "ChatGPT Conversations", slug: "help/chatgpt" },
-            { label: "Reading Markdown", slug: "help/markdown-reader" },
-            { label: "Reading JSON", slug: "help/json-reader" },
+            { label: "ChatGPT Navigator", slug: "help/chatgpt" },
+            { label: "Markdown Reader", slug: "help/markdown-reader" },
+            { label: "JSON Reader", slug: "help/json-reader" },
             { label: "Keyboard Shortcuts", slug: "help/shortcuts" },
             { label: "Troubleshooting", slug: "help/troubleshooting" },
           ],
@@ -60,6 +67,7 @@ export default defineConfig({
       disable404Route: true,
       customCss: ["./src/styles/starlight.css"],
       components: {
+        Head: "./src/components/StarlightHead.astro",
         Header: "./src/components/StarlightHeader.astro",
         TableOfContents: "./src/components/StarlightTableOfContents.astro",
       },

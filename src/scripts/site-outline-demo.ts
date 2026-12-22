@@ -236,6 +236,10 @@ export function initSiteOutlineDemo() {
   let controller: { environment: string; demoEnabled: boolean } =
     initialControllerState;
   let demoRequested = readSessionPreference();
+  let introSeen = demoRequested;
+  try {
+    introSeen ||= sessionStorage.getItem("crumbs-demo-intro-seen") === "true";
+  } catch {}
   let pinned = false;
   const depthLimit = depthButtons.length;
   let maxDepth = depthLimit;
@@ -252,12 +256,12 @@ export function initSiteOutlineDemo() {
   let observedShadowRoot: ShadowRoot | undefined;
   let shadowObserver: MutationObserver | undefined;
 
-  function announce(message: string) {
+  function announce(message: string, duration = 2200) {
     window.clearTimeout(statusTimer);
     status.textContent = message;
     statusTimer = window.setTimeout(() => {
       status.textContent = "";
-    }, 2200);
+    }, duration);
   }
 
   // Controlled website surfaces only. No extension page sampler or heuristics.
@@ -352,6 +356,7 @@ export function initSiteOutlineDemo() {
 
   function setCollapsed(collapsed: boolean) {
     hideTooltip();
+    if (collapsed) status.textContent = "";
     outline.classList.toggle("is-collapsed", collapsed);
     expandedParts.forEach((part) => {
       part.hidden = collapsed;
@@ -368,7 +373,7 @@ export function initSiteOutlineDemo() {
     requestAnimationFrame(resolveTheme);
   }
 
-  function scheduleCollapse() {
+  function scheduleCollapse(delay = 120) {
     window.clearTimeout(collapseTimer);
     collapseTimer = window.setTimeout(() => {
       if (
@@ -378,7 +383,7 @@ export function initSiteOutlineDemo() {
         !outline.querySelector(":focus-visible")
       )
         setCollapsed(true);
-    }, 120);
+    }, delay);
   }
 
   function applyPreferences() {
@@ -553,7 +558,15 @@ export function initSiteOutlineDemo() {
     toggle.addEventListener("click", () => {
       if (collapsedIds.has(item.id)) collapsedIds.delete(item.id);
       else collapsedIds.add(item.id);
+      const restoreFocus = toggle === document.activeElement;
       renderOutline();
+      if (restoreFocus) {
+        list
+          .querySelector<HTMLButtonElement>(
+            `[data-id="${CSS.escape(item.id)}"] > button:first-child`,
+          )
+          ?.focus({ preventScroll: true });
+      }
     });
 
     link.href = `#${encodeURIComponent(item.id)}`;
@@ -684,15 +697,11 @@ export function initSiteOutlineDemo() {
 
   function setMaxDepth(nextDepth: number) {
     maxDepth = Math.max(1, Math.min(depthLimit, nextDepth));
-    const track = outline.querySelector<HTMLElement>(
-      ".crumbs-demo-depth-track",
-    )!;
-    track.setAttribute("aria-valuenow", String(maxDepth));
-    track.setAttribute("aria-label", `Show headings up to level H${maxDepth}`);
     depthButtons.forEach((button) => {
       const level = Number(button.dataset.crumbsDemoDepth);
       button.dataset.enabled = String(level <= maxDepth);
       button.dataset.active = String(level === maxDepth);
+      button.setAttribute("aria-pressed", String(level === maxDepth));
     });
     const fill = outline.querySelector<HTMLElement>(".crumbs-demo-depth-fill");
     if (fill) {
@@ -735,7 +744,7 @@ export function initSiteOutlineDemo() {
         if (label)
           label.textContent = controller.demoEnabled
             ? "Hide demo outline"
-            : "Try crumbs on this site";
+            : "Try the live demo";
         if (arrow) arrow.hidden = controller.demoEnabled;
       });
 
@@ -754,7 +763,17 @@ export function initSiteOutlineDemo() {
     }
 
     if (controller.demoEnabled) {
-      setCollapsed(!pinned);
+      const introduce = showHighlight && !introSeen && !pinned;
+      setCollapsed(!pinned && !introduce);
+      if (introduce) {
+        introSeen = true;
+        try {
+          sessionStorage.setItem("crumbs-demo-intro-seen", "true");
+        } catch {}
+        const duration = 5000;
+        announce("Select a heading to jump there.", duration);
+        scheduleCollapse(duration);
+      }
       renderOutline();
       if (showHighlight && !pinned && !reducedMotion.matches) {
         panel.animate(
@@ -771,6 +790,9 @@ export function initSiteOutlineDemo() {
         );
       }
     } else {
+      window.clearTimeout(collapseTimer);
+      window.clearTimeout(railExpansionTimer);
+      status.textContent = "";
       settings.hidden = true;
       settingsButton.setAttribute("aria-expanded", "false");
     }
@@ -839,6 +861,18 @@ export function initSiteOutlineDemo() {
     }, DETECTION_GRACE_PERIOD);
   }
 
+  let opener: HTMLElement = trigger;
+  function activateDemo(event: MouseEvent, button: HTMLElement) {
+    opener = button;
+    if (button === trigger || button.matches(".crumbs-demo-hero-activate"))
+      toggleDemoOutline();
+    else setDemoEnabled(true);
+    if (event.detail === 0 && controller.demoEnabled) {
+      setCollapsed(false);
+      (list.querySelector("a") ?? searchToggle).focus({ preventScroll: true });
+    }
+  }
+
   function toggleDemoOutline() {
     if (controller.environment === "demo-available") {
       setDemoEnabled(!controller.demoEnabled);
@@ -848,12 +882,12 @@ export function initSiteOutlineDemo() {
       announce("The Crumbs extension outline is active.");
     }
   }
-  trigger.addEventListener("click", toggleDemoOutline);
+  trigger.addEventListener("click", (event) => activateDemo(event, trigger));
   document.addEventListener("click", (event) => {
-    const target = event.target as HTMLElement;
-    if (target.closest(".crumbs-demo-hero-activate")) toggleDemoOutline();
-    else if (target.closest("[data-crumbs-demo-activate]"))
-      setDemoEnabled(true);
+    const button = (event.target as Element).closest<HTMLElement>(
+      "[data-crumbs-demo-activate]",
+    );
+    if (button) activateDemo(event, button);
   });
   outline
     .querySelector("[data-crumbs-demo-close]")
@@ -914,6 +948,7 @@ export function initSiteOutlineDemo() {
     if (next !== null) {
       event.preventDefault();
       setMaxDepth(next);
+      depthButtons[maxDepth - 1]?.focus();
     }
   });
   depthButtons.forEach((button) => {
@@ -1067,6 +1102,16 @@ export function initSiteOutlineDemo() {
     if (event.key === "Escape" && !settings.hidden) {
       event.preventDefault();
       setSettingsOpen(false);
+      return;
+    }
+    if (
+      event.key === "Escape" &&
+      controller.demoEnabled &&
+      outline.contains(event.target as Node)
+    ) {
+      event.preventDefault();
+      setDemoEnabled(false);
+      (opener.getClientRects().length ? opener : trigger).focus();
       return;
     }
     if (!controller.demoEnabled || isEditableTarget(event.target)) return;

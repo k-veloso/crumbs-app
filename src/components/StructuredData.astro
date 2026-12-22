@@ -1,0 +1,60 @@
+---
+import { storeUrl, withBase } from "../lib/paths";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const home = new URL(withBase("/"), Astro.site);
+const help = new URL(withBase("/help/"), Astro.site);
+const graph: Record<string, unknown>[] = [];
+if (url.href === home.href) {
+  graph.push(
+    { "@type": "WebSite", name: "Crumbs", url: home.href },
+    {
+      "@type": "SoftwareApplication",
+      name: "Crumbs",
+      description,
+      url: home.href,
+      applicationCategory: "BrowserApplication",
+      softwareRequirements: "Google Chrome 127 or newer",
+      downloadUrl: storeUrl,
+      isAccessibleForFree: true,
+      offers: {
+        "@type": "Offer",
+        price: 0,
+        priceCurrency: "USD",
+        url: storeUrl,
+      },
+    },
+  );
+} else {
+  const trail = [{ name: "Crumbs", item: home.href }];
+  if (url.pathname.startsWith(help.pathname) && url.href !== help.href)
+    trail.push({ name: "Crumbs Help", item: help.href });
+  trail.push({ name: title, item: url.href });
+  graph.push({
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((entry, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      ...entry,
+    })),
+  });
+  if (url.pathname === withBase("/field-notes/"))
+    graph.push({
+      "@type": "Article",
+      headline: title,
+      description,
+      url: url.href,
+    });
+}
+const json = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": graph,
+}).replace(/</g, "\\u003c");
+---
+
+<script type="application/ld+json" set:html={json} />

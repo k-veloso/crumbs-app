@@ -3,7 +3,7 @@
   <img alt="Crumbs" src="src/assets/images/crumbs-lockup-horizontal.svg" width="160" />
 </picture>
 
-# Crumbs — Navigate Any Page
+# Crumbs — Navigate long pages with ease
 
 Crumbs is a Chrome extension that helps you find your place on long pages, in ChatGPT conversations, and in standalone Markdown and JSON documents.
 

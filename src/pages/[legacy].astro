@@ -9,7 +9,6 @@ export function getStaticPaths() {
       props: {
         label: "Crumbs homepage",
         destination: "/",
-        retiredPreview: true,
       },
     },
     {
@@ -17,7 +16,6 @@ export function getStaticPaths() {
       props: {
         label: "Crumbs features",
         destination: "/features/",
-        retiredPreview: true,
       },
     },
     {
@@ -30,7 +28,7 @@ export function getStaticPaths() {
     {
       params: { legacy: "markdown-reader" },
       props: {
-        label: "Reading Markdown",
+        label: "Markdown Reader",
         destination: "/help/markdown-reader/",
       },
     },
@@ -48,15 +46,15 @@ export function getStaticPaths() {
   ];
 }
 
-const { label, destination, retiredPreview = false } = Astro.props;
+const { label, destination } = Astro.props;
 const target = withBase(destination);
 ---
 
 <SiteLayout
   title={`${label} moved`}
   description={`${label} has a new address.`}
-  noindex={retiredPreview}
-  canonicalPath={retiredPreview ? target : undefined}
+  noindex
+  canonicalPath={target}
   bodyClass="article-page"
 >
   <meta http-equiv="refresh" content={`0;url=${target}`} slot="head" />
