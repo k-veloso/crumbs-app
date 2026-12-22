@@ -67,6 +67,7 @@ export default defineConfig({
       disable404Route: true,
       customCss: ["./src/styles/starlight.css"],
       components: {
+        Head: "./src/components/StarlightHead.astro",
         Header: "./src/components/StarlightHeader.astro",
         TableOfContents: "./src/components/StarlightTableOfContents.astro",
       },

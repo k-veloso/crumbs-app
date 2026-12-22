@@ -5,6 +5,9 @@ export function withBase(path = "/") {
   return `${base}${normalizedPath}`;
 }
 
+export const storeUrl =
+  "https://chromewebstore.google.com/detail/crumbs-page-outline-markd/galemnojdnjhconjmcgnmmdadildchoi";
+
 export function installUrl(
   path: string,
   placement: "header" | "hero" | "closing",
@@ -15,5 +18,5 @@ export function installUrl(
       : path === withBase("/features/")
         ? "features_page"
         : "site";
-  return `https://chromewebstore.google.com/detail/crumbs-page-outline-markd/galemnojdnjhconjmcgnmmdadildchoi?utm_source=crumbs-app&utm_medium=website&utm_campaign=${campaign}&utm_content=${placement}_install`;
+  return `${storeUrl}?utm_source=crumbs-app&utm_medium=website&utm_campaign=${campaign}&utm_content=${placement}_install`;
 }

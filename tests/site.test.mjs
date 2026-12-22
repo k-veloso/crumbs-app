@@ -359,3 +359,42 @@ test("both reader guides identify the Rendered and Raw view icons", async () => 
     );
   }
 });
+
+test("structured data describes public pages and excludes redirects and 404", async () => {
+  const sitemap = await readFile(path.join(dist, "sitemap-0.xml"), "utf8");
+  for (const file of (await walk(dist)).filter((file) =>
+    file.endsWith(".html"),
+  )) {
+    const route = routeForHtml(file);
+    const url = siteOrigin + route;
+    const html = await readFile(file, "utf8");
+    const scripts = [
+      ...html.matchAll(
+        /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
+      ),
+    ];
+    const listed = sitemap.includes(`<loc>${url}</loc>`);
+    assert.equal(scripts.length, listed ? 1 : 0, route);
+    if (!listed) continue;
+    const data = JSON.parse(scripts[0][1]);
+    assert.equal(data["@context"], "https://schema.org");
+    const byType = (type) =>
+      data["@graph"].find((node) => node["@type"] === type);
+    if (route === "/") {
+      assert.equal(byType("WebSite").url, url);
+      const app = byType("SoftwareApplication");
+      assert.equal(app.name, "Crumbs");
+      assert.equal(app.offers.price, 0);
+      assert.equal(app.isAccessibleForFree, true);
+      assert.ok(html.includes(app.downloadUrl + "?utm_source="));
+      assert.equal(new URL(app.downloadUrl).search, "");
+    } else {
+      const trail = byType("BreadcrumbList").itemListElement;
+      assert.equal(trail.at(-1).item, url);
+      assert.equal(trail[0].item, siteOrigin + "/");
+      if (route.startsWith("/help/") && route !== "/help/")
+        assert.equal(trail[1].item, siteOrigin + "/help/");
+      if (route === "/field-notes/") assert.equal(byType("Article").url, url);
+    }
+  }
+});

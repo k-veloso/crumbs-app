@@ -1,4 +1,5 @@
 ---
+import StructuredData from "../components/StructuredData.astro";
 import logoDark from "../assets/images/crumbs-lockup-horizontal-dark.svg";
 import logoLight from "../assets/images/crumbs-lockup-horizontal.svg";
 import "../styles/site-theme.css";
@@ -53,6 +54,11 @@ const navigation = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <title>{pageTitle}</title>
+    {
+      !noindex && canonicalPath !== "/404.html" && (
+        <StructuredData {title} {description} />
+      )
+    }
     <slot name="head" />
     <script is:inline>
       (() => {

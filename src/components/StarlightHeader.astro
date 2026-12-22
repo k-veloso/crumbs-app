@@ -25,6 +25,28 @@ import SiteOutlineDemo from "./SiteOutlineDemo.astro";
 <script>
   import { initSiteTheme } from "../scripts/site-theme";
   initSiteTheme();
+
+  // Starlight localizes the shortcut for the current platform before this runs.
+  const search = document.querySelector("site-search [data-open-modal]");
+  const shortcut = search?.querySelector("kbd")?.textContent?.trim();
+  if (search && shortcut) {
+    search.setAttribute(
+      "aria-label",
+      `${search.getAttribute("aria-label")} ${shortcut}`,
+    );
+  }
+
+  // Let keyboard users scroll wide reference tables without adding stops to tables that fit.
+  const observer = new ResizeObserver((entries) => {
+    for (const { target } of entries) {
+      if (target.scrollWidth > target.clientWidth)
+        target.setAttribute("tabindex", "0");
+      else target.removeAttribute("tabindex");
+    }
+  });
+  document
+    .querySelectorAll(".sl-markdown-content table")
+    .forEach((table) => observer.observe(table));
 </script>
 
 <style>

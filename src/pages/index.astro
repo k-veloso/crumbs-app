@@ -192,6 +192,7 @@ const legacyFeatureSections = [
           ))
         }
       </div>
+      <button type="button" data-rotation hidden>Pause previews</button>
     </div>
     <div class="showcase-frame">
       {
@@ -473,21 +474,28 @@ const legacyFeatureSections = [
       [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
       { duration: 7000, fill: "both" },
     );
+    const rotationButton =
+      showcase.querySelector<HTMLButtonElement>("[data-rotation]")!;
+    let userPaused = false;
     let activeIndex = 0;
     let manuallySelected = false;
 
     function updateRotation() {
       const paused =
+        userPaused ||
         manuallySelected ||
         reducedMotion.matches ||
         document.hidden ||
-        showcase!.matches(":hover, :has(:focus-visible)") ||
+        showcase!.matches(
+          ":has(.showcase-tabs:hover, .showcase-frame:hover, [role=tab]:focus, .showcase-frame:focus-within)",
+        ) ||
         videos.some((video) => !video.paused && !video.ended);
       if (paused) rotation.pause();
       else rotation.play();
     }
 
     function updateProgress() {
+      rotationButton.hidden = manuallySelected || reducedMotion.matches;
       progress.parentElement!.hidden =
         manuallySelected || reducedMotion.matches;
       updateRotation();
@@ -520,6 +528,13 @@ const legacyFeatureSections = [
       }
     }
 
+    rotationButton.addEventListener("click", () => {
+      userPaused = !userPaused;
+      rotationButton.textContent = userPaused
+        ? "Resume previews"
+        : "Pause previews";
+      updateRotation();
+    });
     rotation.onfinish = () => {
       selectTab(tabs[(activeIndex + 1) % tabs.length], false);
       updateRotation();
@@ -602,7 +617,27 @@ const legacyFeatureSections = [
   }
 
   .showcase-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
     margin-bottom: 10px;
+  }
+  [data-rotation] {
+    padding: 6px 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    border: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    .showcase-controls {
+      justify-content: center;
+    }
   }
 
   .showcase-tabs {
