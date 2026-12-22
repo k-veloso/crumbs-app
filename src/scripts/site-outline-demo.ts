@@ -536,10 +536,7 @@ export function initSiteOutlineDemo() {
     row.dataset.id = item.id;
     row.style.fontSize = `${12.35 - (item.level - 1) * 0.475}px`;
     row.classList.toggle("is-active", item.id === activeId);
-    row.style.setProperty(
-      "--crumbs-item-indent",
-      `${7.6 + Math.max(0, item.level - 1) * 11.4}px`,
-    );
+    row.style.setProperty("--crumbs-depth", String(item.level - 1));
 
     toggle.type = "button";
     const collapsed = collapsedIds.has(item.id);
@@ -670,7 +667,7 @@ export function initSiteOutlineDemo() {
     if (open && depthRow.dataset.searchActive !== "true") {
       setCollapsed(false);
       // Measure at the expanded width, even when invoked from the narrow rail.
-      panel.style.width = "228.36px";
+      panel.style.width = "var(--crumbs-expanded-width)";
       searchHeight = panel.getBoundingClientRect().height;
       panel.style.removeProperty("width");
       panel.style.height = `${searchHeight}px`;

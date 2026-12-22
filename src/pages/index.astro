@@ -13,7 +13,7 @@ const previews = [
     id: "pages",
     name: "Long pages",
     image: pageOutline,
-    alt: "A Field Notes article with its expanded Crumbs outline and an inset showing the collapsed rail and quick controls",
+    alt: "A sample article with its expanded Crumbs outline and an inset showing the collapsed rail and quick controls",
     caption: "See the headings and jump straight to the section you need.",
   },
   {
@@ -190,7 +190,24 @@ const legacyFeatureSections = [
           ))
         }
       </div>
-      <button type="button" data-rotation hidden>Pause previews</button>
+      <button
+        type="button"
+        data-rotation
+        hidden
+        aria-label="Pause previews"
+        title="Pause previews"
+      >
+        <svg
+          width="13"
+          height="13"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path class="pause-icon" d="M5 4h5v16H5zM14 4h5v16h-5z"></path>
+          <path class="play-icon" d="M6 3.5v17L20 12z"></path>
+        </svg>
+      </button>
     </div>
     <div class="showcase-frame">
       {
@@ -242,7 +259,7 @@ const legacyFeatureSections = [
                   <span>{caption}</span>
                   <a
                     class="button button-secondary showcase-example"
-                    href={withBase("/field-notes/")}
+                    href={withBase("/sample-article/")}
                   >
                     Open live example
                   </a>
@@ -528,9 +545,10 @@ const legacyFeatureSections = [
 
     rotationButton.addEventListener("click", () => {
       userPaused = !userPaused;
-      rotationButton.textContent = userPaused
-        ? "Resume previews"
-        : "Pause previews";
+      const label = userPaused ? "Resume previews" : "Pause previews";
+      rotationButton.title = label;
+      rotationButton.setAttribute("aria-label", label);
+      rotationButton.toggleAttribute("data-paused", userPaused);
       updateRotation();
     });
     rotation.onfinish = () => {
@@ -616,15 +634,31 @@ const legacyFeatureSections = [
     margin-bottom: 10px;
   }
   [data-rotation] {
-    padding: 6px 8px;
-    background: transparent;
-    color: var(--muted);
-    font-size: 13px;
-    border: none;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
     cursor: pointer;
   }
+
+  [data-rotation] svg {
+    display: block;
+    margin: auto;
+  }
+
+  [data-rotation]:is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  [data-rotation]:not([data-paused]) .play-icon,
+  [data-rotation][data-paused] .pause-icon {
+    display: none;
+  }
+
   @media (max-width: 600px) {
     .showcase-controls {
       justify-content: center;
@@ -843,7 +877,7 @@ const legacyFeatureSections = [
 
   @media (max-width: 520px) {
     .showcase-tabs {
-      width: 100%;
+      flex: 1 1 280px;
       display: grid;
       grid-template-columns: 1.2fr 1fr 1.15fr 0.75fr;
       gap: 4px;

@@ -36,6 +36,11 @@ const navigation = [
   ["Help", "/help/"],
   ["Changelog", "/changelog/"],
 ];
+const headerNavigation = [withBase("/"), withBase("/features/")].includes(
+  Astro.url.pathname,
+)
+  ? navigation.filter(([, path]) => path !== "/changelog/")
+  : navigation;
 ---
 
 <!doctype html>
@@ -95,7 +100,7 @@ const navigation = [
         </a>
         <nav class="header-nav" aria-label="Main navigation">
           {
-            navigation.map(([label, path]) => (
+            headerNavigation.map(([label, path]) => (
               <a
                 class={path === "/changelog/" ? "header-changelog" : undefined}
                 href={withBase(path)}
