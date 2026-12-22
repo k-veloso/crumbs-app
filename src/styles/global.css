@@ -267,16 +267,7 @@ summary:focus-visible {
   background: var(--accent);
 }
 
-.hero {
-  display: grid;
-  min-height: 690px;
-  grid-template-columns: 0.92fr 1.08fr;
-  align-items: center;
-  gap: clamp(48px, 7vw, 100px);
-  padding-block: 88px 104px;
-}
-
-.hero h1,
+.home-hero h1,
 .section-intro h2,
 .privacy-copy h2,
 .closing-cta h2,
@@ -287,12 +278,7 @@ summary:focus-visible {
   line-height: 1.02;
 }
 
-.hero h1 {
-  max-width: 700px;
-  font-size: clamp(52px, 6.4vw, 86px);
-}
-
-.hero h1 span {
+.home-hero h1 span {
   color: var(--accent);
 }
 
@@ -1305,16 +1291,6 @@ summary:focus-visible {
 }
 
 @media (max-width: 920px) {
-  .hero {
-    min-height: 0;
-    grid-template-columns: 1fr;
-    padding-block: 74px 100px;
-  }
-
-  .hero-copy {
-    max-width: 720px;
-  }
-
   .product-preview {
     max-width: 680px;
     justify-self: center;
@@ -1375,14 +1351,6 @@ summary:focus-visible {
   .header-nav {
     gap: 14px;
     font-size: 12px;
-  }
-
-  .hero {
-    padding-block: 58px 84px;
-  }
-
-  .hero h1 {
-    font-size: clamp(46px, 14vw, 68px);
   }
 
   .mockup-window-hero {
