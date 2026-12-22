@@ -14,44 +14,45 @@ const features = [
   {
     id: "page-outline",
     label: "Page Outline",
-    detail: "Search and jump to page headings",
+    detail: "Find a section by its heading",
   },
   {
     id: "chatgpt-outline",
     label: "ChatGPT Navigator",
-    detail: "Jump to a prompt, response, or heading",
+    detail: "Return to an earlier reply",
   },
   {
     id: "markdown-reader",
     label: "Markdown Reader",
-    detail: "Read rendered Markdown or its source",
+    detail: "Read a README or check its source",
   },
   {
     id: "json-reader",
     label: "JSON Reader",
-    detail: "Search and copy values from nested data",
+    detail: "Find and copy a nested value",
   },
   {
     id: "appearance",
     label: "Appearance & Controls",
-    detail: "Choose how the outline looks and where it sits",
+    detail: "Choose a side, style, and color",
   },
 ];
 ---
 
 <SiteLayout
-  title="Chrome Extension Features — Page Outline, ChatGPT Navigator, Markdown & JSON Reader"
-  description="Explore a searchable table of contents for Chrome, a ChatGPT conversation navigator, and Markdown and JSON readers with rendered and raw views."
+  title="Chrome extension features"
+  description="Search long pages and ChatGPT conversations, read formatted Markdown, and find values in JSON with the Crumbs Chrome extension."
   bodyClass="features-page"
   outlineDemo
 >
   <section class="features-intro shell" aria-labelledby="features">
     <h1 id="features" data-crumbs-demo-heading data-crumbs-demo-level="1">
-      Explore Crumbs features
+      What you can do with Crumbs
     </h1>
     <p>
-      See how Crumbs helps you get around long pages and ChatGPT conversations,
-      and open Markdown and JSON right in Chrome.
+      Jump back to a section you read, a reply you want to reuse, or a field
+      buried in JSON. Crumbs puts a searchable outline in the tab you’re already
+      using.
     </p>
     <nav class="feature-index" aria-label="Jump to a feature">
       {
@@ -74,52 +75,43 @@ const features = [
         data-crumbs-demo-level="2"
         data-crumbs-demo-target="page-outline"
       >
-        Searchable table of contents for Chrome
+        Find your place on a long page
       </h2>
       <p class="feature-lede">
-        Open a long guide, search for a heading, and jump to it. The page
-        outline follows your current section. Pin it to keep it open, or move
-        away to let it fold into a rail.
+        Crumbs turns page headings into a searchable table of contents. As you
+        scroll, it highlights the section you’re reading. Pin the outline to
+        keep it open, or let it tuck away at the edge of the page.
       </p>
       <ul class="feature-points">
         <li>
-          <strong id="outline-move-with-document"
-            >Move with the document.</strong
-          >
-          Click a heading to scroll smoothly to it and briefly highlight the destination
-          on the page.
+          <strong id="outline-move-with-document">Jump to a section</strong> Select
+          a heading. Crumbs scrolls to it and briefly highlights it on the page.
         </li>
         <li>
-          <strong id="outline-hover-preview"
-            >Preview without losing your flow.</strong
-          >
-          Hold <kbd>Shift</kbd> and hover over headings to move between sections
-          quickly, without changing the URL or adding a page highlight.
+          <strong id="outline-hover-preview">Preview a section</strong> Hold <kbd
+            >Shift</kbd
+          > and hover over a heading to see that section without changing the page
+          URL.
         </li>
         <li>
-          <strong id="outline-collapse-groups">Collapse nested groups.</strong>
-          Fold finished branches away, then reveal them again when you need their
-          detail.
+          <strong id="outline-collapse-groups">Hide the details</strong> Use the
+          arrow beside a heading to hide or show its subheadings.
         </li>
         <li>
-          <strong id="outline-copy-section-link"
-            >Copy a link to the exact section.</strong
-          >
-          Crumbs reuses a stable page anchor when one exists and can create a text-fragment
-          link like Chrome's Copy link to highlight.
+          <strong id="outline-copy-section-link">Share a section</strong> Copy a
+          link to a heading when the page supports it. Crumbs can also link directly
+          to the heading text.
         </li>
         <li>
-          <strong id="outline-search-and-depth"
-            >Search, then choose a depth.</strong
-          >
-          Filter headings by text or show only levels through H1, H2, H3, and beyond.
-          Hover a truncated heading to see its complete text in a tooltip.
+          <strong id="outline-search-and-depth">Narrow the outline</strong> Search
+          by keyword or show just the main headings. Hover over a shortened heading
+          to read it in full.
         </li>
       </ul>
       <div class="features-demo">
         <p>
-          Open the demo and search the outline for <strong>JSON</strong>
-          and select <strong>JSON reader for Chrome</strong>.
+          Try it on this page. Open the demo, search for <strong>JSON</strong>,
+          then select <strong>Find a value in JSON</strong>.
         </p>
         <button
           class="button button-secondary crumbs-demo-hero-activate"
@@ -133,8 +125,8 @@ const features = [
           <span data-crumbs-demo-hero-arrow aria-hidden="true">→</span>
         </button>
       </div>
-      <a class="feature-link" href={withBase("/field-notes/")}>
-        Try the Field Notes example <span aria-hidden="true">→</span>
+      <a class="feature-link" href={withBase("/sample-article/")}>
+        Try the outline on a sample article <span aria-hidden="true">→</span>
       </a>
       <a class="feature-link" href={withBase("/help/getting-started/")}
         >Get started with page outlines <span aria-hidden="true">→</span></a
@@ -155,7 +147,7 @@ const features = [
         decoding="async"
       />
       <figcaption>
-        <span><i></i>Search in place</span><span>Only matching headings</span>
+        <span><i></i>Search for “read”</span><span>Matching headings</span>
       </figcaption>
     </figure>
   </section>
@@ -170,37 +162,33 @@ const features = [
         data-crumbs-demo-level="2"
         data-crumbs-demo-target="chatgpt-outline"
       >
-        Jump to a heading inside a ChatGPT response
+        Find an answer in a long ChatGPT conversation
       </h2>
       <p class="feature-lede">
-        Looking for a code sample from an earlier reply? Find your prompt in the
-        outline, then expand the response and select the heading you need.
+        Remember the code sample ChatGPT gave you earlier? Find your prompt in
+        the outline, expand the reply, and jump to the heading above the code.
       </p>
       <ul class="feature-points">
         <li>
-          <strong>Find the exchange you need.</strong> Jump to a prompt, response,
-          or heading within a response. Search covers messages that have loaded in
-          this conversation.
+          <strong>Search the chat</strong> Find a word or phrase in messages already
+          loaded in the current conversation. Scroll up to load older replies.
         </li>
         <li>
-          <strong>Choose how much detail to show.</strong> Start with prompts only
-          or include responses and their headings.
+          <strong>Scan your prompts</strong> Show just your prompts, or include replies
+          and the headings inside them.
         </li>
         <li>
-          <strong>Keep time in view.</strong> Show optional message timestamps, with
-          approximate times remembered locally when enabled.
+          <strong>See when you asked</strong> Show prompt times when available. You
+          can also save approximate times on this device.
         </li>
       </ul>
       <a class="feature-link" href={withBase("/help/chatgpt/")}
-        >Navigate long ChatGPT conversations <span aria-hidden="true">→</span
-        ></a
+        >Read the ChatGPT guide <span aria-hidden="true">→</span></a
       >
     </div>
     <figure class="feature-visual mockup-window">
       <div class="mockup-toolbar" aria-hidden="true">
-        <span></span><span></span><span></span><p>
-          A long conversation, made navigable
-        </p>
+        <span></span><span></span><span></span><p>Find an earlier reply</p>
       </div>
       <ProductDemo
         id="feature-demo-chatgpt"
@@ -218,7 +206,7 @@ const features = [
         />
       </ProductDemo>
       <figcaption>
-        <span><i></i>ChatGPT conversation outline</span><span
+        <span><i></i>ChatGPT outline</span><span
           >Prompts · Responses · Headings</span
         >
       </figcaption>
@@ -233,44 +221,44 @@ const features = [
           data-crumbs-demo-level="2"
           data-crumbs-demo-target="markdown-reader"
         >
-          Markdown reader for Chrome
+          Read Markdown in Chrome
         </h2>
         <p class="feature-lede">
-          Open a raw README or a local Markdown file in Chrome. Use Rendered to
-          read tables, code, and diagrams, or switch to Raw to check the source.
+          Open a README in Chrome. Choose <strong>Rendered</strong> to read the formatted
+          document or <strong>Raw</strong> to see the Markdown you’d edit. You can
+          jump between headings in either view.
         </p>
         <ul class="feature-points">
           <li>
             <strong id="markdown-real-documents"
-              >Built for real documents.</strong
-            >
-            Read common Markdown plus GitHub-Flavored Markdown features such as tables,
-            task lists, strikethrough, autolinks, and alerts.
+              >Read GitHub-style Markdown</strong
+            > See tables, task lists, links, and alerts as they appear in a formatted
+            README.
           </li>
           <li>
-            <strong id="markdown-diagrams">Diagrams stay useful.</strong>
-            Mermaid diagrams include zoom, pan, reset, and source-copy controls.
+            <strong id="markdown-diagrams">Zoom in on diagrams</strong> Pan around
+            a Mermaid diagram, reset the view, or copy its source.
           </li>
           <li>
-            <strong id="markdown-code-blocks">Code remains practical.</strong>
-            Syntax-highlighted code blocks include quick copy and per-block line
-            wrapping.
+            <strong id="markdown-code-blocks">Follow long lines of code</strong>
+            Turn on line wrapping for individual code blocks, or copy a block with
+            one click.
           </li>
           <li>
-            <strong id="markdown-local-files">Local files are supported.</strong
-            >
-            Enable the Markdown reader and local files in Crumbs, then allow file
-            access in Chrome. Refresh the tab after editing the file.
+            <strong id="markdown-local-files"
+              >Open files from your computer</strong
+            > Enable local Markdown files in Crumbs and allow file access in Chrome.
+            Refresh the tab to see your edits.
           </li>
         </ul>
         <a class="feature-link" href={withBase("/help/markdown-reader/")}
-          >Open Markdown files in Chrome <span aria-hidden="true">→</span></a
+          >See how to open Markdown files <span aria-hidden="true">→</span></a
         >
       </div>
       <div class="reader-compare" aria-label="Rendered and Raw Markdown views">
         <figure class="reader-shot">
           <div class="shot-label">
-            <span>Rendered</span><small>Readable view</small>
+            <span>Rendered</span><small>Formatted document</small>
           </div>
           <ProductDemo
             id="feature-demo-markdown"
@@ -291,11 +279,11 @@ const features = [
         </figure>
         <figure class="reader-shot reader-shot-raw">
           <div class="shot-label">
-            <span>Raw</span><small>Original source</small>
+            <span>Raw</span><small>Markdown source</small>
           </div>
           <Image
             src={markdownRaw}
-            alt="Field Notes Markdown source in dark Raw view with the collapsed Crumbs outline and reader controls"
+            alt="Sample article Markdown source in dark Raw view with the collapsed Crumbs outline and reader controls"
             width={1378}
             layout="constrained"
             format="webp"
@@ -323,50 +311,47 @@ const features = [
           data-crumbs-demo-level="2"
           data-crumbs-demo-target="json-reader"
         >
-          JSON reader for Chrome
+          Find a value in JSON
         </h2>
         <p class="feature-lede">
-          Open a standalone API response in Chrome. Crumbs formats the JSON as a
-          collapsible tree so you can search and copy a field from the same tab.
+          Need a customer’s email from a long list of orders? Open the JSON in
+          Chrome, search for <code>email</code>, and select a match to see which
+          order it belongs to.
         </p>
         <ul class="feature-points">
           <li>
             <strong id="json-rendered-or-raw"
-              >Rendered or source-faithful Raw.</strong
+              >Switch between formatted and raw JSON</strong
             >
-            Explore nested objects and arrays, or return to the original decoded
-            response text at any time.
+            Use Rendered to expand and collapse sections. Switch to Raw to see the
+            original text.
           </li>
           <li>
             <strong id="json-search-response"
-              >Find a field in a nested response.</strong
-            >
-            In Rendered view, search keys, values and JSON Pointer paths, even inside
-            collapsed branches.
+              >Search inside collapsed sections</strong
+            > Find a key, a value, or a path like <code
+              >/orders/2/customer/email</code
+            > without opening every order.
           </li>
           <li>
-            <strong id="json-repeated-records"
-              >Understand repeated records.</strong
-            >
-            Grouped fields summarize occurrences, types, and small distinct-value
-            counts across arrays.
+            <strong id="json-repeated-records">Check repeated fields</strong> If
+            you see <code>email ×200</code>, Crumbs found that field 200 times.
+            Select the group to visit each match in turn.
           </li>
           <li>
-            <strong id="json-copy-data">Copy without changing the data.</strong>
-            Copy raw JSON, exact values, properties, JSON Pointers, or JSONPath-style
-            locations without rounding large integers.
+            <strong id="json-copy-data">Copy exactly what you need</strong> Copy
+            a value, a property, or its path. Long numbers like order IDs keep every
+            digit.
           </li>
           <li>
-            <strong id="json-large-documents"
-              >Open large collections in stages.</strong
-            >
-            Collections load progressively. Set the initial expansion depth and choose
-            a modifier to expand branches. Above 10 million characters, Chrome displays
-            the original response without the reader toolbar.
+            <strong id="json-large-documents">Browse large files</strong>
+            Choose how many levels to expand when you open a file. For responses
+            over 10 million characters, Chrome shows the original text without the
+            reader toolbar.
           </li>
         </ul>
         <a class="feature-link" href={withBase("/help/json-reader/")}
-          >View and search JSON in Chrome <span aria-hidden="true">→</span></a
+          >See how to search and copy JSON <span aria-hidden="true">→</span></a
         >
       </div>
 
@@ -391,12 +376,12 @@ const features = [
             />
           </ProductDemo>
           <figcaption>
-            <span><i></i>Rendered response</span>
-            <span>Search · Explore · Copy</span>
+            <span><i></i>Rendered</span>
+            <span>Expandable JSON tree</span>
           </figcaption>
         </figure>
         <figure class="json-raw-example">
-          <figcaption>Raw JSON example</figcaption>
+          <figcaption>Raw JSON</figcaption>
           <Image
             src={jsonRaw}
             alt="The package.json schema in dark Raw JSON view with the collapsed Crumbs outline and reader controls"
@@ -421,34 +406,29 @@ const features = [
         data-crumbs-demo-level="2"
         data-crumbs-demo-target="appearance"
       >
-        Appearance and controls
+        Make the outline your own
       </h2>
       <p class="feature-lede">
-        Dock the outline where it fits, then choose a surface, accent, and the
-        quick buttons you want within reach.
+        Keep the outline on the left or right side of the page. Choose how it
+        looks and which buttons to keep nearby.
       </p>
       <ul class="feature-points">
         <li>
-          <strong id="appearance-glazed">Glazed adapts.</strong>
-          Its translucent, glass-like surface samples the page behind it and adjusts
-          its tint and light or dark treatment automatically.
+          <strong id="appearance-glazed">Glazed</strong> See a hint of the page through
+          the outline. The tint adjusts as you move between light and dark sections.
         </li>
         <li>
-          <strong id="appearance-plain">Plain stays solid.</strong>
-          Choose a solid Light, Dark, or System appearance for stronger separation
-          from the page.
+          <strong id="appearance-plain">Plain</strong> Use a solid background. Choose
+          Light or Dark, or select System to follow your device settings.
         </li>
         <li>
-          <strong id="appearance-accent">Add one quiet accent.</strong>
-          Choose Toast, Ube, Blueberry, Velvet, Custard, or Matcha across the outline,
-          settings, and destination highlights.
+          <strong id="appearance-accent">Pick an accent color</strong> Choose Toast,
+          Ube, Blueberry, Velvet, Custard, or Matcha for the outline, settings, and
+          section highlights.
         </li>
         <li>
-          <strong id="appearance-quick-controls"
-            >Keep only useful controls nearby.</strong
-          >
-          Dock left or right and independently show or hide the Top, Bottom, and
-          Dock quick buttons.
+          <strong id="appearance-quick-controls">Choose your buttons</strong> Show
+          or hide the Top, Bottom, and Dock buttons individually.
         </li>
       </ul>
       <a class="feature-link" href={withBase("/help/shortcuts/")}
@@ -469,10 +449,11 @@ const features = [
 
   <section class="closing-cta shell" aria-labelledby="features-install">
     <div>
-      <h2 id="features-install">Try Crumbs on your next long page.</h2>
+      <h2 id="features-install">Try Crumbs in Chrome</h2>
       <p>
-        Crumbs processes pages, chats, and supported files locally. <a
-          href={withBase("/privacy/")}>Read the privacy policy</a
+        Free for desktop Chrome. No account required. Crumbs processes pages,
+        chats, and files on your device. <a href={withBase("/privacy/")}
+          >Read the privacy policy</a
         >.
       </p>
     </div>

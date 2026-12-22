@@ -12,6 +12,7 @@ export default defineConfig({
       filter: (page) =>
         ![
           "/preview/",
+          "/field-notes/",
           "/features-preview/",
           "/getting-started/",
           "/markdown-reader/",
@@ -30,13 +31,6 @@ export default defineConfig({
         alt: "Crumbs",
         replacesTitle: true,
       },
-      social: [
-        {
-          icon: "github",
-          label: "Crumbs on GitHub",
-          href: "https://github.com/k-veloso/crumbs-app",
-        },
-      ],
       sidebar: [
         {
           label: "Help center",
@@ -70,9 +64,6 @@ export default defineConfig({
         Head: "./src/components/StarlightHead.astro",
         Header: "./src/components/StarlightHeader.astro",
         TableOfContents: "./src/components/StarlightTableOfContents.astro",
-      },
-      editLink: {
-        baseUrl: "https://github.com/k-veloso/crumbs-app/edit/main/",
       },
     }),
   ],

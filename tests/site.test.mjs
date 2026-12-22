@@ -13,6 +13,7 @@ const requiredRoutes = [
   "preview/",
   "features-preview/",
   "features/",
+  "sample-article/",
   "field-notes/",
   "help/",
   "help/getting-started/",
@@ -98,6 +99,7 @@ test("launch pages are indexable and legacy pages redirect", async () => {
   for (const [route, target] of [
     ["preview", "/"],
     ["features-preview", "/features/"],
+    ["field-notes", "/sample-article/"],
     ...[
       "getting-started",
       "markdown-reader",
@@ -270,15 +272,26 @@ test("marketing pages share navigation and preserve install attribution", async 
   for (const [route, campaign] of [
     ["", "landing_page"],
     ["features", "features_page"],
-    ["field-notes", "site"],
+    ["sample-article", "site"],
     ["contact", "site"],
     ["privacy", "site"],
     ["changelog", "site"],
   ]) {
     const html = await readFile(path.join(dist, route, "index.html"), "utf8");
     const header = html.split('<nav class="header-nav"')[1].split("<main")[0];
-    for (const path of ["features", "help", "changelog"])
+    for (const path of ["features", "help"])
       assert.ok(header.includes(`href="/${path}/"`), route);
+    assert.equal(
+      header.includes('href="/changelog/"'),
+      route !== "" && route !== "features",
+      route,
+    );
+    assert.ok(
+      html
+        .split('<footer class="site-footer">')[1]
+        .includes('href="/changelog/"'),
+      route,
+    );
     assert.ok(
       header.includes(
         `utm_campaign=${campaign}&amp;utm_content=header_install`,
@@ -286,6 +299,32 @@ test("marketing pages share navigation and preserve install attribution", async 
       route,
     );
   }
+});
+
+test("help pages omit GitHub repository links", async () => {
+  for (const route of requiredRoutes.filter((route) =>
+    route.startsWith("help/"),
+  )) {
+    const html = await readFile(path.join(dist, route, "index.html"), "utf8");
+    assert.doesNotMatch(
+      html,
+      /Crumbs on GitHub|href="https:\/\/github.com\/k-veloso\/crumbs-app(?:\/|")/,
+      route,
+    );
+  }
+});
+
+test("the sample article serves a responsive WebP trail illustration", async () => {
+  const html = await readFile(
+    path.join(dist, "sample-article/index.html"),
+    "utf8",
+  );
+  const image = html.match(/<img[^>]+crumb-trail[^>]*>/)?.[0];
+  assert.ok(image);
+  assert.match(image, /src="[^"]+\.webp"/);
+  assert.match(image, /srcset="[^"]+\.webp 1760w/);
+  assert.match(image, /loading="lazy"/);
+  assert.doesNotMatch(image, /\.jpe?g/);
 });
 
 test("changelog offers the shared outline toggle without a demo prompt", async () => {
@@ -394,7 +433,8 @@ test("structured data describes public pages and excludes redirects and 404", as
       assert.equal(trail[0].item, siteOrigin + "/");
       if (route.startsWith("/help/") && route !== "/help/")
         assert.equal(trail[1].item, siteOrigin + "/help/");
-      if (route === "/field-notes/") assert.equal(byType("Article").url, url);
+      if (route === "/sample-article/")
+        assert.equal(byType("Article").url, url);
     }
   }
 });

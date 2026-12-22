@@ -3,9 +3,12 @@ title: A quieter way to read long pages
 description: How a good table of contents helps you find a section, follow a thread, and come back to where you left off.
 ---
 
+import { Image } from "astro:assets";
+import crumbTrail from "../../assets/images/crumb-trail.jpeg";
+
 # A quieter way to read long pages
 
-**Field Notes · Reading habits**
+**Sample Article · Reading habits**
 
 You open a long article to answer one question. Halfway down, you find a paragraph worth keeping. Then you follow a link, come back, and spend the next minute looking for a sentence you can almost remember.
 
@@ -43,7 +46,16 @@ When you remember the words “folding bikes,” search for them. When you remem
 
 A pinned outline is handy while you’re comparing sections. Once you’ve picked a section to read, collapse it if you’d like more room. On a busy page, a slim rail is enough to keep the outline within reach.
 
-![An orange sun over layers of quiet hills.](../../../reader-image.svg)
+<Image
+  src={crumbTrail}
+  alt="Golden crumbs mark a winding path through a sunlit forest."
+  format="webp"
+  width={880}
+  widths={[440, 880, 1320, 1760]}
+  sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 960px) calc(100vw - 80px), 880px"
+  loading="lazy"
+  decoding="async"
+/>
 
 ## Make it easy to come back
 

@@ -1,0 +1,106 @@
+---
+import { installUrl } from "../lib/paths";
+import ArticleLayout from "../layouts/ArticleLayout.astro";
+import { Content, frontmatter } from "../content/articles/sample-article.mdx";
+---
+
+<ArticleLayout
+  frontmatter={{ ...frontmatter, outlineDemo: true, outlineDemoDepth: 4 }}
+>
+  <aside class="demo-intro" aria-label="About this sample article">
+    <div>
+      <strong>See Crumbs in action</strong>
+      <p>
+        This sample article shows how Crumbs works on a long page.
+        <span class="demo-instructions"
+          >{" "}Open the outline and select a heading to jump there. No
+          installation needed.</span
+        >
+        <span class="mobile-instructions"
+          >{" "}Try the live outline on a desktop computer.</span
+        >
+      </p>
+    </div>
+    <button
+      class="button button-secondary crumbs-demo-hero-activate"
+      type="button"
+      data-crumbs-demo-activate
+      aria-controls="crumbs-demo-outline"
+      aria-pressed="false"
+      hidden
+    >
+      <span data-crumbs-demo-hero-label>Try the live demo</span>
+      <span data-crumbs-demo-hero-arrow aria-hidden="true">→</span>
+    </button>
+  </aside>
+  <div class="sample-article-content">
+    <Content />
+  </div>
+  <footer class="article-install">
+    <div>
+      <strong>Want an outline on the next page you read?</strong>
+      <p>Crumbs is free for desktop Chrome. No account required.</p>
+    </div>
+    <a
+      class="button button-primary"
+      href={installUrl(Astro.url.pathname, "closing")}>Add to Chrome</a
+    >
+  </footer>
+</ArticleLayout>
+
+<style>
+  .demo-intro,
+  .article-install {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .demo-intro {
+    margin-bottom: 36px;
+    padding: 18px 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface-soft);
+  }
+  .article-install {
+    margin-top: 44px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+  }
+  .article-install strong {
+    font-size: 20px;
+    letter-spacing: -0.025em;
+  }
+  .demo-intro p,
+  .article-install p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .button {
+    flex-shrink: 0;
+  }
+  .demo-instructions,
+  .mobile-instructions {
+    display: none;
+  }
+  :global(html[data-crumbs-outline-state="demo-available"]) .demo-instructions {
+    display: inline;
+  }
+  @media (width < 900px) {
+    .mobile-instructions {
+      display: inline;
+    }
+  }
+  @media (max-width: 720px) {
+    .article-install {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  .sample-article-content :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+</style>

@@ -5,6 +5,10 @@ import { withBase } from "../lib/paths";
 export function getStaticPaths() {
   return [
     {
+      params: { legacy: "field-notes" },
+      props: { label: "Sample article", destination: "/sample-article/" },
+    },
+    {
       params: { legacy: "preview" },
       props: {
         label: "Crumbs homepage",
