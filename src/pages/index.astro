@@ -6,10 +6,7 @@ import pageOutline from "../assets/images/mockups/long-pages-field-notes.png";
 import conversation from "../assets/images/mockups/chatgpt-conversation.png";
 import markdown from "../assets/images/mockups/markdown-reader.png";
 import json from "../assets/images/mockups/json-rendered.png";
-import { withBase } from "../lib/paths";
-
-const installUrl =
-  "https://chromewebstore.google.com/detail/crumbs-page-outline-markd/galemnojdnjhconjmcgnmmdadildchoi?utm_source=crumbs-app&utm_medium=website&utm_campaign=landing_page";
+import { installUrl, withBase } from "../lib/paths";
 
 const previews = [
   {
@@ -76,13 +73,35 @@ const scenarios = [
   },
 ];
 
-const tools = [
-  ["Table of contents extension", "Jump to headings on long web pages."],
-  ["ChatGPT navigator", "Move between messages in a conversation."],
-  [
-    "Markdown or JSON reader",
-    "Read formatted Markdown or browse structured JSON.",
-  ],
+const guides = [
+  {
+    slug: "getting-started",
+    title: "Navigate long pages",
+    detail:
+      "Preview a section without losing your place, then copy a link to share it.",
+    link: "Page outline guide",
+  },
+  {
+    slug: "chatgpt",
+    title: "Find answers in ChatGPT",
+    detail:
+      "Return to an earlier prompt or jump to a heading inside a long response.",
+    link: "ChatGPT guide",
+  },
+  {
+    slug: "markdown-reader",
+    title: "Read Markdown in Chrome",
+    detail:
+      "View tables, diagrams, and code in a formatted README. Switch to Raw to see the source.",
+    link: "Markdown guide",
+  },
+  {
+    slug: "json-reader",
+    title: "Explore nested JSON",
+    detail:
+      "Search inside collapsed branches and copy a value or its path in the same tab.",
+    link: "JSON guide",
+  },
 ];
 
 const legacyFeatureSections = [
@@ -119,45 +138,19 @@ const legacyFeatureSections = [
   bodyClass="landing-page home-preview"
   outlineDemo
 >
-  <a slot="header-features" href={withBase("/features/")}>Features</a>
-  <a
-    slot="header-action"
-    class="button button-primary header-install"
-    href={`${installUrl}&utm_content=header_install`}
-    aria-label="Add to Chrome"
-  >
-    <span class="header-install-label">Add to Chrome</span>
-    <svg
-      class="header-install-icon"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.65"
-      stroke-linecap="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9"></circle>
-      <circle cx="12" cy="12" r="3.5"></circle>
-      <path d="M12 8.5h8.3M9 13.75 4.85 6.55m10.18 7.2-4.15 7.18"></path>
-    </svg>
-  </a>
-
   <section class="hero home-hero shell">
     <div class="hero-copy">
       <h1 id="landing-top" data-crumbs-demo-heading data-crumbs-demo-level="1">
         Stop scrolling to <span>find your place.</span>
       </h1>
       <p class="hero-lede">
-        Crumbs adds a searchable table of contents to long web pages. Jump to a
-        prompt or a heading within a ChatGPT response, and open Markdown and
-        JSON files right in Chrome.
+        Crumbs gives long pages and ChatGPT conversations a searchable outline.
+        Jump straight to a section, or read Markdown and JSON right in Chrome.
       </p>
       <div class="hero-actions">
         <a
           class="button button-primary"
-          href={`${installUrl}&utm_content=hero_install`}>Add to Chrome</a
+          href={installUrl(Astro.url.pathname, "hero")}>Add to Chrome</a
         >
         <button
           class="button button-secondary crumbs-demo-hero-activate"
@@ -308,80 +301,31 @@ const legacyFeatureSections = [
   <section class="section shell" aria-labelledby="compare">
     <div class="section-intro">
       <h2 id="compare" data-crumbs-demo-heading data-crumbs-demo-level="2">
-        One extension, more ways to jump.
+        One outline for more of what you read.
       </h2>
-      <p>
-        See how much of a page or conversation you can navigate from the
-        outline.
-      </p>
     </div>
-    <div class="comparison">
-      <div class="comparison-card">
-        <h3
-          id="single-purpose-tools"
-          data-crumbs-demo-heading
-          data-crumbs-demo-level="3"
-        >
-          What single-purpose tools do
-        </h3>
-        <dl>
-          {
-            tools.map(([name, detail]) => (
-              <div>
-                <>
-                  <dt>{name}</dt>
-                  <dd>{detail}</dd>
-                </>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
-      <div class="comparison-card comparison-crumbs">
-        <h3
-          id="crumbs-advantages"
-          data-crumbs-demo-heading
-          data-crumbs-demo-level="3"
-        >
-          Where Crumbs goes further
-        </h3>
-        <dl>
-          <div>
-            <dt>Every heading level and dark mode, free</dt><dd>
-              See the full H1–H6 outline, or show just the levels you need.
-            </dd>
-          </div>
-          <div>
-            <dt>Jump to headings within ChatGPT responses</dt><dd>
-              Go straight to the code example or recommendation buried in a long
-              reply.
-              <span class="guide-links">
-                <a class="guide-link" href={withBase("/help/chatgpt/")}>
-                  ChatGPT guide <span aria-hidden="true">→</span>
-                </a>
-              </span>
-            </dd>
-          </div>
-          <div>
-            <dt>Markdown and JSON readers</dt><dd>
-              Read rendered Markdown, search nested JSON, or switch to the raw
-              file.
-              <span class="guide-links">
-                <a class="guide-link" href={withBase("/help/markdown-reader/")}>
-                  Markdown guide <span aria-hidden="true">→</span>
-                </a>
-                <a class="guide-link" href={withBase("/help/json-reader/")}>
-                  JSON guide <span aria-hidden="true">→</span>
-                </a>
-              </span>
-            </dd>
-          </div>
-        </dl>
-        <a href={withBase("/features/")}
-          >Explore all features <span aria-hidden="true">→</span></a
-        >
-      </div>
+    <div class="guides">
+      {
+        guides.map(({ slug, title, detail, link }) => (
+          <article>
+            <h3
+              id={`guide-${slug}`}
+              data-crumbs-demo-heading
+              data-crumbs-demo-level="3"
+            >
+              {title}
+            </h3>
+            <p>{detail}</p>
+            <a class="guide-link" href={withBase(`/help/${slug}/`)}>
+              {link} <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))
+      }
     </div>
+    <a class="all-features" href={withBase("/features/")}
+      >Explore all features <span aria-hidden="true">→</span></a
+    >
   </section>
 
   <section class="privacy-section" aria-labelledby="privacy">
@@ -488,7 +432,7 @@ const legacyFeatureSections = [
     </h2>
     <a
       class="button button-primary"
-      href={`${installUrl}&utm_content=closing_install`}>Add to Chrome</a
+      href={installUrl(Astro.url.pathname, "closing")}>Add to Chrome</a
     >
   </section>
 </SiteLayout>
@@ -620,70 +564,14 @@ const legacyFeatureSections = [
 </script>
 
 <style>
-  :global(.home-preview .header-nav) {
-    gap: 12px;
-  }
-
-  :global(.home-preview .header-help) {
-    margin-inline-end: 8px;
-  }
-
-  :global(.home-preview .header-nav .header-install) {
-    min-height: 36px;
-    padding: 6px 12px;
-    background: var(--text);
-    color: var(--page);
-    white-space: nowrap;
-  }
-
-  .header-install-icon {
-    display: none;
-  }
-
   :global(.home-preview main) :is(h1, h2, h3) {
     text-wrap: balance;
-  }
-
-  @media (max-width: 520px) {
-    :global(.home-preview .header-inner) {
-      width: calc(100% - 28px);
-    }
-
-    :global(.home-preview .header-nav .header-install) {
-      flex: 0 0 32px;
-      width: 32px;
-      height: 32px;
-      min-height: 32px;
-      padding: 0;
-      border-radius: 8px;
-    }
-
-    .header-install-label {
-      display: none;
-    }
-
-    .header-install-icon {
-      display: block;
-    }
-
-    :global(.home-preview .header-inner),
-    :global(.home-preview .header-nav) {
-      gap: 8px;
-    }
-
-    :global(.home-preview .header-help) {
-      margin-inline-end: 4px;
-    }
-
-    :global(.home-preview .brand img) {
-      width: 104px;
-    }
   }
 
   .home-hero {
     display: block;
     min-height: 0;
-    padding-block: clamp(52px, 7vw, 92px) clamp(28px, 4vw, 48px);
+    padding-block: clamp(32px, 4vw, 52px) 28px;
     text-align: center;
   }
 
@@ -692,7 +580,12 @@ const legacyFeatureSections = [
     margin-inline: auto;
   }
 
+  .home-hero .hero-lede {
+    margin-top: 18px;
+    line-height: 1.55;
+  }
   .home-hero .hero-actions {
+    margin-top: 22px;
     justify-content: center;
   }
 
@@ -811,18 +704,17 @@ const legacyFeatureSections = [
   }
 
   .scenarios,
-  .comparison {
+  .guides {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
 
-  .comparison {
+  .guides {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .scenario,
-  .comparison-card {
+  .scenario {
     padding: clamp(20px, 3vw, 36px);
     border: 1px solid var(--border);
     border-radius: 16px;
@@ -830,7 +722,7 @@ const legacyFeatureSections = [
   }
 
   .scenario h3,
-  .comparison-card h3 {
+  .guides h3 {
     margin: 0 0 18px;
     font-size: clamp(20px, 2vw, 26px);
     letter-spacing: -0.03em;
@@ -857,8 +749,7 @@ const legacyFeatureSections = [
     font-size: 15px;
   }
 
-  .scenario dt,
-  .comparison-crumbs dt {
+  .scenario dt {
     color: var(--accent);
   }
 
@@ -870,30 +761,27 @@ const legacyFeatureSections = [
     padding-bottom: 0;
   }
 
-  .comparison-crumbs {
-    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
-    background: var(--accent-soft);
+  .guides {
+    gap: 32px clamp(20px, 5vw, 72px);
   }
-
-  .comparison-crumbs > a {
+  .guides article {
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+  }
+  .guides h3 {
+    margin-bottom: 8px;
+  }
+  .guides p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    max-width: 50ch;
+  }
+  .all-features {
     display: inline-block;
-    margin-top: 10px;
+    margin-top: 32px;
     font-weight: 650;
-    text-decoration: none;
+    text-underline-offset: 4px;
   }
-
-  .comparison-crumbs > a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .guide-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 8px;
-    margin-top: 10px;
-  }
-
   .guide-link {
     display: inline-flex;
     align-items: center;
@@ -931,7 +819,7 @@ const legacyFeatureSections = [
     .showcase-tabs {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: 1.2fr 1fr 1.15fr 0.75fr;
       gap: 4px;
     }
 
@@ -949,7 +837,7 @@ const legacyFeatureSections = [
 
   @media (max-width: 700px) {
     .scenarios,
-    .comparison {
+    .guides {
       grid-template-columns: minmax(0, 1fr);
     }
 

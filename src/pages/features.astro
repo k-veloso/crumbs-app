@@ -8,7 +8,7 @@ import jsonRaw from "../assets/images/mockups/json-raw.png";
 import jsonRendered from "../assets/images/mockups/json-rendered.png";
 import conversation from "../assets/images/mockups/chatgpt-conversation.png";
 import searchHeadings from "../assets/images/mockups/search-headings.png";
-import { withBase } from "../lib/paths";
+import { installUrl, withBase } from "../lib/paths";
 
 const features = [
   {
@@ -37,9 +37,6 @@ const features = [
     detail: "Choose how the outline looks and where it sits",
   },
 ];
-
-const installUrl =
-  "https://chromewebstore.google.com/detail/crumbs-page-outline-markd/galemnojdnjhconjmcgnmmdadildchoi?utm_source=crumbs-app&utm_medium=website&utm_campaign=features_page&utm_content=closing_install";
 ---
 
 <SiteLayout
@@ -121,8 +118,7 @@ const installUrl =
       </ul>
       <div class="features-demo">
         <p>
-          Try it here. Open the demo, hover over the heading rail, then search
-          for <strong>JSON</strong>
+          Open the demo and search the outline for <strong>JSON</strong>
           and select <strong>JSON reader for Chrome</strong>.
         </p>
         <button
@@ -480,7 +476,10 @@ const installUrl =
         >.
       </p>
     </div>
-    <a class="button button-primary" href={installUrl}>Add to Chrome</a>
+    <a
+      class="button button-primary"
+      href={installUrl(Astro.url.pathname, "closing")}>Add to Chrome</a
+    >
   </section>
 </SiteLayout>
 

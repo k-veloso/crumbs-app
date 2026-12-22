@@ -236,6 +236,10 @@ export function initSiteOutlineDemo() {
   let controller: { environment: string; demoEnabled: boolean } =
     initialControllerState;
   let demoRequested = readSessionPreference();
+  let introSeen = demoRequested;
+  try {
+    introSeen ||= sessionStorage.getItem("crumbs-demo-intro-seen") === "true";
+  } catch {}
   let pinned = false;
   const depthLimit = depthButtons.length;
   let maxDepth = depthLimit;
@@ -252,12 +256,12 @@ export function initSiteOutlineDemo() {
   let observedShadowRoot: ShadowRoot | undefined;
   let shadowObserver: MutationObserver | undefined;
 
-  function announce(message: string) {
+  function announce(message: string, duration = 2200) {
     window.clearTimeout(statusTimer);
     status.textContent = message;
     statusTimer = window.setTimeout(() => {
       status.textContent = "";
-    }, 2200);
+    }, duration);
   }
 
   // Controlled website surfaces only. No extension page sampler or heuristics.
@@ -352,6 +356,7 @@ export function initSiteOutlineDemo() {
 
   function setCollapsed(collapsed: boolean) {
     hideTooltip();
+    if (collapsed) status.textContent = "";
     outline.classList.toggle("is-collapsed", collapsed);
     expandedParts.forEach((part) => {
       part.hidden = collapsed;
@@ -368,7 +373,7 @@ export function initSiteOutlineDemo() {
     requestAnimationFrame(resolveTheme);
   }
 
-  function scheduleCollapse() {
+  function scheduleCollapse(delay = 120) {
     window.clearTimeout(collapseTimer);
     collapseTimer = window.setTimeout(() => {
       if (
@@ -378,7 +383,7 @@ export function initSiteOutlineDemo() {
         !outline.querySelector(":focus-visible")
       )
         setCollapsed(true);
-    }, 120);
+    }, delay);
   }
 
   function applyPreferences() {
@@ -754,7 +759,17 @@ export function initSiteOutlineDemo() {
     }
 
     if (controller.demoEnabled) {
-      setCollapsed(!pinned);
+      const introduce = showHighlight && !introSeen && !pinned;
+      setCollapsed(!pinned && !introduce);
+      if (introduce) {
+        introSeen = true;
+        try {
+          sessionStorage.setItem("crumbs-demo-intro-seen", "true");
+        } catch {}
+        const duration = 5000;
+        announce("Select a heading to jump there.", duration);
+        scheduleCollapse(duration);
+      }
       renderOutline();
       if (showHighlight && !pinned && !reducedMotion.matches) {
         panel.animate(
@@ -771,6 +786,9 @@ export function initSiteOutlineDemo() {
         );
       }
     } else {
+      window.clearTimeout(collapseTimer);
+      window.clearTimeout(railExpansionTimer);
+      status.textContent = "";
       settings.hidden = true;
       settingsButton.setAttribute("aria-expanded", "false");
     }

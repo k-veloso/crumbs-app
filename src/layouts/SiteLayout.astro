@@ -3,7 +3,7 @@ import logoDark from "../assets/images/crumbs-lockup-horizontal-dark.svg";
 import logoLight from "../assets/images/crumbs-lockup-horizontal.svg";
 import "../styles/site-theme.css";
 import SiteOutlineDemo from "../components/SiteOutlineDemo.astro";
-import { withBase } from "../lib/paths";
+import { installUrl, withBase } from "../lib/paths";
 import "../styles/global.css";
 
 interface Props {
@@ -30,9 +30,11 @@ const {
 } = Astro.props;
 const pageTitle = title === "Crumbs" ? title : `${title} · Crumbs`;
 const canonical = new URL(canonicalPath, Astro.site);
-const isHome = Astro.url.pathname === withBase("/");
-const isHelp = Astro.url.pathname.includes("/help/");
-const isPrivacy = Astro.url.pathname.includes("/privacy/");
+const navigation = [
+  ["Features", "/features/"],
+  ["Help", "/help/"],
+  ["Changelog", "/changelog/"],
+];
 ---
 
 <!doctype html>
@@ -86,26 +88,44 @@ const isPrivacy = Astro.url.pathname.includes("/privacy/");
           />
         </a>
         <nav class="header-nav" aria-label="Main navigation">
-          <slot name="header-features" />
-          <a
-            class="header-help"
-            href={withBase("/help/")}
-            aria-current={isHelp ? "page" : undefined}>Help</a
-          >
           {
-            !isHome && (
+            navigation.map(([label, path]) => (
               <a
-                class="header-privacy"
-                href={withBase("/privacy/")}
-                aria-current={isPrivacy ? "page" : undefined}
+                class={path === "/changelog/" ? "header-changelog" : undefined}
+                href={withBase(path)}
+                aria-current={
+                  Astro.url.pathname === withBase(path) ? "page" : undefined
+                }
               >
-                Privacy
+                {label}
               </a>
-            )
+            ))
           }
           {outlineDemo && <SiteOutlineDemo depth={outlineDemoDepth} />}
           <div class="site-theme-controls" data-site-theme></div>
-          <slot name="header-action" />
+          <a
+            class="button button-primary header-install"
+            href={installUrl(Astro.url.pathname, "header")}
+            aria-label="Add to Chrome"
+          >
+            <span class="header-install-label">Add to Chrome</span>
+            <svg
+              class="header-install-icon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="3.5"></circle>
+              <path d="M12 8.5h8.3M9 13.75 4.85 6.55m10.18 7.2-4.15 7.18"
+              ></path>
+            </svg>
+          </a>
         </nav>
       </div>
     </header>
@@ -116,17 +136,16 @@ const isPrivacy = Astro.url.pathname.includes("/privacy/");
       <div class="shell footer-inner">
         <p>Crumbs · Navigate long pages with ease</p>
         <nav aria-label="Footer navigation">
-          <a href={withBase("/help/")}>Help</a>
-          <a href={withBase("/changelog/")}>Changelog</a>
+          {
+            navigation.map(([label, path]) => (
+              <a href={withBase(path)}>{label}</a>
+            ))
+          }
           <a href={withBase("/privacy/")}>Privacy</a>
           <a href={withBase("/contact/")}>Contact</a>
-          {
-            !isHome && (
-              <a href="https://github.com/k-veloso/crumbs-app">
-                GitHub <span aria-hidden="true">↗</span>
-              </a>
-            )
-          }
+          <a href="https://github.com/k-veloso/crumbs-app"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
         </nav>
       </div>
       {

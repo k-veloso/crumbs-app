@@ -199,7 +199,16 @@ test("landing and help pages include the controlled outline demo", async () => {
   const subheadings = landing.match(
     /<h3\b[^>]*data-crumbs-demo-level="3"[^>]*>/g,
   );
-  assert.equal(subheadings?.length, 9);
+  assert.equal(subheadings?.length, 11);
+  for (const slug of [
+    "getting-started",
+    "chatgpt",
+    "markdown-reader",
+    "json-reader",
+  ]) {
+    assert.ok(landing.includes(`id="guide-${slug}"`));
+    assert.ok(landing.includes(`href="/help/${slug}/"`));
+  }
 
   assert.match(
     landing,
@@ -253,6 +262,28 @@ test("production glass surfaces retain the standard backdrop filter", async () =
       rule[1],
       /(?:^|;)backdrop-filter:var\(--crumbs-glass-filter\)/,
       `${selector} lost its standard backdrop-filter during the build`,
+    );
+  }
+});
+
+test("marketing pages share navigation and preserve install attribution", async () => {
+  for (const [route, campaign] of [
+    ["", "landing_page"],
+    ["features", "features_page"],
+    ["field-notes", "site"],
+    ["contact", "site"],
+    ["privacy", "site"],
+    ["changelog", "site"],
+  ]) {
+    const html = await readFile(path.join(dist, route, "index.html"), "utf8");
+    const header = html.split('<nav class="header-nav"')[1].split("<main")[0];
+    for (const path of ["features", "help", "changelog"])
+      assert.ok(header.includes(`href="/${path}/"`), route);
+    assert.ok(
+      header.includes(
+        `utm_campaign=${campaign}&amp;utm_content=header_install`,
+      ),
+      route,
     );
   }
 });
