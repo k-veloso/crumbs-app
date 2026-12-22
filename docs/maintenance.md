@@ -70,7 +70,7 @@ GitHub Pages uses **GitHub Actions** as its publishing source. After merging to 
 
 Help articles live in `src/content/docs/help/`. Landing, privacy, contact, and redirect routes live in `src/pages/`.
 
-The public support and privacy contact email is [karl.ext.dev@gmail.com](mailto:karl.ext.dev@gmail.com). Keep the contact page, privacy policy, and help contact references consistent when it changes. The homepage currently links to the Chrome Web Store homepage. Use a direct install link once the Crumbs listing URL is verified.
+The public support and privacy contact email is [support@addcrumbs.com](mailto:support@addcrumbs.com). Keep the contact page, privacy policy, and help contact references consistent when it changes. The homepage currently links to the Chrome Web Store homepage. Use a direct install link once the Crumbs listing URL is verified.
 
 The [October 24 extension review](../_audit/2026-10-24-extension-pr-review.md) maps merged extension work to the preserved help content. Files under `_audit/` and `docs/` are maintenance records and are not published by Astro.
 
