@@ -6,7 +6,7 @@ description: How Crumbs handles page and ChatGPT content, timestamps, preference
 
 # Privacy Policy for Crumbs – Page & ChatGPT Outline, Markdown & JSON Reader
 
-Last updated: December 21, 2026
+Last updated: December 22, 2026
 
 Crumbs helps people navigate structured web pages and supported AI conversations, and read standalone Markdown and JSON documents. It processes page headings and eligible Markdown and JSON content in the current browser tab to provide these features.
 
@@ -75,4 +75,4 @@ This policy will be updated when Crumbs' data practices change. The updated date
 
 ## Contact
 
-For privacy questions, email [karl.ext.dev@gmail.com](mailto:karl.ext.dev@gmail.com). You can also see our [contact page](../contact/) for support options. GitHub issues are public, so do not include passwords, private documents, health or financial information, or other sensitive personal information.
+For privacy questions, email [support@addcrumbs.com](mailto:support@addcrumbs.com). You can also see our [contact page](../contact/) for support options. GitHub issues are public, so do not include passwords, private documents, health or financial information, or other sensitive personal information.

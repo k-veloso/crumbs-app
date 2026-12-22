@@ -10,7 +10,7 @@ Report a problem with Crumbs, such as missing headings on a page. You can also a
 
 ## Email
 
-Contact [karl.ext.dev@gmail.com](mailto:karl.ext.dev@gmail.com) for support or privacy questions. Include only the information needed to explain your question; do not send passwords or other sensitive personal information.
+Contact [support@addcrumbs.com](mailto:support@addcrumbs.com) for support or privacy questions. Include only the information needed to explain your question; do not send passwords or other sensitive personal information.
 
 ## GitHub
 
@@ -26,4 +26,4 @@ To find your Crumbs version, open the extension’s settings popup and select th
 
 ## Feature requests
 
-Have an idea for Crumbs? [Open a GitHub issue](https://github.com/k-veloso/crumbs-app/issues/new/choose) or email [karl.ext.dev@gmail.com](mailto:karl.ext.dev@gmail.com). Tell us what you’d like to do and how it would help your reading workflow. GitHub issues are public.
+Have an idea for Crumbs? [Open a GitHub issue](https://github.com/k-veloso/crumbs-app/issues/new/choose) or email [support@addcrumbs.com](mailto:support@addcrumbs.com). Tell us what you’d like to do and how it would help your reading workflow. GitHub issues are public.
