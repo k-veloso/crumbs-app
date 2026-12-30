@@ -54,7 +54,15 @@ const headerNavigation = [withBase("/"), withBase("/features/")].includes(
     <meta name="theme-color" content="#f7f7f5" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
-    <meta property="og:type" content="website" />
+    <link rel="sitemap" href={withBase("/sitemap-index.xml")} />
+    <meta property="og:site_name" content="Crumbs" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      property="og:type"
+      content={canonicalPath === withBase("/sample-article/")
+        ? "article"
+        : "website"}
+    />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

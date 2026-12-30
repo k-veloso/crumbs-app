@@ -438,3 +438,34 @@ test("structured data describes public pages and excludes redirects and 404", as
     }
   }
 });
+
+test("sitemap pages have distinct metadata and accessible preview images", async () => {
+  const titles = new Set();
+  const descriptions = new Set();
+  const sitemap = await readFile(path.join(dist, "sitemap-0.xml"), "utf8");
+  for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const route = new URL(url).pathname;
+    const html = await readFile(path.join(dist, route, "index.html"), "utf8");
+    assert.ok(html.includes(`rel="canonical" href="${url}"`), route);
+    assert.doesNotMatch(html, /name="robots" content="[^"]*noindex/i, route);
+    assert.equal(html.match(/<h1\b/g)?.length, 1, route);
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = html.match(/name="description" content="([^"]+)"/)?.[1];
+    assert.ok(title && !titles.has(title), route);
+    assert.ok(description && !descriptions.has(description), route);
+    titles.add(title);
+    descriptions.add(description);
+    const image = new URL(
+      html.match(/property="og:image" content="([^"]+)"/)?.[1],
+    );
+    assert.equal(image.origin, siteOrigin);
+    assert.ok(await exists(path.join(dist, image.pathname)), route);
+    assert.match(html, /property="og:image:alt" content="[^"]+"/, route);
+    assert.ok(
+      html.includes(`name="twitter:image" content="${image.href}"`),
+      route,
+    );
+  }
+  const missing = await readFile(path.join(dist, "404.html"), "utf8");
+  assert.match(missing, /name="robots" content="noindex"/);
+});
