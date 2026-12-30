@@ -1,4 +1,5 @@
 ---
+import WebAnalytics from "../components/WebAnalytics.astro";
 import StructuredData from "../components/StructuredData.astro";
 import logoDark from "../assets/images/crumbs-lockup-horizontal-dark.svg";
 import logoLight from "../assets/images/crumbs-lockup-horizontal.svg";
@@ -67,6 +68,7 @@ const headerNavigation = [withBase("/"), withBase("/features/")].includes(
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <title>{pageTitle}</title>
+    {!noindex && <WebAnalytics />}
     {
       !noindex && canonicalPath !== "/404.html" && (
         <StructuredData {title} {description} />

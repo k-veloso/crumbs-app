@@ -413,6 +413,12 @@ test("structured data describes public pages and excludes redirects and 404", as
       ),
     ];
     const listed = sitemap.includes(`<loc>${url}</loc>`);
+    assert.equal(
+      html.split("https://static.cloudflareinsights.com/beacon.min.js").length -
+        1,
+      listed ? 1 : 0,
+      route,
+    );
     assert.equal(scripts.length, listed ? 1 : 0, route);
     if (!listed) continue;
     const data = JSON.parse(scripts[0][1]);

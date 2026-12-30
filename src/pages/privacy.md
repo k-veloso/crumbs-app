@@ -6,7 +6,7 @@ description: How Crumbs handles page and ChatGPT content, timestamps, preference
 
 # Privacy Policy for Crumbs – Page & ChatGPT Outline, Markdown & JSON Reader
 
-Last updated: December 22, 2026
+Last updated: December 30, 2026
 
 Crumbs helps people navigate structured web pages and supported AI conversations, and read standalone Markdown and JSON documents. It processes page headings and eligible Markdown and JSON content in the current browser tab to provide these features.
 
@@ -47,11 +47,13 @@ Crumbs removes the requested permission after each lookup and retries interrupte
 
 ## Network Requests and Third Parties
 
-Crumbs has no account system, analytics, advertising, telemetry, or developer-operated backend. It does not sell or share user information with third parties.
+The Crumbs extension has no account system, analytics, advertising, telemetry, or developer-operated backend. It does not sell or share user information with third parties.
 
 In 1.1.0, when a recorded demo comes into view during setup, Chrome can load video from addcrumbs.com without a click. The host receives ordinary request information such as your IP address and the video requested. Crumbs does not include page contents, messages, saved settings or site suggestions in these requests.
 
 When rendered Markdown references an image or another web resource, the browser may request that resource directly from the host named in the document. Those requests behave like ordinary browser requests and are subject to the referenced host's privacy practices. Clicking a link in a document navigates normally. Mermaid diagrams, syntax highlighting, math and JSON rendering run from code packaged with the extension and do not use a rendering service. JSON is read from the text already loaded in the tab; Crumbs does not request the response URL again.
+
+The addcrumbs.com website uses [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) to measure page views and loading performance without cookies. This runs only on the website. The extension does not include the analytics script.
 
 This documentation site is hosted by GitHub Pages. Visiting it is subject to [GitHub's Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 

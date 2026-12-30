@@ -1,4 +1,5 @@
 ---
+import WebAnalytics from "./WebAnalytics.astro";
 import Head from "@astrojs/starlight/components/Head.astro";
 import StructuredData from "./StructuredData.astro";
 const { entry } = Astro.locals.starlightRoute;
@@ -6,3 +7,4 @@ const { entry } = Astro.locals.starlightRoute;
 
 <Head />
 <StructuredData title={entry.data.title} />
+<WebAnalytics />
