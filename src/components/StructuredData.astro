@@ -1,6 +1,13 @@
 ---
 import { storeUrl, withBase } from "../lib/paths";
 
+import { getImage } from "astro:assets";
+import outline from "../assets/images/mockups/long-pages-field-notes.png";
+import chat from "../assets/images/mockups/chatgpt-conversation.png";
+import markdown from "../assets/images/mockups/markdown-reader.png";
+import jsonTree from "../assets/images/mockups/json-rendered.png";
+import trailImage from "../assets/images/crumb-trail.jpeg";
+
 interface Props {
   title: string;
   description?: string;
@@ -9,6 +16,35 @@ const { title, description } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const home = new URL(withBase("/"), Astro.site);
 const help = new URL(withBase("/help/"), Astro.site);
+const previews: Record<string, [ImageMetadata, string]> = {
+  [withBase("/help/chatgpt/")]: [
+    chat,
+    "Crumbs outline of prompts and replies in a ChatGPT conversation",
+  ],
+  [withBase("/help/markdown-reader/")]: [
+    markdown,
+    "A Markdown document rendered in Crumbs with a heading outline",
+  ],
+  [withBase("/help/json-reader/")]: [
+    jsonTree,
+    "Nested JSON values in the Crumbs tree viewer",
+  ],
+  [withBase("/sample-article/")]: [
+    trailImage,
+    "A trail of crumbs illustrating the sample article",
+  ],
+};
+const [src, alt] = previews[url.pathname] ?? [
+  outline,
+  "Crumbs showing a searchable table of contents beside a long article",
+];
+const preview = await getImage({
+  src,
+  width: 1200,
+  format: "jpg",
+  quality: 85,
+});
+const image = new URL(preview.src, Astro.site).href;
 const graph: Record<string, unknown>[] = [];
 if (url.href === home.href) {
   graph.push(
@@ -18,6 +54,13 @@ if (url.href === home.href) {
       name: "Crumbs",
       description,
       url: home.href,
+      screenshot: image,
+      featureList: [
+        "Searchable page outline",
+        "ChatGPT conversation navigation",
+        "Markdown reader",
+        "JSON tree viewer",
+      ],
       applicationCategory: "BrowserApplication",
       softwareRequirements: "Google Chrome 127 or newer",
       downloadUrl: storeUrl,
@@ -47,6 +90,7 @@ if (url.href === home.href) {
     graph.push({
       "@type": "Article",
       headline: title,
+      image,
       description,
       url: url.href,
     });
@@ -57,4 +101,8 @@ const json = JSON.stringify({
 }).replace(/</g, "\\u003c");
 ---
 
+<meta property="og:image" content={image} />
+<meta property="og:image:alt" content={alt} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={alt} />
 <script type="application/ld+json" set:html={json} />

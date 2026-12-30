@@ -1,6 +1,6 @@
 ---
 layout: ../layouts/ArticleLayout.astro
-title: Contact
+title: Contact support and report a problem
 description: Get help with Crumbs, suggest a feature, or ask a privacy question by email or through the public GitHub issue tracker.
 ---
 
